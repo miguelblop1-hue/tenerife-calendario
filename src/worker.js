@@ -67,7 +67,13 @@ export default {
       const evt = cleanEvent(body.event && typeof body.event === 'object' ? body.event : body);
       if (!evt.dayId || !evt.time || !evt.end || !evt.title) return json({ error: 'missing fields' }, 400);
       const state = await getState(env);
+      // dedupe by id and also by same content (prevents double-submit duplicates)
       state.events = state.events.filter(e => e && e.id !== evt.id);
+      state.events = state.events.filter(e => {
+        if (!e) return false;
+        const same = e.dayId === evt.dayId && e.time === evt.time && e.end === evt.end && (e.title||'').trim().toLowerCase() === (evt.title||'').trim().toLowerCase();
+        return !same;
+      });
       state.events.push(evt);
       // if it was deleted before, undelete
       state.deleted = state.deleted.filter(id => id !== evt.id);

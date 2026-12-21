@@ -1733,6 +1733,8 @@ function closeModal() {
   if (submitBtn) { const lbl = submitBtn.querySelector('.btn-label'); if (lbl) lbl.textContent = 'Guardar evento'; else submitBtn.textContent = 'Guardar evento'; }
   editingEventId = null;
   editingEventDayId = null;
+  const sb = document.getElementById('eventSubmitBtn'); if (sb) sb.disabled = false;
+  savingEvent = false;
 }
 
 function populateDaySelect() {
@@ -1794,9 +1796,12 @@ function setupModal() {
       // let native submit happen; but if it doesn't, this is harmless
     }
   });
+  let savingEvent = false;
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (savingEvent) return;
     const err = document.getElementById('formError');
+    const submitBtnEl2 = document.getElementById('eventSubmitBtn');
 
     const dayId = document.getElementById('eventDay').value;
     const type = document.getElementById('eventType').value;
@@ -1834,8 +1839,56 @@ function setupModal() {
     const typeLabels = { visita: 'Visita', comida: 'Comida', playa: 'Playa', naturaleza: 'Naturaleza', familia: 'Familia', traslado: 'Traslado' };
     const imageUrl = (document.getElementById('eventImage')?.value || '').trim();
 
-    if (editingEventId) {
-      const patch = {
+    savingEvent = true;
+    if (submitBtnEl2) submitBtnEl2.disabled = true;
+
+    try {
+      if (editingEventId) {
+        const patch = {
+          dayId,
+          time: startVal,
+          end: safeEnd,
+          category: typeLabels[type] || 'Plan',
+          type,
+          title,
+          location: location || 'Por confirmar',
+          people,
+          peopleLabel,
+          image: imageUrl || pickImageForEvent({type, title, location, description}),
+          description: description || 'Sin descripción.'
+        };
+        const custom = loadCustomEvents();
+        const idx = custom.findIndex(ev => ev.id === editingEventId);
+        if (idx >= 0) {
+          custom[idx] = { ...custom[idx], ...patch, id: editingEventId };
+          saveCustomEvents(custom);
+        } else {
+          const edits = getEdits();
+          edits[editingEventId] = { ...(edits[editingEventId] || {}), ...patch };
+          saveEdits(edits);
+        }
+        mergeCustomEvents();
+        activeFilter = 'Todos';
+        const dayIndex = WEEK.findIndex((d) => d.id === dayId);
+        if (dayIndex >= 0) currentIndex = dayIndex;
+        try{render();}catch(e){console.error(e)} try{renderFlights();}catch(e){} try{renderCar();}catch(e){} try{renderNotes();}catch(e){}
+        closeModal();
+        const res = await apiEditEvent(editingEventId, patch);
+        if (res && res.state) {
+          saveCustomEvents(Array.isArray(res.state.events) ? res.state.events : []);
+          saveDeletedIds(Array.isArray(res.state.deleted) ? res.state.deleted : []);
+          saveEdits(res.state.edits && typeof res.state.edits === 'object' ? res.state.edits : {});
+          _lastStateSig = JSON.stringify(res.state);
+          mergeCustomEvents();
+          try{render();}catch(e){console.error(e)} try{renderFlights();}catch(e){} try{renderCar();}catch(e){}
+        } else if (idx >= 0) {
+          await apiAddEvent({ ...custom[idx] }).catch(()=>{});
+        }
+        return;
+      }
+
+      const newEvent = {
+        id: 'custom-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
         dayId,
         time: startVal,
         end: safeEnd,
@@ -1848,68 +1901,62 @@ function setupModal() {
         image: imageUrl || pickImageForEvent({type, title, location, description}),
         description: description || 'Sin descripción.'
       };
-      const custom = loadCustomEvents();
-      const idx = custom.findIndex(ev => ev.id === editingEventId);
-      if (idx >= 0) {
-        custom[idx] = { ...custom[idx], ...patch, id: editingEventId };
-        saveCustomEvents(custom);
-      } else {
-        const edits = getEdits();
-        edits[editingEventId] = { ...(edits[editingEventId] || {}), ...patch };
-        saveEdits(edits);
-      }
+
+      // Save locally first so it never disappears
+      const localBefore = loadCustomEvents();
+      localBefore.push(newEvent);
+      saveCustomEvents(localBefore);
       mergeCustomEvents();
+
+      if (pendingNoteId) {
+        NOTES = NOTES.filter((n) => n.id !== pendingNoteId);
+        saveNotes(NOTES);
+        pendingNoteId = null;
+      }
+
+      activeFilter = 'Todos';
       const dayIndex = WEEK.findIndex((d) => d.id === dayId);
       if (dayIndex >= 0) currentIndex = dayIndex;
-      try{render();}catch(e){console.error(e)} try{renderFlights();}catch(e){} try{renderCar();}catch(e){} try{renderNotes();}catch(e){}
+
+      try{render();}catch(e){console.error('render after add failed',e)}
+      try{renderFlights();}catch(e){}
+      try{renderCar();}catch(e){}
+      try{renderNotes();}catch(e){}
       closeModal();
-      const res = await apiEditEvent(editingEventId, patch);
-      if (res && res.state) {
-        saveCustomEvents(Array.isArray(res.state.events) ? res.state.events : []);
-        saveDeletedIds(Array.isArray(res.state.deleted) ? res.state.deleted : []);
-        saveEdits(res.state.edits && typeof res.state.edits === 'object' ? res.state.edits : {});
-        _lastStateSig = JSON.stringify(res.state);
-        mergeCustomEvents();
-        try{render();}catch(e){console.error(e)} try{renderFlights();}catch(e){} try{renderCar();}catch(e){}
-      } else if (idx >= 0) {
-        await apiAddEvent({ ...custom[idx] });
+
+      // Then sync to server (do not block UI)
+      try {
+        const res = await apiAddEvent(newEvent);
+        if (res && res.state) {
+          // merge server state but keep any local-only events
+          const serverEvents = Array.isArray(res.state.events) ? res.state.events : [];
+          const serverDeleted = Array.isArray(res.state.deleted) ? res.state.deleted : [];
+          const serverEdits = res.state.edits && typeof res.state.edits === 'object' ? res.state.edits : {};
+          const deletedSet = new Set(serverDeleted);
+          const byId = new Map();
+          serverEvents.forEach(ev => { if (ev && ev.id) byId.set(ev.id, ev); });
+          // keep local-only not-yet-known
+          loadCustomEvents().forEach(ev => { if (ev && ev.id && !byId.has(ev.id) && !deletedSet.has(ev.id)) byId.set(ev.id, ev); });
+          const merged = Array.from(byId.values());
+          saveCustomEvents(merged);
+          saveDeletedIds(serverDeleted);
+          saveEdits(serverEdits);
+          _lastStateSig = JSON.stringify({events: merged, deleted: serverDeleted, edits: serverEdits});
+          mergeCustomEvents();
+          if (!isDragging) { try{render();}catch(e){} try{renderFlights();}catch(e){} try{renderCar();}catch(e){} }
+        }
+      } catch(syncErr) {
+        console.warn('No se pudo sincronizar el evento ahora, se quedó guardado localmente', syncErr);
       }
-      return;
+    } catch (err2) {
+      console.error('Error guardando evento', err2);
+      const errEl = document.getElementById('formError');
+      if (errEl) errEl.textContent = 'No se pudo guardar. Revisa los datos e inténtalo de nuevo.';
+    } finally {
+      savingEvent = false;
+      const sb = document.getElementById('eventSubmitBtn');
+      if (sb) sb.disabled = false;
     }
-
-    const newEvent = {
-      id: 'custom-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
-      dayId,
-      time: startVal,
-      end: safeEnd,
-      category: typeLabels[type] || 'Plan',
-      type,
-      title,
-      location: location || 'Por confirmar',
-      people,
-      peopleLabel,
-      image: imageUrl || pickImageForType(type),
-      description: description || 'Sin descripción.'
-    };
-
-    await addCustomEvent(newEvent);
-    mergeCustomEvents();
-
-    if (pendingNoteId) {
-      NOTES = NOTES.filter((n) => n.id !== pendingNoteId);
-      saveNotes(NOTES);
-      pendingNoteId = null;
-    }
-
-    const dayIndex = WEEK.findIndex((d) => d.id === dayId);
-    if (dayIndex >= 0) currentIndex = dayIndex;
-
-    render();
-    renderFlights();
-    renderCar();
-    renderNotes();
-    closeModal();
-    syncSharedState({renderAfter:true});
   });
 }
 
