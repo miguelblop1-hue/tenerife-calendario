@@ -489,6 +489,24 @@ let isDragging = false;
 let pointerId = null;
 
 const STORAGE_KEY = 'tenerife-calendar-custom-events-v1';
+const DELETED_KEY = 'tenerife-deleted-events-v1';
+
+function getDeletedIds() {
+  try { const raw = localStorage.getItem(DELETED_KEY); const arr = raw ? JSON.parse(raw) : []; return Array.isArray(arr) ? arr : []; }
+  catch { return []; }
+}
+function saveDeletedIds(ids) { localStorage.setItem(DELETED_KEY, JSON.stringify(ids)); }
+function markEventDeleted(id) {
+  const ids = getDeletedIds();
+  if (!ids.includes(id)) { ids.push(id); saveDeletedIds(ids); }
+}
+function isEventDeleted(id) { return getDeletedIds().includes(id); }
+function eventStableId(dayId, act) {
+  if (act._customId) return act._customId;
+  if (act._id) return act._id;
+  const base = `${dayId}|${act.time||''}|${act.end||''}|${act.title||''}`;
+  return 'evt-' + base.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80);
+}
 
 function loadCustomEvents() {
   try {
@@ -599,7 +617,9 @@ function activityMatchesFilter(activity, filter) {
 }
 
 function getVisibleActivities(day) {
-  return day.activities.filter((a) => activityMatchesFilter(a, activeFilter));
+  return day.activities
+    .filter((a) => !isEventDeleted(eventStableId(day.id, a)))
+    .filter((a) => activityMatchesFilter(a, activeFilter));
 }
 
 function typeIcon(type) {
@@ -745,6 +765,7 @@ function buildHourDots(range) {
 function buildCard(activity, layoutInfo, range) {
   const duration = formatDuration(activity.time, activity.end);
   const isCompact = false;
+  const cardEventId = activity._stableId || activity._customId || ('evt-' + String(activity.title||'').toLowerCase().replace(/[^a-z0-9]+/g,'-'));
 
   const totalCols = layoutInfo ? layoutInfo.totalCols : 1;
   const col = layoutInfo ? layoutInfo.col : 0;
@@ -810,6 +831,8 @@ function buildCard(activity, layoutInfo, range) {
               </div>
             </div>`;
 
+  const deleteBtn = (id) => `<span class="card-x-delete" role="button" tabindex="0" data-delete-event="${escapeHtml(id)}" aria-label="Eliminar evento" title="Eliminar evento">×</span>`;
+
   const frontBody = isFlight ? `
             <div class="card-body">
               <div class="card-body-main">
@@ -824,7 +847,10 @@ function buildCard(activity, layoutInfo, range) {
                   <span>${escapeHtml(peopleLabel)}</span>
                 </p>
               </div>
-              <span class="card-duration">${escapeHtml(f.duracion)}</span>
+              <div class="card-body-right">
+                <span class="card-duration">${escapeHtml(f.duracion)}</span>
+                ${deleteBtn(cardEventId)}
+              </div>
             </div>` : `
             <div class="card-body">
               <div class="card-body-main">
@@ -839,7 +865,10 @@ function buildCard(activity, layoutInfo, range) {
                   <span>${escapeHtml(peopleLabel)}</span>
                 </p>
               </div>
-              <span class="card-duration">${escapeHtml(duration)}</span>
+              <div class="card-body-right">
+                <span class="card-duration">${escapeHtml(duration)}</span>
+                ${deleteBtn(cardEventId)}
+              </div>
             </div>`;
 
   const backContent = isFlight ? `
@@ -954,9 +983,10 @@ function buildDayPanel(day, index) {
   } else {
     cardsHtml = rows.map((group) => {
       if (group.length === 1) {
+        group[0]._stableId = eventStableId(day.id, group[0]);
         return `<div class="cards-row">${buildCard(group[0], { col: 0, totalCols: 1 }, null)}</div>`;
       }
-      return `<div class="cards-row cards-row-parallel">${group.map(act => buildCard(act, { col: 0, totalCols: group.length }, null)).join('')}</div>`;
+      return `<div class="cards-row cards-row-parallel">${group.map(act => { act._stableId = eventStableId(day.id, act); return buildCard(act, { col: 0, totalCols: group.length }, null); }).join('')}</div>`;
     }).join('');
   }
 
@@ -986,13 +1016,31 @@ function render() {
   // Card flip handlers
   slider.querySelectorAll('.card').forEach((card) => {
     card.addEventListener('click', (e) => {
+      const deleteX = e.target.closest('[data-delete-event]');
+      if (deleteX) {
+        e.preventDefault();
+        e.stopPropagation();
+        const id = deleteX.getAttribute('data-delete-event');
+        const title = card.querySelector('.card-title')?.textContent?.trim() || 'este evento';
+        if (!confirm(`¿Eliminar "${title}"?`)) return;
+        // if it's a custom event, remove from custom storage too
+        const remaining = loadCustomEvents().filter((evt) => evt.id !== id);
+        if (remaining.length !== loadCustomEvents().length) saveCustomEvents(remaining);
+        markEventDeleted(id);
+        mergeCustomEvents();
+        render();
+        return;
+      }
       const deleteBtn = e.target.closest('[data-delete-id]');
       if (deleteBtn) {
         e.preventDefault();
         e.stopPropagation();
         const id = deleteBtn.getAttribute('data-delete-id');
+        const title = card.querySelector('.card-title')?.textContent?.trim() || 'este evento';
+        if (!confirm(`¿Eliminar "${title}"?`)) return;
         const remaining = loadCustomEvents().filter((evt) => evt.id !== id);
         saveCustomEvents(remaining);
+        markEventDeleted(id);
         mergeCustomEvents();
         render();
         return;

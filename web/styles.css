@@ -1971,7 +1971,7 @@ p, h1, h2, h3, h4 {
 .weather-strip-top .weather-pill { white-space:nowrap; }
 @media (max-width:700px){
   .weather-strip-top { padding:5px 8px; overflow:hidden; flex-direction:row !important; align-items:center !important; }
-  .weather-strip-top .weather-row { gap:6px; flex-wrap:nowrap !important; align-items:center; }
+  .weather-strip-top .weather-row { gap:6px; flex-wrap:nowrap !important; flex-direction:row !important; align-items:center; }
   .weather-strip-top .weather-main { gap:6px; flex:0 1 auto; min-width:0; align-items:center; flex-wrap:nowrap; }
   .weather-strip-top .weather-main > div { min-width:0; flex:0 1 auto; }
   .weather-strip-top .weather-label { display:block !important; font-size:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:72px; line-height:1.2; margin:0; }
@@ -2155,3 +2155,14 @@ p, h1, h2, h3, h4 {
 .agenda-day { color: var(--teal); }
 .agenda-row .swipe-hint { margin:0; padding:0; flex-shrink:0; justify-content:center; }
 @media (max-width:700px){ .agenda-row{gap:4px;} .agenda-title{font-size:28px;} }
+
+
+/* delete X on card */
+.card-body-right { display:flex; align-items:flex-start; gap:8px; flex-shrink:0; margin-left:auto; }
+.card-x-delete {
+  width:28px; height:28px; border-radius:8px;
+  border:1px solid #ecdcdc; background:#fff7f7; color:#c96a6a;
+  display:inline-flex; align-items:center; justify-content:center;
+  font-size:16px; line-height:1; font-weight:700; cursor:pointer; flex-shrink:0;
+}
+.card-x-delete:hover { background:#fdeeee; color:#b94a4a; border-color:#e3bcbc; }
