@@ -32,15 +32,9 @@
     </header>
 
     <nav class="day-nav" aria-label="Días del plan">
-      <button class="nav-arrow" id="prevDay" aria-label="Día anterior">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
       <div class="day-strip" id="dayStrip" role="tablist" aria-label="Seleccionar día">
         <!-- Días generados por JS -->
       </div>
-      <button class="nav-arrow" id="nextDay" aria-label="Día siguiente">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
     </nav>
 
     <main class="schedule-shell">
@@ -64,7 +58,7 @@
       </div>
 
       <div class="agenda-row">
-        <p class="agenda-title">Agenda del día</p>
+        <p class="agenda-title">Agenda del día <span class="agenda-day" id="agendaDay"></span></p>
         <div class="swipe-hint" id="swipeHint" aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 16l-4-4 4-4M17 8l4 4-4 4M3 12h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
           <span>Desliza para cambiar de día</span>

@@ -1064,6 +1064,8 @@ function updateUI() {
   const total = day.activities.length;
   const countLabel = count === 1 ? '1 actividad' : `${count} actividades`;
   if (dayCountEl) dayCountEl.textContent = activeFilter === 'Todos' ? countLabel : `${countLabel} (de ${total})`;
+  const agendaDayEl = document.getElementById('agendaDay');
+  if (agendaDayEl) agendaDayEl.textContent = `(${day.name} ${day.date})`;
 
   const acc = document.getElementById('dayAccommodation');
   const accText = day.accommodation || '';
@@ -1221,8 +1223,8 @@ function setupSwipe() {
    CONTROLS
 --------------------------------------------------------- */
 function setupControls() {
-  document.getElementById('prevDay').addEventListener('click', () => goToDay(currentIndex - 1));
-  document.getElementById('nextDay').addEventListener('click', () => goToDay(currentIndex + 1));
+  document.getElementById('prevDay')?.addEventListener('click', () => goToDay(currentIndex - 1));
+  document.getElementById('nextDay')?.addEventListener('click', () => goToDay(currentIndex + 1));
 
   document.addEventListener('keydown', (e) => {
     const tag = (document.activeElement && document.activeElement.tagName) || '';
