@@ -1044,7 +1044,10 @@ function buildCard(activity, layoutInfo, range) {
               </div>
               <div class="card-body-right">
                 <span class="card-duration">${escapeHtml(duration)}</span>
-                ${deleteBtn(cardEventId)}
+                <div class="card-actions">
+                  ${editBtn(cardEventId)}
+                  ${deleteBtn(cardEventId)}
+                </div>
               </div>
             </div>`;
 
