@@ -1068,7 +1068,7 @@ function updateUI() {
   const agendaDayEl = document.getElementById('agendaDay');
   if (agendaDayEl) {
     const dayName = day.name.replace(/\s+\d+$/, ''); // "Lunes"
-    agendaDayEl.textContent = `- ${dayName} ${day.date}`;
+    agendaDayEl.textContent = ` ${dayName} ${day.date}`;
   }
 
   const acc = document.getElementById('dayAccommodation');
