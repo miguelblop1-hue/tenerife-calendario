@@ -508,7 +508,7 @@ p, h1, h2, h3, h4 {
 .day-panel {
   min-width: 100%;
   width: 100%;
-  padding: 10px 4px 20px 0;
+  padding: 8px 2px 0 0;
 }
 
 /* ===========================================
@@ -2098,7 +2098,7 @@ p, h1, h2, h3, h4 {
 
 
 /* simplified cards list (no timeline) */
-.cards-list { display:flex; flex-direction:column; gap:14px; padding:8px 0 10px; }
+.cards-list { display:flex; flex-direction:column; gap:14px; padding:6px 0 0; }
 .cards-row { display:block; }
 .cards-row-parallel { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:14px; }
 .cards-list .card-slot { position:relative; left:auto; right:auto; top:auto; width:100%; height:auto; min-height:0; }
@@ -2117,3 +2117,10 @@ p, h1, h2, h3, h4 {
   .cards-list .card, .cards-list .card-inner, .cards-list .card-face { min-height: 0; }
   .cards-list .card-media { height: 140px; min-height: 100px; }
 }
+
+
+/* agenda row */
+.agenda-row { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; padding:14px 0 6px; }
+.agenda-title { font-family: var(--header-font); font-size: clamp(28px, 4vw, 40px); line-height:1.05; font-weight:800; color:#14161a; margin:0; letter-spacing:-0.02em; }
+.agenda-row .swipe-hint { margin:0; padding:0; flex-shrink:0; }
+@media (max-width:700px){ .agenda-row{flex-direction:column; align-items:flex-start; gap:6px;} .agenda-title{font-size:30px;} }
