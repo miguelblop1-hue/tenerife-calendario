@@ -2275,3 +2275,7 @@ p, h1, h2, h3, h4 {
 /* edit button visibility */
 .card-edit-btn{background:#fff !important;border:1px solid #e3e7e5 !important;border-radius:8px !important;padding:6px !important;min-width:32px;min-height:32px;display:inline-flex;align-items:center;justify-content:center}
 .panel-edit-btn{margin-left:auto}
+
+/* reservation panels only on day 28 and 4 */
+body:not([data-day="dia-28"]):not([data-day="dia-4"]) .flights-panel,
+body:not([data-day="dia-28"]):not([data-day="dia-4"]) .car-panel{display:none !important;}

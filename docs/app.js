@@ -1471,9 +1471,11 @@ function updateUI() {
   });
 
   // Show reservation blocks only on day 28 and day 4
-  const showReservations = !!day && (day.id === 'dia-28' || day.id === 'dia-4' || currentIndex === 0 || currentIndex === WEEK.length - 1);
+  const showReservations = !!day && (day.id === 'dia-28' || day.id === 'dia-4');
+  document.body.dataset.day = day ? day.id : '';
   document.querySelectorAll('.flights-panel:not(.car-panel), .car-panel').forEach(p => {
     p.style.display = showReservations ? '' : 'none';
+    p.hidden = !showReservations;
   });
 
   document.querySelectorAll('.day-panel').forEach((panel, index) => {
