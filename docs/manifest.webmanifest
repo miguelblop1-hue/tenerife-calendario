@@ -1,7 +1,7 @@
 {
-  "name": "Calendario Semanal",
-  "short_name": "Mi Semana",
-  "description": "Calendario dinámico semanal para organizar actividades y planes.",
+  "name": "Viaje a Tenerife",
+  "short_name": "Tenerife",
+  "description": "Calendario compartido del viaje a Tenerife.",
   "lang": "es",
   "start_url": "./index.html",
   "scope": "./",
@@ -10,10 +10,22 @@
   "theme_color": "#3d5cff",
   "icons": [
     {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
+    },
+    {
+      "src": "favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }

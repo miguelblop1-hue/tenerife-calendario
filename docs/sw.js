@@ -1,12 +1,15 @@
 ﻿/* Service worker bÃƒÂ¡sico para PWA (cache offline de la app shell) */
-const CACHE_NAME = 'calendario-semanal-v74';
+const CACHE_NAME = 'calendario-semanal-v75';
 const APP_SHELL = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './manifest.webmanifest',
-  './icon.svg'
+  './favicon.png',
+  './apple-touch-icon.png',
+  './icons/icon-192.png',
+  './icons/icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -75,6 +78,7 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
 
 
 
