@@ -52,9 +52,8 @@ const WEEK = [
     short: 'Lun',
     name: 'Lunes 28',
     date: '28 dic',
-    accommodation: 'Alojamiento: Casas de Juan Carlos y de Cristóbal.\nCONFIRMAR Y RESERVAR FECHA PLATANERAS.',
+    accommodation: 'Alojamiento: Casas de Juan Carlos y de Cristóbal.\nCONFIRMAR Y RESERVAR FECHA PLATANERAS.\nLlamar a TopCar para cambiar hora de recogida.',
     weather: { icon: 'partly-cloudy', label: 'Nubes y claros', temp: '17–21°C', wind: '18 km/h NE', note: 'Tarde suave en Santa Cruz/La Laguna' },
-    carAlert: { type: 'warning', text: '⚠ Desfase horario: la recogida del coche figura a las 15:00 WET en la reserva, pero el vuelo NT6075 aterriza a las 18:30 WET. Recogida prevista tras aterrizar; conviene avisar a TopCar para evitar no presentación (oficina abierta hasta las 23:00).' },
     activities: [
       {
         time: '16:40',
@@ -1073,9 +1072,11 @@ function updateUI() {
 
   const acc = document.getElementById('dayAccommodation');
   const accText = day.accommodation || '';
-  const parts = accText.split('\n');
+  const parts = accText.split('\n').map(s => s.trim()).filter(Boolean);
   if (parts.length > 1) {
-    acc.innerHTML = `<span class="acc-main">${escapeHtml(parts[0])}</span><span class="acc-alert"><span class="acc-alert-dot" aria-hidden="true"></span>${escapeHtml(parts.slice(1).join(' '))}</span>`;
+    const main = parts[0];
+    const alerts = parts.slice(1).map(p => `<span class="acc-alert"><span class="acc-alert-dot" aria-hidden="true"></span>${escapeHtml(p)}</span>`).join('');
+    acc.innerHTML = `<span class="acc-main">${escapeHtml(main)}</span>${alerts}`;
     acc.classList.add('has-alert');
   } else {
     acc.textContent = accText;
