@@ -1971,15 +1971,15 @@ p, h1, h2, h3, h4 {
 .weather-strip-top .weather-pill { white-space:nowrap; }
 @media (max-width:700px){
   .weather-strip-top { padding:5px 8px; overflow:hidden; flex-direction:row !important; align-items:center !important; }
-  .weather-strip-top .weather-row { gap:6px; flex-wrap:nowrap !important; flex-direction:row !important; align-items:center; }
-  .weather-strip-top .weather-main { gap:6px; flex:0 1 auto; min-width:0; align-items:center; flex-wrap:nowrap; }
-  .weather-strip-top .weather-main > div { min-width:0; flex:0 1 auto; }
-  .weather-strip-top .weather-label { display:block !important; font-size:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:72px; line-height:1.2; margin:0; }
+  .weather-strip-top .weather-row { gap:6px; flex-wrap:nowrap !important; flex-direction:row !important; align-items:center; width:100%; }
+  .weather-strip-top .weather-main { gap:6px; flex:1 1 auto; min-width:0; align-items:center; flex-wrap:nowrap !important; display:flex !important; }
+  .weather-strip-top .weather-main > div { min-width:0; flex:1 1 auto; overflow:hidden; }
+  .weather-strip-top .weather-label { display:block !important; font-size:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; line-height:1.2; margin:0; }
   .weather-strip-top .weather-note { display:none !important; }
-  .weather-strip-top .weather-metrics { gap:4px; margin-left:auto; flex-shrink:0; min-width:0; flex-wrap:nowrap !important; display:flex !important; }
-  .weather-strip-top .weather-pill { padding:3px 5px; font-size:9px; white-space:nowrap; }
+  .weather-strip-top .weather-metrics { gap:4px; margin-left:auto; flex:0 0 auto; min-width:0; flex-wrap:nowrap !important; display:flex !important; }
+  .weather-strip-top .weather-pill { padding:3px 5px; font-size:9px; white-space:nowrap; flex:0 0 auto; }
   .weather-strip-top .weather-pill strong { margin-right:2px; }
-  .weather-strip-top .weather-icon { width:22px; height:22px; flex-shrink:0; }
+  .weather-strip-top .weather-icon { width:22px; height:22px; flex:0 0 auto; }
   .weather-strip-top .weather-icon svg { width:14px; height:14px; }
 }
 .weather-strip-inline .weather-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
@@ -2158,11 +2158,19 @@ p, h1, h2, h3, h4 {
 
 
 /* delete X on card */
-.card-body-right { display:flex; align-items:flex-start; gap:8px; flex-shrink:0; margin-left:auto; }
+.card-body-right { display:flex; flex-direction:column; align-items:flex-end; gap:8px; flex-shrink:0; margin-left:auto; }
 .card-x-delete {
-  width:28px; height:28px; border-radius:8px;
-  border:1px solid #ecdcdc; background:#fff7f7; color:#c96a6a;
+  width:24px; height:24px; border-radius:0;
+  border:none; background:transparent; color:#1a1a1a;
   display:inline-flex; align-items:center; justify-content:center;
-  font-size:16px; line-height:1; font-weight:700; cursor:pointer; flex-shrink:0;
+  font-size:18px; line-height:1; font-weight:500; cursor:pointer; flex-shrink:0; padding:0;
 }
-.card-x-delete:hover { background:#fdeeee; color:#b94a4a; border-color:#e3bcbc; }
+.card-x-delete:hover { background:transparent; color:#000; border:none; }
+.card-actions { display:flex; align-items:center; gap:4px; }
+.card-edit-btn {
+  width:24px; height:24px; border:none; background:transparent; color:#1a1a1a;
+  display:inline-flex; align-items:center; justify-content:center;
+  cursor:pointer; flex-shrink:0; padding:0;
+}
+.card-edit-btn:hover { color:#000; }
+.card-edit-btn svg { display:block; }

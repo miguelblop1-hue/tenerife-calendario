@@ -477,6 +477,8 @@ function loadNotes() {
 function saveNotes(notes) { localStorage.setItem(NOTES_KEY, JSON.stringify(notes)); }
 let NOTES = loadNotes();
 let pendingNoteId = null;
+let editingEventId = null;
+let editingEventDayId = null;
 
 /* ---------------------------------------------------------
    STATE
@@ -490,6 +492,7 @@ let pointerId = null;
 
 const STORAGE_KEY = 'tenerife-calendar-custom-events-v1';
 const DELETED_KEY = 'tenerife-deleted-events-v1';
+const EDITS_KEY = 'tenerife-event-edits-v1';
 
 function getDeletedIds() {
   try { const raw = localStorage.getItem(DELETED_KEY); const arr = raw ? JSON.parse(raw) : []; return Array.isArray(arr) ? arr : []; }
@@ -501,11 +504,65 @@ function markEventDeleted(id) {
   if (!ids.includes(id)) { ids.push(id); saveDeletedIds(ids); }
 }
 function isEventDeleted(id) { return getDeletedIds().includes(id); }
+function getEdits() {
+  try { const raw = localStorage.getItem(EDITS_KEY); const obj = raw ? JSON.parse(raw) : {}; return obj && typeof obj === 'object' ? obj : {}; }
+  catch { return {}; }
+}
+function saveEdits(edits) { localStorage.setItem(EDITS_KEY, JSON.stringify(edits || {})); }
 function eventStableId(dayId, act) {
   if (act._customId) return act._customId;
   if (act._id) return act._id;
   const base = `${dayId}|${act.time||''}|${act.end||''}|${act.title||''}`;
   return 'evt-' + base.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80);
+}
+function applyEditsToActivity(dayId, act) {
+  const id = eventStableId(dayId, act);
+  const edits = getEdits();
+  const patch = edits[id];
+  if (!patch || typeof patch !== 'object') return act;
+  const merged = { ...act, ...patch };
+  // keep internal ids
+  merged._customId = act._customId;
+  merged._id = act._id;
+  merged._stableId = id;
+  return merged;
+}
+
+async function apiGetState() {
+  try {
+    const r = await fetch('/api/state', { cache: 'no-store' });
+    if (!r.ok) throw new Error('state');
+    return await r.json();
+  } catch {
+    return null;
+  }
+}
+async function apiAddEvent(event) {
+  try {
+    const r = await fetch('/api/events', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ event }) });
+    if (!r.ok) throw new Error('add');
+    return await r.json();
+  } catch {
+    return null;
+  }
+}
+async function apiDeleteEvent(id) {
+  try {
+    const r = await fetch('/api/delete', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ id }) });
+    if (!r.ok) throw new Error('delete');
+    return await r.json();
+  } catch {
+    return null;
+  }
+}
+async function apiEditEvent(id, patch) {
+  try {
+    const r = await fetch('/api/edit', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ id, patch }) });
+    if (!r.ok) throw new Error('edit');
+    return await r.json();
+  } catch {
+    return null;
+  }
 }
 
 function loadCustomEvents() {
@@ -526,10 +583,42 @@ function getCustomEvents() {
   return loadCustomEvents();
 }
 
-function addCustomEvent(event) {
+async function addCustomEvent(event) {
+  // shared first
+  const res = await apiAddEvent(event);
+  if (res && res.state) {
+    saveCustomEvents(res.state.events || []);
+    saveDeletedIds(res.state.deleted || []);
+    return;
+  }
+  // fallback local
   const events = loadCustomEvents();
   events.push(event);
   saveCustomEvents(events);
+}
+
+let _lastStateSig = '';
+async function syncSharedState({renderAfter=true}={}) {
+  const state = await apiGetState();
+  if (!state) return false;
+  const sig = JSON.stringify(state);
+  if (sig === _lastStateSig) return false;
+  _lastStateSig = sig;
+  saveCustomEvents(Array.isArray(state.events) ? state.events : []);
+  saveDeletedIds(Array.isArray(state.deleted) ? state.deleted : []);
+  saveEdits(state.edits && typeof state.edits === 'object' ? state.edits : {});
+  mergeCustomEvents();
+  if (renderAfter) { render(); renderFlights(); renderCar(); }
+  return true;
+}
+
+function startSharedSync() {
+  // initial sync
+  syncSharedState({renderAfter:true});
+  // polling for "instant enough" shared updates
+  setInterval(() => { syncSharedState({renderAfter:true}); }, 5000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) syncSharedState({renderAfter:true}); });
+  window.addEventListener('focus', () => syncSharedState({renderAfter:true}));
 }
 
 function mergeCustomEvents() {
@@ -562,6 +651,22 @@ function mergeCustomEvents() {
     } catch (e) {
       // ignore bad custom event
     }
+  });
+
+  // apply edits (for both built-in and custom)
+  const edits = getEdits();
+  WEEK.forEach((day) => {
+    day.activities = day.activities.map((act) => {
+      const id = eventStableId(day.id, act);
+      const patch = edits[id];
+      if (!patch || typeof patch !== 'object') return act;
+      const merged = { ...act, ...patch };
+      // preserve internals
+      if (act._customId) merged._customId = act._customId;
+      if (act._id) merged._id = act._id;
+      merged._stableId = id;
+      return merged;
+    });
   });
 }
 
@@ -832,6 +937,7 @@ function buildCard(activity, layoutInfo, range) {
             </div>`;
 
   const deleteBtn = (id) => `<span class="card-x-delete" role="button" tabindex="0" data-delete-event="${escapeHtml(id)}" aria-label="Eliminar evento" title="Eliminar evento">×</span>`;
+  const editBtn = (id) => `<span class="card-edit-btn" role="button" tabindex="0" data-edit-event="${escapeHtml(id)}" aria-label="Editar evento" title="Editar evento"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20h4l10.2-10.2a1 1 0 0 0 0-1.4l-2.6-2.6a1 1 0 0 0-1.4 0L4 16v4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12.5 6.5l5 5" stroke="currentColor" stroke-width="1.6"/></svg></span>`;
 
   const frontBody = isFlight ? `
             <div class="card-body">
@@ -849,7 +955,10 @@ function buildCard(activity, layoutInfo, range) {
               </div>
               <div class="card-body-right">
                 <span class="card-duration">${escapeHtml(f.duracion)}</span>
-                ${deleteBtn(cardEventId)}
+                <div class="card-actions">
+                  ${deleteBtn(cardEventId)}
+                  ${editBtn(cardEventId)}
+                </div>
               </div>
             </div>` : `
             <div class="card-body">
@@ -1015,7 +1124,21 @@ function render() {
 
   // Card flip handlers
   slider.querySelectorAll('.card').forEach((card) => {
-    card.addEventListener('click', (e) => {
+    card.addEventListener('click', async (e) => {
+      const editBtnEl = e.target.closest('[data-edit-event]');
+      if (editBtnEl) {
+        e.preventDefault();
+        e.stopPropagation();
+        const id = editBtnEl.getAttribute('data-edit-event');
+        // find activity by id across days
+        let foundDay = null; let foundAct = null;
+        for (const day of WEEK) {
+          const act = day.activities.find(a => eventStableId(day.id, a) === id);
+          if (act) { foundDay = day; foundAct = act; break; }
+        }
+        if (foundDay && foundAct) openEditModal(foundDay.id, foundAct);
+        return;
+      }
       const deleteX = e.target.closest('[data-delete-event]');
       if (deleteX) {
         e.preventDefault();
@@ -1023,12 +1146,23 @@ function render() {
         const id = deleteX.getAttribute('data-delete-event');
         const title = card.querySelector('.card-title')?.textContent?.trim() || 'este evento';
         if (!confirm(`¿Eliminar "${title}"?`)) return;
-        // if it's a custom event, remove from custom storage too
-        const remaining = loadCustomEvents().filter((evt) => evt.id !== id);
-        if (remaining.length !== loadCustomEvents().length) saveCustomEvents(remaining);
         markEventDeleted(id);
+        const remaining = loadCustomEvents().filter((evt) => evt.id !== id);
+        saveCustomEvents(remaining);
         mergeCustomEvents();
         render();
+        renderFlights();
+        renderCar();
+        const res = await apiDeleteEvent(id);
+        if (res && res.state) {
+          saveCustomEvents(Array.isArray(res.state.events) ? res.state.events : []);
+          saveDeletedIds(Array.isArray(res.state.deleted) ? res.state.deleted : []);
+          _lastStateSig = JSON.stringify(res.state);
+          mergeCustomEvents();
+          render();
+          renderFlights();
+          renderCar();
+        }
         return;
       }
       const deleteBtn = e.target.closest('[data-delete-id]');
@@ -1038,11 +1172,23 @@ function render() {
         const id = deleteBtn.getAttribute('data-delete-id');
         const title = card.querySelector('.card-title')?.textContent?.trim() || 'este evento';
         if (!confirm(`¿Eliminar "${title}"?`)) return;
+        markEventDeleted(id);
         const remaining = loadCustomEvents().filter((evt) => evt.id !== id);
         saveCustomEvents(remaining);
-        markEventDeleted(id);
         mergeCustomEvents();
         render();
+        renderFlights();
+        renderCar();
+        const res = await apiDeleteEvent(id);
+        if (res && res.state) {
+          saveCustomEvents(Array.isArray(res.state.events) ? res.state.events : []);
+          saveDeletedIds(Array.isArray(res.state.deleted) ? res.state.deleted : []);
+          _lastStateSig = JSON.stringify(res.state);
+          mergeCustomEvents();
+          render();
+          renderFlights();
+          renderCar();
+        }
         return;
       }
       const isFlipped = card.classList.toggle('is-flipped');
@@ -1329,11 +1475,17 @@ function setupControls() {
 --------------------------------------------------------- */
 function openModal() {
   pendingNoteId = null;
+  editingEventId = null;
+  editingEventDayId = null;
   const modal = document.getElementById('eventModal');
   if (!modal) return;
   modal.classList.add('is-open');
   modal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
+  const titleEl = modal.querySelector('#modalTitle');
+  if (titleEl) titleEl.textContent = 'Añadir evento';
+  const submitBtn = modal.querySelector('button[type="submit"], .event-submit');
+  if (submitBtn) submitBtn.textContent = 'Guardar evento';
 
   const daySelect = document.getElementById('eventDay');
   if (daySelect) daySelect.value = WEEK[currentIndex].id;
@@ -1345,8 +1497,6 @@ function openModal() {
 
   const err = document.getElementById('formError');
   if (err) err.textContent = '';
-  const titleEl = document.getElementById('modalTitle');
-  if (titleEl) titleEl.textContent = 'Añadir evento';
   setTimeout(() => document.getElementById('eventTitle')?.focus(), 50);
 }
 
@@ -1383,14 +1533,49 @@ function openModalForNote(note) {
   if (err) err.textContent = 'Revisa los datos, guarda como evento y se quitará de pendientes.';
 }
 
+
+function openEditModal(dayId, activity) {
+  pendingNoteId = null;
+  editingEventId = eventStableId(dayId, activity);
+  editingEventDayId = dayId;
+  const modal = document.getElementById('eventModal');
+  if (!modal) return;
+  modal.classList.add('is-open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  const titleEl = modal.querySelector('#modalTitle');
+  if (titleEl) titleEl.textContent = 'Editar actividad';
+  const submitBtn = modal.querySelector('button[type="submit"], .event-submit');
+  if (submitBtn) submitBtn.textContent = 'Guardar cambios';
+
+  const daySelect = document.getElementById('eventDay');
+  if (daySelect) daySelect.value = dayId;
+  const typeEl = document.getElementById('eventType'); if (typeEl) typeEl.value = activity.type || 'visita';
+  const title = document.getElementById('eventTitle'); if (title) title.value = activity.title || '';
+  const start = document.getElementById('eventStart'); if (start) start.value = activity.time || '';
+  const end = document.getElementById('eventEnd'); if (end) end.value = (activity.end === '24:00' ? '23:59' : (activity.end || ''));
+  const people = document.getElementById('eventPeople'); if (people) people.value = activity.peopleLabel || (Array.isArray(activity.people) ? activity.people.join(', ') : '');
+  const location = document.getElementById('eventLocation'); if (location) location.value = activity.location || '';
+  const desc = document.getElementById('eventDescription'); if (desc) desc.value = activity.description || '';
+  const img = document.getElementById('eventImage'); if (img) img.value = activity.image || '';
+  const err = document.getElementById('formError'); if (err) err.textContent = '';
+}
 function closeModal() {
   const modal = document.getElementById('eventModal');
   if (!modal) return;
   modal.classList.remove('is-open');
   modal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
+  const form = document.getElementById('eventForm');
+  form?.reset();
   const err = document.getElementById('formError');
   if (err) err.textContent = '';
+  const titleEl = modal.querySelector('#modalTitle');
+  if (titleEl) titleEl.textContent = 'Añadir evento';
+  const submitBtn = modal.querySelector('button[type="submit"], .event-submit');
+  if (submitBtn) submitBtn.textContent = 'Guardar evento';
+  editingEventId = null;
+  editingEventDayId = null;
 }
 
 function populateDaySelect() {
@@ -1445,24 +1630,24 @@ function setupModal() {
     }
   });
 
-  form?.addEventListener('submit', (e) => {
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const err = document.getElementById('formError');
 
     const dayId = document.getElementById('eventDay').value;
     const type = document.getElementById('eventType').value;
     const title = document.getElementById('eventTitle').value.trim();
-    const start = document.getElementById('eventStart').value;
-    const end = document.getElementById('eventEnd').value;
+    const startVal = document.getElementById('eventStart').value;
+    const endVal = document.getElementById('eventEnd').value;
     const peopleInput = document.getElementById('eventPeople').value;
     const location = document.getElementById('eventLocation').value.trim();
     const description = document.getElementById('eventDescription').value.trim();
 
     if (!title) { err.textContent = 'Escribe un nombre para el evento.'; return; }
-    if (!start || !end) { err.textContent = 'Indica la hora de inicio y fin.'; return; }
+    if (!startVal || !endVal) { err.textContent = 'Indica la hora de inicio y fin.'; return; }
 
-    const startMin = timeToMinutes(start);
-    const endMin = timeToMinutes(end);
+    const startMin = timeToMinutes(startVal);
+    const endMin = timeToMinutes(endVal);
     const minAllowed = DAY_START * 60;
     const maxAllowed = DAY_END * 60;
 
@@ -1474,12 +1659,7 @@ function setupModal() {
       err.textContent = 'La hora de fin debe ser posterior a la hora de inicio.';
       return;
     }
-    if (endMin > maxAllowed) {
-      err.textContent = 'La hora de fin debe ser como máximo 24:00 (usa 23:59 si tu navegador no permite 24:00).';
-      // allow 23:59 as end
-    }
-    // allow 00:00? not in our range; but 23:59 is fine
-    const safeEnd = end === '00:00' ? '24:00' : end;
+    const safeEnd = endVal === '00:00' ? '24:00' : endVal;
     const finalEndMin = timeToMinutes(safeEnd);
     if (finalEndMin > maxAllowed) {
       err.textContent = 'La hora de fin debe ser como máximo 24:00.';
@@ -1487,20 +1667,56 @@ function setupModal() {
     }
 
     const { people, peopleLabel } = normalizePeople(peopleInput);
-    const typeLabels = {
-      visita: 'Visita',
-      comida: 'Comida',
-      playa: 'Playa',
-      naturaleza: 'Naturaleza',
-      familia: 'Familia',
-      traslado: 'Traslado'
-    };
-
+    const typeLabels = { visita: 'Visita', comida: 'Comida', playa: 'Playa', naturaleza: 'Naturaleza', familia: 'Familia', traslado: 'Traslado' };
     const imageUrl = (document.getElementById('eventImage')?.value || '').trim();
+
+    if (editingEventId) {
+      const patch = {
+        dayId,
+        time: startVal,
+        end: safeEnd,
+        category: typeLabels[type] || 'Plan',
+        type,
+        title,
+        location: location || 'Por confirmar',
+        people,
+        peopleLabel,
+        image: imageUrl || pickImageForType(type),
+        description: description || 'Sin descripción.'
+      };
+      const custom = loadCustomEvents();
+      const idx = custom.findIndex(ev => ev.id === editingEventId);
+      if (idx >= 0) {
+        custom[idx] = { ...custom[idx], ...patch, id: editingEventId };
+        saveCustomEvents(custom);
+      } else {
+        const edits = getEdits();
+        edits[editingEventId] = { ...(edits[editingEventId] || {}), ...patch };
+        saveEdits(edits);
+      }
+      mergeCustomEvents();
+      const dayIndex = WEEK.findIndex((d) => d.id === dayId);
+      if (dayIndex >= 0) currentIndex = dayIndex;
+      render(); renderFlights(); renderCar(); renderNotes();
+      closeModal();
+      const res = await apiEditEvent(editingEventId, patch);
+      if (res && res.state) {
+        saveCustomEvents(Array.isArray(res.state.events) ? res.state.events : []);
+        saveDeletedIds(Array.isArray(res.state.deleted) ? res.state.deleted : []);
+        saveEdits(res.state.edits && typeof res.state.edits === 'object' ? res.state.edits : {});
+        _lastStateSig = JSON.stringify(res.state);
+        mergeCustomEvents();
+        render(); renderFlights(); renderCar();
+      } else if (idx >= 0) {
+        await apiAddEvent({ ...custom[idx] });
+      }
+      return;
+    }
+
     const newEvent = {
       id: 'custom-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
       dayId,
-      time: start,
+      time: startVal,
       end: safeEnd,
       category: typeLabels[type] || 'Plan',
       type,
@@ -1512,511 +1728,24 @@ function setupModal() {
       description: description || 'Sin descripción.'
     };
 
-    addCustomEvent(newEvent);
+    await addCustomEvent(newEvent);
     mergeCustomEvents();
 
-    // If this came from a pending note, remove it
     if (pendingNoteId) {
       NOTES = NOTES.filter((n) => n.id !== pendingNoteId);
       saveNotes(NOTES);
       pendingNoteId = null;
     }
 
-    // Jump to the day where it was added
     const dayIndex = WEEK.findIndex((d) => d.id === dayId);
     if (dayIndex >= 0) currentIndex = dayIndex;
 
     render();
     renderFlights();
+    renderCar();
     renderNotes();
     closeModal();
-    form.reset();
-  });
-}
-
-/* ---------------------------------------------------------
-   PACKING LIST (MALETA)
---------------------------------------------------------- */
-const PACK_KEY = 'tenerife-pack-v1';
-const PACK_PEOPLE = ['Miguel', 'Cristina', 'Gonzalo', 'Carmen', 'Jorge', 'Cris'];
-const DEFAULT_PACK_ITEMS = [
-  { id: 'p-doc', text: 'DNI / documentación', done: false },
-  { id: 'p-vuelos', text: 'Billetes / reserva Gotogate (NT6075 ida, NT6064 vuelta)', done: false },
-  { id: 'p-movil', text: 'Móvil + cargador', done: false },
-  { id: 'p-bateria', text: 'Batería externa', done: false },
-  { id: 'p-ropa', text: 'Ropa cómoda para 8 días', done: false, group: true, open: false, children: [
-    { id: 'p-ropa-calz', text: 'Calzoncillos / bragas', qty: 8, done: false },
-    { id: 'p-ropa-calc', text: 'Calcetines', qty: 8, done: false },
-    { id: 'p-ropa-camis', text: 'Camisetas', qty: 6, done: false },
-    { id: 'p-ropa-camisas', text: 'Camisas / polos', qty: 2, done: false },
-    { id: 'p-ropa-plargo', text: 'Pantalones largos', qty: 2, done: false },
-    { id: 'p-ropa-pcorto', text: 'Pantalones cortos', qty: 2, done: false },
-    { id: 'p-ropa-dep', text: 'Ropa de deporte', qty: 2, done: false },
-    { id: 'p-ropa-pijama', text: 'Pijama', qty: 1, done: false },
-    { id: 'p-ropa-sud', text: 'Sudadera / jersey', qty: 1, done: false }
-  ]},
-  { id: 'p-abrigo', text: 'Abrigo / capa para el Teide (frío y viento)', done: false },
-  { id: 'p-chub', text: 'Chubasquero o cortavientos ligero', done: false },
-  { id: 'p-zap', text: 'Zapatillas para caminar (Anaga / Teide)', done: false },
-  { id: 'p-bano', text: 'Bañador y toalla', done: false },
-  { id: 'p-chanclas', text: 'Chanclas', done: false },
-  { id: 'p-sol', text: 'Protector solar y gafas de sol', done: false },
-  { id: 'p-gorra', text: 'Gorra / sombrero', done: false },
-  { id: 'p-neceser', text: 'Neceser (cepillo, gel, etc.)', done: false },
-  { id: 'p-meds', text: 'Medicamentos personales', done: false },
-  { id: 'p-botella', text: 'Botella de agua reutilizable', done: false },
-  { id: 'p-mochila', text: 'Mochila pequeña de excursión', done: false },
-  { id: 'p-lomo', text: 'Lomo/jamón para llevar (encargo familiar)', done: false },
-  { id: 'p-bocatas', text: 'Bocatas/snacks para excursión (día 1, opción)', done: false }
-];
-
-function loadPackState() {
-  try { return JSON.parse(localStorage.getItem(PACK_KEY)) || {}; } catch { return {}; }
-}
-function savePackState(state) { localStorage.setItem(PACK_KEY, JSON.stringify(state)); }
-
-function cloneDefaultPack() {
-  return JSON.parse(JSON.stringify(DEFAULT_PACK_ITEMS));
-}
-
-function getPackForPerson(person) {
-  const state = loadPackState();
-  if (!state[person] || !Array.isArray(state[person].items)) {
-    state[person] = { items: cloneDefaultPack() };
-    savePackState(state);
-    return state[person];
-  }
-  // Migrate old string-based items to new structure
-  const items = state[person].items;
-  const isOld = items.length && typeof items[0].text === 'string' && !items.some(it => it.group) && items.some(it => it.id === 'p0' || it.id === 'p4');
-  if (isOld) {
-    // keep user's checked state by text match where possible
-    const defaults = cloneDefaultPack();
-    defaults.forEach(def => {
-      const match = items.find(it => it.text === def.text);
-      if (match) def.done = !!match.done;
-      if (def.children) {
-        def.children.forEach(ch => { ch.done = false; });
-      }
-    });
-    // also keep any custom items user added
-    items.forEach(it => {
-      const inDefaults = defaults.find(d => d.text === it.text);
-      if (!inDefaults) defaults.push({ id: it.id || ('p'+Date.now()), text: it.text, done: !!it.done });
-    });
-    state[person] = { items: defaults };
-    savePackState(state);
-  }
-  // Normalize text updates
-  state[person].items.forEach(it => {
-    if (it.group && it.children) {
-      it.children.forEach(ch => { if (ch && ch.text === 'Calzoncillos / braguitas') ch.text = 'Calzoncillos / bragas'; });
-    }
-  });
-
-  // Ensure ropa group exists
-  if (!state[person].items.some(it => it.group && it.id === 'p-ropa')) {
-    const defaults = cloneDefaultPack();
-    const ropa = defaults.find(it => it.id === 'p-ropa');
-    const idx = state[person].items.findIndex(it => (it.text||'').toLowerCase().includes('ropa cómoda'));
-    if (idx >= 0) {
-      ropa.done = !!state[person].items[idx].done;
-      state[person].items[idx] = ropa;
-    } else {
-      state[person].items.splice(4, 0, ropa);
-    }
-    savePackState(state);
-  }
-  return state[person];
-}
-
-function setPackForPerson(person, data) {
-  const state = loadPackState();
-  state[person] = data;
-  savePackState(state);
-}
-
-function countPackDone(items) {
-  let done = 0, total = 0;
-  items.forEach(it => {
-    if (it.group && Array.isArray(it.children)) {
-      it.children.forEach(ch => { total++; if (ch.done) done++; });
-    } else {
-      total++; if (it.done) done++;
-    }
-  });
-  return { done, total };
-}
-
-function renderPack() {
-  const personSel = document.getElementById('packPerson');
-  const list = document.getElementById('packList');
-  const progress = document.getElementById('packProgress');
-  if (!personSel || !list) return;
-  const person = personSel.value || PACK_PEOPLE[0];
-  const data = getPackForPerson(person);
-  const { done, total } = countPackDone(data.items);
-  progress.textContent = `${done}/${total} listos`;
-
-  list.innerHTML = data.items.map(item => {
-    if (item.group && Array.isArray(item.children)) {
-      const gDone = item.children.filter(c => c.done).length;
-      const allDone = item.children.length > 0 && gDone === item.children.length;
-      return `
-      <li class="pack-row ${allDone ? 'is-done' : ''}">
-        <div class="pack-item pack-group">
-          <div class="pack-group-head">
-            <button type="button" class="pack-toggle" data-pack-toggle="${escapeHtml(item.id)}" aria-expanded="${item.open ? 'true' : 'false'}">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="transform:${item.open ? 'rotate(90deg)' : 'rotate(0)'};transition:transform .15s"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            </button>
-            <div class="pack-check pack-check-right">
-              <span class="pack-text">${escapeHtml(item.text)}</span>
-              <span class="pack-count">${gDone}/${item.children.length}</span>
-              <input type="checkbox" data-pack-group="${escapeHtml(item.id)}" ${allDone ? 'checked' : ''} />
-            </div>
-          </div>
-          <ul class="pack-children" ${item.open ? '' : 'hidden'}>
-            ${item.children.map(ch => `
-              <li class="pack-child ${ch.done ? 'is-done' : ''}">
-                <label class="pack-check pack-check-right">
-                  <span class="pack-qty-label">${Number(ch.qty)||0}×</span>
-                  <span class="pack-text">${escapeHtml(ch.text)}</span>
-                  <input type="checkbox" data-pack-child="${escapeHtml(item.id)}::${escapeHtml(ch.id)}" ${ch.done ? 'checked' : ''} />
-                </label>
-                <div class="pack-qty-wrap">
-                  <button type="button" class="pack-qty-btn" data-qty-dec="${escapeHtml(item.id)}::${escapeHtml(ch.id)}" aria-label="Menos">−</button>
-                  <input class="pack-qty" type="number" min="0" max="99" value="${Number(ch.qty)||0}" data-qty="${escapeHtml(item.id)}::${escapeHtml(ch.id)}" />
-                  <button type="button" class="pack-qty-btn" data-qty-inc="${escapeHtml(item.id)}::${escapeHtml(ch.id)}" aria-label="Más">+</button>
-                </div>
-              </li>
-            `).join('')}
-          </ul>
-        </div>
-        <button type="button" class="pack-del" data-pack-del="${escapeHtml(item.id)}" aria-label="Borrar" title="Borrar">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M7 7l1 12h8l1-12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </li>`;
-    }
-    return `
-    <li class="pack-row ${item.done ? 'is-done' : ''}">
-      <div class="pack-item">
-        <label class="pack-check pack-check-right">
-          <span class="pack-text">${escapeHtml(item.text)}</span>
-          <input type="checkbox" data-pack-id="${escapeHtml(item.id)}" ${item.done ? 'checked' : ''} />
-        </label>
-      </div>
-      <button type="button" class="pack-del" data-pack-del="${escapeHtml(item.id)}" aria-label="Borrar" title="Borrar">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M7 7l1 12h8l1-12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-    </li>`;
-  }).join('');
-
-  // simple items
-  list.querySelectorAll('[data-pack-id]').forEach(cb => {
-    cb.addEventListener('change', () => {
-      const id = cb.getAttribute('data-pack-id');
-      const d = getPackForPerson(person);
-      const it = d.items.find(x => x.id === id);
-      if (it) { it.done = cb.checked; setPackForPerson(person, d); renderPack(); }
-    });
-  });
-
-  // group toggle
-  list.querySelectorAll('[data-pack-toggle]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-pack-toggle');
-      const d = getPackForPerson(person);
-      const it = d.items.find(x => x.id === id);
-      if (it) { it.open = !it.open; setPackForPerson(person, d); renderPack(); }
-    });
-  });
-
-  // group check
-  list.querySelectorAll('[data-pack-group]').forEach(cb => {
-    cb.addEventListener('change', () => {
-      const id = cb.getAttribute('data-pack-group');
-      const d = getPackForPerson(person);
-      const it = d.items.find(x => x.id === id);
-      if (it && it.children) { it.children.forEach(ch => ch.done = cb.checked); setPackForPerson(person, d); renderPack(); }
-    });
-  });
-
-  // child check
-  list.querySelectorAll('[data-pack-child]').forEach(cb => {
-    cb.addEventListener('change', () => {
-      const [gid, cid] = cb.getAttribute('data-pack-child').split('::');
-      const d = getPackForPerson(person);
-      const g = d.items.find(x => x.id === gid);
-      const ch = g && g.children && g.children.find(x => x.id === cid);
-      if (ch) { ch.done = cb.checked; setPackForPerson(person, d); renderPack(); }
-    });
-  });
-
-  // qty inputs
-  list.querySelectorAll('[data-qty]').forEach(inp => {
-    inp.addEventListener('change', () => {
-      const [gid, cid] = inp.getAttribute('data-qty').split('::');
-      const d = getPackForPerson(person);
-      const g = d.items.find(x => x.id === gid);
-      const ch = g && g.children && g.children.find(x => x.id === cid);
-      if (ch) { ch.qty = Math.max(0, Math.min(99, parseInt(inp.value || '0', 10))); setPackForPerson(person, d); renderPack(); }
-    });
-  });
-  list.querySelectorAll('[data-qty-dec]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const [gid, cid] = btn.getAttribute('data-qty-dec').split('::');
-      const d = getPackForPerson(person);
-      const g = d.items.find(x => x.id === gid);
-      const ch = g && g.children && g.children.find(x => x.id === cid);
-      if (ch) { ch.qty = Math.max(0, (Number(ch.qty)||0)-1); setPackForPerson(person, d); renderPack(); }
-    });
-  });
-  list.querySelectorAll('[data-qty-inc]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const [gid, cid] = btn.getAttribute('data-qty-inc').split('::');
-      const d = getPackForPerson(person);
-      const g = d.items.find(x => x.id === gid);
-      const ch = g && g.children && g.children.find(x => x.id === cid);
-      if (ch) { ch.qty = Math.min(99, (Number(ch.qty)||0)+1); setPackForPerson(person, d); renderPack(); }
-    });
-  });
-
-  // delete
-  list.querySelectorAll('[data-pack-del]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-pack-del');
-      const d = getPackForPerson(person);
-      const item = d.items.find(x => x.id === id);
-      const name = item ? item.text : 'este elemento';
-      if (!confirm(`¿Borrar "${name}" de la maleta? Esta acción no se puede deshacer.`)) return;
-      d.items = d.items.filter(x => x.id !== id);
-      setPackForPerson(person, d);
-      renderPack();
-    });
-  });
-}
-
-function openPackModal() {
-  const modal = document.getElementById('packModal');
-  if (!modal) return;
-  modal.classList.add('is-open');
-  modal.setAttribute('aria-hidden','false');
-  document.body.style.overflow='hidden';
-  const sel = document.getElementById('packPerson');
-  if (sel && !sel.options.length) {
-    sel.innerHTML = PACK_PEOPLE.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
-  }
-  renderPack();
-}
-function closePackModal() {
-  const modal = document.getElementById('packModal');
-  if (!modal) return;
-  modal.classList.remove('is-open');
-  modal.setAttribute('aria-hidden','true');
-  document.body.style.overflow='';
-}
-
-function openNotesModal() {
-  const modal = document.getElementById('notesModal');
-  if (!modal) return;
-  modal.classList.add('is-open');
-  modal.setAttribute('aria-hidden','false');
-  document.body.style.overflow='hidden';
-  renderNotes();
-}
-function closeNotesModal() {
-  const modal = document.getElementById('notesModal');
-  if (!modal) return;
-  modal.classList.remove('is-open');
-  modal.setAttribute('aria-hidden','true');
-  document.body.style.overflow='';
-}
-
-function setupNotesModal() {
-  document.getElementById('fabNotes')?.addEventListener('click', openNotesModal);
-  document.getElementById('notesClose')?.addEventListener('click', closeNotesModal);
-  document.getElementById('notesBackdrop')?.addEventListener('click', closeNotesModal);
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      const nm = document.getElementById('notesModal');
-      if (nm && nm.classList.contains('is-open')) closeNotesModal();
-    }
-  });
-}
-
-function setupPackModal() {
-  document.getElementById('fabPack')?.addEventListener('click', openPackModal);
-  document.getElementById('packClose')?.addEventListener('click', closePackModal);
-  document.getElementById('packBackdrop')?.addEventListener('click', closePackModal);
-  document.getElementById('packPerson')?.addEventListener('change', renderPack);
-  document.getElementById('packAddBtn')?.addEventListener('click', () => {
-    const input = document.getElementById('packNewItem');
-    const person = document.getElementById('packPerson').value || PACK_PEOPLE[0];
-    const val = (input.value || '').trim();
-    if (!val) return;
-    const d = getPackForPerson(person);
-    d.items.push({ id: 'p' + Date.now() + Math.random().toString(36).slice(2,6), text: val, done:false });
-    setPackForPerson(person, d);
-    input.value = '';
-    renderPack();
-  });
-  document.getElementById('packNewItem')?.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') { e.preventDefault(); document.getElementById('packAddBtn').click(); }
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      const pm = document.getElementById('packModal');
-      if (pm && pm.classList.contains('is-open')) closePackModal();
-    }
-  });
-}
-
-/* ---------------------------------------------------------
-   PWA
---------------------------------------------------------- */
-function registerServiceWorker() {
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {
-        // Silencioso: puede fallar si se abre como file://
-      });
-    });
-  }
-}
-
-/* ---------------------------------------------------------
-   INIT
---------------------------------------------------------- */
-function renderFlights() {
-  const grid = document.getElementById('flightsGrid');
-  if (!grid) return;
-  const flights = [];
-  WEEK.forEach((day) => {
-    day.activities.forEach((act) => {
-      if (act.type === 'vuelo' && act.flight) {
-        flights.push({ day, act, f: act.flight });
-      }
-    });
-  });
-
-  grid.innerHTML = flights.map(({ day, act, f }) => `
-    <article class="flight-summary">
-      <div class="flight-summary-top">
-        <div>
-          <p class="flight-summary-label">${escapeHtml(f.sentido)} · ${escapeHtml(day.name)}</p>
-          <p class="flight-summary-date">${escapeHtml(day.date)} 2026/2027 · ${escapeHtml(f.numero)}</p>
-        </div>
-        <span class="flight-cabin">${escapeHtml(f.cabina)}</span>
-      </div>
-      <div class="flight-summary-route">
-        <div>
-          <span class="flight-summary-code">${escapeHtml(f.origen.iata)}</span>
-          <span class="flight-summary-city">${escapeHtml(f.origen.ciudad)}</span>
-          <span class="flight-summary-time">${escapeHtml(f.origen.hora)} <small>${escapeHtml(f.origen.tz)}</small></span>
-        </div>
-        <div class="flight-summary-mid">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 1 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z" fill="currentColor"/></svg>
-          <span>${escapeHtml(f.duracion)}</span>
-        </div>
-        <div style="text-align:right;">
-          <span class="flight-summary-code">${escapeHtml(f.destino.iata)}</span>
-          <span class="flight-summary-city">${escapeHtml(f.destino.ciudad)}</span>
-          <span class="flight-summary-time">${escapeHtml(f.destino.hora)} <small>${escapeHtml(f.destino.tz)}</small></span>
-        </div>
-      </div>
-      <div class="flight-summary-foot">
-        <span>${escapeHtml(f.aerolinea)}</span>
-        <span>${escapeHtml(f.origen.aeropuerto)} → ${escapeHtml(f.destino.aeropuerto)}</span>
-      </div>
-    </article>
-  `).join('');
-}
-
-function renderCar() {
-  const grid = document.getElementById('carGrid');
-  if (!grid || typeof CAR_RENTAL === 'undefined') return;
-  const c = CAR_RENTAL;
-  const f = c.checkin_online.campos_formulario;
-  grid.innerHTML = `
-    <article class="car-card">
-      <div class="car-card-main">
-        <div class="car-badge-row">
-          <span class="flight-cabin">${escapeHtml(c.estado)}</span>
-          <span class="car-price">${c.precio_total.toFixed(2)} € <small>(${escapeHtml(c.impuestos)})</small></span>
-        </div>
-        <h3 class="car-title">${escapeHtml(c.vehiculo)}</h3>
-        <p class="car-sub">${escapeHtml(c.compania)} · ${escapeHtml(c.transmision)} · ${escapeHtml(c.grupo)} · Reserva ${escapeHtml(c.numero_reserva)}</p>
-        <p class="car-holder">Titular: <strong>${escapeHtml(c.titular)}</strong></p>
-        <div class="car-meta">
-          <div class="car-meta-item"><span class="flight-back-k">Recogida</span><span class="flight-back-v">28 dic 2026 · ${escapeHtml(c.recogida.hora_local)} ${escapeHtml(c.recogida.tz)}</span><span class="car-meta-small">${escapeHtml(c.recogida.oficina)}</span></div>
-          <div class="car-meta-item"><span class="flight-back-k">Devolución</span><span class="flight-back-v">4 ene 2027 · ${escapeHtml(c.devolucion.hora_local)} ${escapeHtml(c.devolucion.tz)}</span><span class="car-meta-small">${escapeHtml(c.devolucion.oficina)}</span></div>
-          <div class="car-meta-item"><span class="flight-back-k">Extras</span><span class="flight-back-v">${escapeHtml(c.extras.map(e => `${e.nombre} x${e.cantidad}`).join(', '))}</span></div>
-          <div class="car-meta-item"><span class="flight-back-k">Oficina</span><span class="flight-back-v">${escapeHtml(c.recogida.direccion)}</span><span class="car-meta-small">${escapeHtml(c.recogida.horario_oficina)}</span></div>
-        </div>
-      </div>
-      <div class="car-card-side">
-        <a class="btn-primary car-checkin-btn" href="${escapeHtml(c.checkin_online.url)}" target="_blank" rel="noopener noreferrer">Hacer check-in online</a>
-        <p class="car-copy-title">Datos para el formulario</p>
-        <div class="car-copy-row">
-          <span class="car-copy-label">Número de reserva</span>
-          <span class="car-copy-value" id="copy-reserva">${escapeHtml(f.numero_reserva)}</span>
-          <button type="button" class="car-copy-btn" data-copy="${escapeHtml(f.numero_reserva)}">Copiar</button>
-        </div>
-        <div class="car-copy-row">
-          <span class="car-copy-label">Apellidos</span>
-          <span class="car-copy-value">${escapeHtml(f.apellidos)}</span>
-          <button type="button" class="car-copy-btn" data-copy="${escapeHtml(f.apellidos)}">Copiar</button>
-        </div>
-        <div class="car-copy-row">
-          <span class="car-copy-label">Oficina</span>
-          <span class="car-copy-value">${escapeHtml(f.oficina)}</span>
-          <button type="button" class="car-copy-btn" data-copy="${escapeHtml(f.oficina)}">Copiar</button>
-        </div>
-        <p class="car-copy-note">Se copian los datos exactos para pegarlos en el check-in de TopCar.</p>
-      </div>
-    </article>
-  `;
-
-  grid.querySelectorAll('[data-copy]').forEach(btn => {
-    btn.addEventListener('click', async () => {
-      const value = btn.getAttribute('data-copy') || '';
-      try {
-        await navigator.clipboard.writeText(value);
-        btn.textContent = 'Copiado';
-        setTimeout(() => { btn.textContent = 'Copiar'; }, 1200);
-      } catch {
-        const ta = document.createElement('textarea');
-        ta.value = value; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
-        btn.textContent = 'Copiado';
-        setTimeout(() => { btn.textContent = 'Copiar'; }, 1200);
-      }
-    });
-  });
-}
-
-function renderNotes() {
-  const list = document.getElementById('notesList');
-  if (!list) return;
-  if (!NOTES.length) {
-    list.innerHTML = `<li class="note-item note-item-empty"><span class="note-bullet" aria-hidden="true"></span><span>No hay pendientes. Todo confirmado.</span></li>`;
-    return;
-  }
-  list.innerHTML = NOTES.map((note) => `
-    <li class="note-item">
-      <button type="button" class="note-edit-btn" data-note-id="${escapeHtml(note.id)}">
-        <span class="note-bullet" aria-hidden="true"></span>
-        <span class="note-text">${escapeHtml(note.text)}</span>
-        <span class="note-edit-tag">Editar / confirmar</span>
-      </button>
-    </li>
-  `).join('');
-
-  list.querySelectorAll('[data-note-id]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-note-id');
-      const note = NOTES.find((n) => n.id === id);
-      if (note) openModalForNote(note);
-    });
+    syncSharedState({renderAfter:true});
   });
 }
 
@@ -2034,7 +1763,18 @@ function setupNotesToggle() {
   });
 }
 
+function assignStableIds() {
+  WEEK.forEach((day) => {
+    day.activities.forEach((act, i) => {
+      if (!act._id && !act._customId) {
+        act._id = 'b-' + day.id + '-' + i + '-' + String(act.title||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40);
+      }
+    });
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  assignStableIds();
   mergeCustomEvents();
   render();
   renderFlights();
@@ -2046,6 +1786,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupNotesToggle();
   setupNotesModal();
   setupPackModal();
+  startSharedSync();
   registerServiceWorker();
 });
 
