@@ -2270,3 +2270,8 @@ p, h1, h2, h3, h4 {
   .pack-add-row{flex-direction:column}
   .pack-add-btn{width:100%}
 }
+
+
+/* edit button visibility */
+.card-edit-btn{background:#fff !important;border:1px solid #e3e7e5 !important;border-radius:8px !important;padding:6px !important;min-width:32px;min-height:32px;display:inline-flex;align-items:center;justify-content:center}
+.panel-edit-btn{margin-left:auto}

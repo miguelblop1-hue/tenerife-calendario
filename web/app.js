@@ -45,6 +45,7 @@ function getDayRange(activities) {
   endHour = clamp(endHour, startHour + 1, maxEnd);
   return { start: startHour, end: endHour, totalHours: Math.max(1, endHour - startHour) };
 }
+  window.__openEditModal = openEditModal;
 
 const WEEK = [
   {
@@ -1209,6 +1210,7 @@ function renderFlights() {
       <div class="flight-top">
         <span class="flight-badge">${escapeHtml(String(f.numero||'Vuelo'))}</span>
         <span class="flight-date">${escapeHtml(day.name)} · ${escapeHtml(day.date)}</span>
+        <button type="button" class="card-edit-btn panel-edit-btn" data-panel-edit="${escapeHtml(eventStableId(day.id,a))}" data-day-id="${escapeHtml(day.id)}" aria-label="Editar vuelo" title="Editar">✎</button>
       </div>
       <div class="flight-route">
         <div class="flight-point"><span class="flight-code">${escapeHtml(String(origenCode))}</span><span class="flight-time">${escapeHtml(salida)}</span></div>
@@ -1466,11 +1468,10 @@ function updateUI() {
   });
 
   // Show reservation blocks only on day 28 and day 4
-  const showReservations = day && (day.id === 'dia-28' || day.id === 'dia-4');
-  const flightsPanel = document.querySelector('.flights-panel:not(.car-panel)');
-  const carPanel = document.querySelector('.car-panel');
-  if (flightsPanel) flightsPanel.style.display = showReservations ? '' : 'none';
-  if (carPanel) carPanel.style.display = showReservations ? '' : 'none';
+  const showReservations = !!day && (day.id === 'dia-28' || day.id === 'dia-4' || currentIndex === 0 || currentIndex === WEEK.length - 1);
+  document.querySelectorAll('.flights-panel:not(.car-panel), .car-panel').forEach(p => {
+    p.style.display = showReservations ? '' : 'none';
+  });
 
   document.querySelectorAll('.day-panel').forEach((panel, index) => {
     panel.setAttribute('aria-hidden', String(index !== currentIndex));
@@ -2260,3 +2261,14 @@ function registerServiceWorker() {
     window.location.reload();
   });
 }
+
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-panel-edit]');
+  if (!btn) return;
+  e.preventDefault(); e.stopPropagation();
+  const id = btn.getAttribute('data-panel-edit');
+  for (const day of WEEK) {
+    const act = (day.activities||[]).find(a => eventStableId(day.id,a)===id);
+    if (act && window.__openEditModal) { window.__openEditModal(day.id, act); return; }
+  }
+});
