@@ -40,6 +40,9 @@
 html {
   scroll-behavior: smooth;
   -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
+  overflow-x: hidden;
 }
 
 body {
@@ -56,6 +59,7 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  touch-action: manipulation;
 }
 
 img {
@@ -1527,7 +1531,7 @@ p, h1, h2, h3, h4 {
   color: #2e3440;
 }
 
-.field-input {
+.field-input { font-size: 16px; 
   width: 100%;
   min-width: 0;
   padding: 13px 14px;
