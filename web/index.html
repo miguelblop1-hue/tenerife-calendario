@@ -26,10 +26,7 @@
             <h1 class="title">Calendario <span class="title-accent">semanal</span><img class="title-flag" src="https://upload.wikimedia.org/wikipedia/commons/6/67/Bandera_Provincial_de_Santa_Cruz_de_Tenerife.png" alt="Bandera de Santa Cruz de Tenerife" title="Tenerife" loading="lazy" decoding="async" /></h1>
             <p class="subtitle" id="weekRange">Del 28 dic al 4 ene · Madrid ↔ Tenerife</p>
           </div>
-          <div class="week-pill" aria-label="Semana actual">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            <span>8 días</span>
-          </div>
+
         </div>
       </div>
     </header>
@@ -47,15 +44,17 @@
     </nav>
 
     <main class="schedule-shell">
-      <div class="day-header">
+      <div class="day-header day-header-compact">
         <div class="day-header-left">
           <p class="day-header-label">Agenda del día</p>
-          <h2 class="day-header-title" id="dayTitle">Día 29</h2>
-          <p class="day-accommodation" id="dayAccommodation"></p>
+          <div class="day-title-row">
+            <h2 class="day-header-title" id="dayTitle">Día 29</h2>
+            <p class="day-header-date" id="dayDate">29 dic</p>
+          </div>
         </div>
-        <div class="day-header-right">
-          <p class="day-header-date" id="dayDate">29 dic</p>
+        <div class="day-header-right day-header-right-compact">
           <p class="day-header-count" id="dayCount">0 actividades</p>
+          <div class="day-accommodation" id="dayAccommodation"></div>
         </div>
       </div>
       <div class="weather-strip" id="weatherStrip" aria-label="Previsión del tiempo"></div>

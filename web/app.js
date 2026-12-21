@@ -706,9 +706,12 @@ function buildCard(activity, layoutInfo) {
   const topPct = (startOffsetMin / (TOTAL_HOURS * 60)) * 100;
   const heightPct = (durationMin / (TOTAL_HOURS * 60)) * 100;
 
-  const approxHeightPx = (durationMin / 60) * 78;
-  const isCompact = approxHeightPx < 150;
   const duration = formatDuration(activity.time, activity.end);
+  // Give more height for content-heavy cards so text is visible
+  const baseHeightPx = (durationMin / 60) * 100;
+  const textBoost = Math.min(140, Math.max(0, ((activity.title||'').length + (activity.location||'').length + (activity.peopleLabel||'').length - 40) * 1.2));
+  const minHeightPx = Math.max(150, baseHeightPx, 150 + textBoost);
+  const isCompact = minHeightPx < 180;
 
   const totalCols = layoutInfo ? layoutInfo.totalCols : 1;
   const col = layoutInfo ? layoutInfo.col : 0;
@@ -854,8 +857,9 @@ function buildCard(activity, layoutInfo) {
               ${activity._customId ? `<button type="button" class="card-delete" data-delete-id="${escapeHtml(activity._customId)}">Eliminar evento</button>` : ''}
             </div>`;
 
+  const slotHeightStyle = `max(calc(${heightPct}% - 6px), ${Math.round(minHeightPx)}px)`;
   return `
-    <div class="card-slot ${isCompact ? 'is-compact' : ''} ${totalCols > 1 ? 'is-parallel' : ''} ${isFlight ? 'is-flight' : ''}" style="top:calc(${topPct}% + 2px);height:calc(${heightPct}% - 6px);left:${leftStyle};width:${widthStyle};right:auto;">
+    <div class="card-slot ${isCompact ? 'is-compact' : ''} ${totalCols > 1 ? 'is-parallel' : ''} ${isFlight ? 'is-flight' : ''}" style="top:calc(${topPct}% + 2px);height:${slotHeightStyle};min-height:${Math.round(minHeightPx)}px;left:${leftStyle};width:${widthStyle};right:auto;">
       <button
         class="card type-${escapeHtml(type)} ${isFlight ? 'card-flight' : ''}"
         type="button"
