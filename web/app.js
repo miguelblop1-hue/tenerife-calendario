@@ -1855,7 +1855,7 @@ function setupModal() {
 
 /* -------------------- PACK / MALETA -------------------- */
 const PACK_KEY = 'tenerife-pack-v1';
-const PACK_PEOPLE = ['Miguel', 'Carmen', 'Irene', 'Carlota', 'Jorge', 'Gonzalo', 'Cristina', 'Alejandro', 'Mencía'];
+const PACK_PEOPLE = ['Miguel', 'Carmen', 'Jorge', 'Gonzalo', 'Cristina', 'Cris', 'Yago', 'Miguel P'];
 const DEFAULT_PACK_ITEMS = [
   { id:'p-doc', label:'DNI / documentación', qty:1, checked:false },
   { id:'p-tarjetas', label:'Tarjetas / dinero', qty:1, checked:false },
@@ -1890,8 +1890,22 @@ function loadPackAll() {
 function savePackAll(all) { localStorage.setItem(PACK_KEY, JSON.stringify(all || {})); }
 function getPackForPerson(name) {
   const all = loadPackAll();
-  if (!all[name]) { all[name] = defaultPackForPerson(); savePackAll(all); }
-  return all[name];
+  if (!all[name]) {
+    all[name] = defaultPackForPerson();
+    savePackAll(all);
+    return all[name];
+  }
+  // ensure ropa group exists (migration for older saved data)
+  const data = all[name];
+  data.items = Array.isArray(data.items) ? data.items : [];
+  data.groups = Array.isArray(data.groups) ? data.groups : [];
+  const hasRopa = data.groups.some(g => g && (g.id === 'g-ropa' || g.label === 'Ropa cómoda para 8 días'));
+  if (!hasRopa) {
+    data.groups.push(JSON.parse(JSON.stringify(DEFAULT_ROPA_GROUP)));
+    all[name] = data;
+    savePackAll(all);
+  }
+  return data;
 }
 function setPackForPerson(name, data) {
   const all = loadPackAll();
