@@ -1932,6 +1932,13 @@ function renderPack() {
   const prog = document.getElementById('packProgress');
   if (!list) return;
   const data = getPackForPerson(currentPackPerson);
+  // guarantee ropa group is present in rendered data
+  data.items = Array.isArray(data.items) ? data.items : [];
+  data.groups = Array.isArray(data.groups) ? data.groups : [];
+  if (!data.groups.some(g => g && (g.id === 'g-ropa' || (g.label||'').toLowerCase().includes('ropa c')))) {
+    data.groups.unshift(JSON.parse(JSON.stringify(DEFAULT_ROPA_GROUP)));
+    setPackForPerson(currentPackPerson, data);
+  }
   if (personSel && personSel.options.length === 0) {
     personSel.innerHTML = PACK_PEOPLE.map(p=>`<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
   }
