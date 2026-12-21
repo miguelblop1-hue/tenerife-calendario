@@ -338,7 +338,7 @@ const WEEK = [
         location: 'Parque Nacional del Teide',
         people: ['Todos'],
         peopleLabel: 'Todos',
-        image: 'https://images.unsplash.com/photo-1605443791607-80a259dd3c3c?auto=format&fit=crop&w=1200&q=70',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Teide_2011.jpg/1280px-Teide_2011.jpg',
         description: 'Excursión al Teide por la mañana (en el borrador aparece como "el día Teide"; confirmar si ocupa también parte de la tarde). Llevar abrigo, agua y protección solar.'
       },
       {
