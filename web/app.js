@@ -1800,20 +1800,20 @@ function assignStableIds() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  assignStableIds();
-  mergeCustomEvents();
-  render();
-  renderFlights();
-  renderCar();
-  renderNotes();
-  setupSwipe();
-  setupControls();
-  setupModal();
-  setupNotesToggle();
-  setupNotesModal();
-  setupPackModal();
-  startSharedSync();
-  registerServiceWorker();
+  try { assignStableIds(); } catch(e) { console.error(e); }
+  try { mergeCustomEvents(); } catch(e) { console.error(e); }
+  try { render(); } catch(e) { console.error(e); }
+  try { renderFlights(); } catch(e) { console.error(e); }
+  try { renderCar(); } catch(e) { console.error(e); }
+  try { renderNotes(); } catch(e) { console.error(e); }
+  try { setupControls(); } catch(e) { console.error(e); }
+  try { setupModal(); } catch(e) { console.error(e); }
+  try { setupNotesToggle(); } catch(e) { console.error(e); }
+  try { setupNotesModal(); } catch(e) { console.error(e); }
+  try { setupPackModal(); } catch(e) { console.error(e); }
+  try { setupSwipe(); } catch(e) { console.error(e); }
+  try { startSharedSync(); } catch(e) { console.error(e); }
+  try { registerServiceWorker(); } catch(e) { console.error(e); }
 });
 
 
