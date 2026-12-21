@@ -120,7 +120,7 @@ const WEEK = [
         location: 'Zona local (por confirmar)',
         people: ['Gonzalo'],
         peopleLabel: 'Gonzalo',
-        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Palacio%20de%20la%20Capitan%C3%ADa%20General%20de%20Canarias%2001.jpg?width=1280',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fuerte%20de%20Almeyda%2C%20Museo%20Militar%2C%20Santa%20Cruz%20de%20Tenerife%2C%20Canarias%2C%20Espa%C3%B1a.JPG?width=1280',
         description: 'Visita al cuartel, la casa donde vivieron, etc. Plan en paralelo al grupo de Loro Parque. Pendiente concretar ubicaciones y horario exacto.'
       },
       {
