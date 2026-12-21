@@ -756,8 +756,12 @@ function pickImageForEvent({type='visita', title='', location='', description=''
 }
 
 function timeToMinutes(timeStr) {
+  if (timeStr === '24:00') return 24 * 60;
+  if (!timeStr || typeof timeStr !== 'string' || !timeStr.includes(':')) return 0;
   const [h, m] = timeStr.split(':').map(Number);
-  return h * 60 + m;
+  const hh = Number.isFinite(h) ? h : 0;
+  const mm = Number.isFinite(m) ? m : 0;
+  return hh * 60 + mm;
 }
 
 function clamp(value, min, max) {
@@ -1128,25 +1132,32 @@ function buildDayPanel(day, index) {
   // Group into rows by overlap/layout columns so parallels sit side-by-side
   const rows = [];
   const placed = new Set();
-  const sorted = visible.slice().sort((a,b) => timeToMinutes(a.time) - timeToMinutes(b.time) || timeToMinutes(a.end)-timeToMinutes(b.end));
+  const safeMin = (v) => { const n = timeToMinutes(v); return Number.isFinite(n) ? n : 0; };
+  const sorted = visible.slice().sort((a,b) => (safeMin(a.time) - safeMin(b.time)) || (safeMin(a.end)-safeMin(b.end)) || String(a.title||'').localeCompare(String(b.title||'')));
   sorted.forEach((act) => {
     if (placed.has(act)) return;
-    // find all activities that overlap with this act (same visual row group)
     const group = [act];
     placed.add(act);
-    // collect overlapping cluster
     let changed = true;
     while (changed) {
       changed = false;
       sorted.forEach((other) => {
         if (placed.has(other)) return;
-        const overlaps = group.some(g => timeToMinutes(other.time) < timeToMinutes(g.end) && timeToMinutes(other.end) > timeToMinutes(g.time));
+        const overlaps = group.some(g => safeMin(other.time) < safeMin(g.end) && safeMin(other.end) > safeMin(g.time));
         if (overlaps) { group.push(other); placed.add(other); changed = true; }
       });
     }
-    group.sort((a,b) => timeToMinutes(a.time)-timeToMinutes(b.time));
+    group.sort((a,b) => (safeMin(a.time)-safeMin(b.time)) || (safeMin(a.end)-safeMin(b.end)));
     rows.push(group);
   });
+  // safety: never lose events
+  const rowCount = rows.reduce((n,g)=>n+g.length,0);
+  if (rowCount !== visible.length) {
+    const seen = new Set();
+    const flat = [];
+    sorted.forEach(a => { const k = a._stableId || eventStableId(day.id,a); if (seen.has(k)) return; seen.add(k); flat.push([a]); });
+    rows.length = 0; flat.forEach(r => rows.push(r));
+  }
 
   let cardsHtml = '';
   if (!visible.length) {
