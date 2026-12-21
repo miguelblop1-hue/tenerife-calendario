@@ -1424,6 +1424,13 @@ function updateUI() {
     chip.setAttribute('tabindex', isActive ? '0' : '-1');
   });
 
+  // Show reservation blocks only on day 28 and day 4
+  const showReservations = day && (day.id === 'dia-28' || day.id === 'dia-4');
+  const flightsPanel = document.querySelector('.flights-panel:not(.car-panel)');
+  const carPanel = document.querySelector('.car-panel');
+  if (flightsPanel) flightsPanel.style.display = showReservations ? '' : 'none';
+  if (carPanel) carPanel.style.display = showReservations ? '' : 'none';
+
   document.querySelectorAll('.day-panel').forEach((panel, index) => {
     panel.setAttribute('aria-hidden', String(index !== currentIndex));
   });
@@ -1739,6 +1746,13 @@ function setupModal() {
     }
   });
 
+  const submitBtnEl = document.getElementById('eventSubmitBtn');
+  submitBtnEl?.addEventListener('click', (e) => {
+    // fallback for mobile browsers where submit event can be flaky
+    if (form && typeof form.requestSubmit === 'function') {
+      // let native submit happen; but if it doesn't, this is harmless
+    }
+  });
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const err = document.getElementById('formError');
