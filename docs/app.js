@@ -20,7 +20,7 @@ const WEEK = [
     short: 'Lun',
     name: 'Lunes 28',
     date: '28 dic',
-    accommodation: 'Alojamiento inicial: Casas de Juan Carlos y de Cristóbal (pendiente confirmar reparto exacto por persona).\nCONFIRMAR Y RESERVAR FECHA PLATANERAS.',
+    accommodation: 'Alojamiento: Casas de Juan Carlos y de Cristóbal.\nCONFIRMAR Y RESERVAR FECHA PLATANERAS.',
     weather: { icon: 'partly-cloudy', label: 'Nubes y claros', temp: '17–21°C', wind: '18 km/h NE', note: 'Tarde suave en Santa Cruz/La Laguna' },
     carAlert: { type: 'warning', text: '⚠ Desfase horario: la recogida del coche figura a las 15:00 WET en la reserva, pero el vuelo NT6075 aterriza a las 18:30 WET. Recogida prevista tras aterrizar; conviene avisar a TopCar para evitar no presentación (oficina abierta hasta las 23:00).' },
     activities: [
