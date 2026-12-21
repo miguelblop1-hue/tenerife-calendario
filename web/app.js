@@ -20,7 +20,7 @@ const WEEK = [
     short: 'Lun',
     name: 'Lunes 28',
     date: '28 dic',
-    accommodation: 'Alojamiento inicial: Casas de Juan Carlos y de Cristóbal (pendiente confirmar reparto exacto por persona).',
+    accommodation: 'Alojamiento inicial: Casas de Juan Carlos y de Cristóbal (pendiente confirmar reparto exacto por persona).\nCONFIRMAR Y RESERVAR FECHA PLATANERAS.',
     weather: { icon: 'partly-cloudy', label: 'Nubes y claros', temp: '17–21°C', wind: '18 km/h NE', note: 'Tarde suave en Santa Cruz/La Laguna' },
     activities: [
       {
@@ -940,7 +940,15 @@ function updateUI() {
     activeFilter === 'Todos' ? countLabel : `${countLabel} (de ${total})`;
 
   const acc = document.getElementById('dayAccommodation');
-  acc.textContent = day.accommodation || '';
+  const accText = day.accommodation || '';
+  const parts = accText.split('\n');
+  if (parts.length > 1) {
+    acc.innerHTML = `<span class="acc-main">${escapeHtml(parts[0])}</span><span class="acc-alert"><span class="acc-alert-dot" aria-hidden="true"></span>${escapeHtml(parts.slice(1).join(' '))}</span>`;
+    acc.classList.add('has-alert');
+  } else {
+    acc.textContent = accText;
+    acc.classList.remove('has-alert');
+  }
 
   renderWeather(day);
 
@@ -1329,24 +1337,34 @@ function setupModal() {
 const PACK_KEY = 'tenerife-pack-v1';
 const PACK_PEOPLE = ['Miguel', 'Cristina', 'Gonzalo', 'Carmen', 'Jorge', 'Cris'];
 const DEFAULT_PACK_ITEMS = [
-  'DNI / documentación',
-  'Billetes / reserva Gotogate (NT6075 ida, NT6064 vuelta)',
-  'Móvil + cargador',
-  'Batería externa',
-  'Ropa cómoda para 8 días',
-  'Abrigo / capa para el Teide (frío y viento)',
-  'Chubasquero o cortavientos ligero',
-  'Zapatillas para caminar (Anaga / Teide)',
-  'Bañador y toalla',
-  'Chanclas',
-  'Protector solar y gafas de sol',
-  'Gorra / sombrero',
-  'Neceser (cepillo, gel, etc.)',
-  'Medicamentos personales',
-  'Botella de agua reutilizable',
-  'Mochila pequeña de excursión',
-  'Lomo/jamón para llevar (encargo familiar)',
-  'Bocatas/snacks para excursión (día 1, opción)'
+  { id: 'p-doc', text: 'DNI / documentación', done: false },
+  { id: 'p-vuelos', text: 'Billetes / reserva Gotogate (NT6075 ida, NT6064 vuelta)', done: false },
+  { id: 'p-movil', text: 'Móvil + cargador', done: false },
+  { id: 'p-bateria', text: 'Batería externa', done: false },
+  { id: 'p-ropa', text: 'Ropa cómoda para 8 días', done: false, group: true, open: false, children: [
+    { id: 'p-ropa-calz', text: 'Calzoncillos / bragas', qty: 8, done: false },
+    { id: 'p-ropa-calc', text: 'Calcetines', qty: 8, done: false },
+    { id: 'p-ropa-camis', text: 'Camisetas', qty: 6, done: false },
+    { id: 'p-ropa-camisas', text: 'Camisas / polos', qty: 2, done: false },
+    { id: 'p-ropa-plargo', text: 'Pantalones largos', qty: 2, done: false },
+    { id: 'p-ropa-pcorto', text: 'Pantalones cortos', qty: 2, done: false },
+    { id: 'p-ropa-dep', text: 'Ropa de deporte', qty: 2, done: false },
+    { id: 'p-ropa-pijama', text: 'Pijama', qty: 1, done: false },
+    { id: 'p-ropa-sud', text: 'Sudadera / jersey', qty: 1, done: false }
+  ]},
+  { id: 'p-abrigo', text: 'Abrigo / capa para el Teide (frío y viento)', done: false },
+  { id: 'p-chub', text: 'Chubasquero o cortavientos ligero', done: false },
+  { id: 'p-zap', text: 'Zapatillas para caminar (Anaga / Teide)', done: false },
+  { id: 'p-bano', text: 'Bañador y toalla', done: false },
+  { id: 'p-chanclas', text: 'Chanclas', done: false },
+  { id: 'p-sol', text: 'Protector solar y gafas de sol', done: false },
+  { id: 'p-gorra', text: 'Gorra / sombrero', done: false },
+  { id: 'p-neceser', text: 'Neceser (cepillo, gel, etc.)', done: false },
+  { id: 'p-meds', text: 'Medicamentos personales', done: false },
+  { id: 'p-botella', text: 'Botella de agua reutilizable', done: false },
+  { id: 'p-mochila', text: 'Mochila pequeña de excursión', done: false },
+  { id: 'p-lomo', text: 'Lomo/jamón para llevar (encargo familiar)', done: false },
+  { id: 'p-bocatas', text: 'Bocatas/snacks para excursión (día 1, opción)', done: false }
 ];
 
 function loadPackState() {
@@ -1354,10 +1372,56 @@ function loadPackState() {
 }
 function savePackState(state) { localStorage.setItem(PACK_KEY, JSON.stringify(state)); }
 
+function cloneDefaultPack() {
+  return JSON.parse(JSON.stringify(DEFAULT_PACK_ITEMS));
+}
+
 function getPackForPerson(person) {
   const state = loadPackState();
-  if (!state[person]) {
-    state[person] = { items: DEFAULT_PACK_ITEMS.map((text, i) => ({ id: 'p'+i, text, done: false })) };
+  if (!state[person] || !Array.isArray(state[person].items)) {
+    state[person] = { items: cloneDefaultPack() };
+    savePackState(state);
+    return state[person];
+  }
+  // Migrate old string-based items to new structure
+  const items = state[person].items;
+  const isOld = items.length && typeof items[0].text === 'string' && !items.some(it => it.group) && items.some(it => it.id === 'p0' || it.id === 'p4');
+  if (isOld) {
+    // keep user's checked state by text match where possible
+    const defaults = cloneDefaultPack();
+    defaults.forEach(def => {
+      const match = items.find(it => it.text === def.text);
+      if (match) def.done = !!match.done;
+      if (def.children) {
+        def.children.forEach(ch => { ch.done = false; });
+      }
+    });
+    // also keep any custom items user added
+    items.forEach(it => {
+      const inDefaults = defaults.find(d => d.text === it.text);
+      if (!inDefaults) defaults.push({ id: it.id || ('p'+Date.now()), text: it.text, done: !!it.done });
+    });
+    state[person] = { items: defaults };
+    savePackState(state);
+  }
+  // Normalize text updates
+  state[person].items.forEach(it => {
+    if (it.group && it.children) {
+      it.children.forEach(ch => { if (ch && ch.text === 'Calzoncillos / braguitas') ch.text = 'Calzoncillos / bragas'; });
+    }
+  });
+
+  // Ensure ropa group exists
+  if (!state[person].items.some(it => it.group && it.id === 'p-ropa')) {
+    const defaults = cloneDefaultPack();
+    const ropa = defaults.find(it => it.id === 'p-ropa');
+    const idx = state[person].items.findIndex(it => (it.text||'').toLowerCase().includes('ropa cómoda'));
+    if (idx >= 0) {
+      ropa.done = !!state[person].items[idx].done;
+      state[person].items[idx] = ropa;
+    } else {
+      state[person].items.splice(4, 0, ropa);
+    }
     savePackState(state);
   }
   return state[person];
@@ -1369,6 +1433,18 @@ function setPackForPerson(person, data) {
   savePackState(state);
 }
 
+function countPackDone(items) {
+  let done = 0, total = 0;
+  items.forEach(it => {
+    if (it.group && Array.isArray(it.children)) {
+      it.children.forEach(ch => { total++; if (ch.done) done++; });
+    } else {
+      total++; if (it.done) done++;
+    }
+  });
+  return { done, total };
+}
+
 function renderPack() {
   const personSel = document.getElementById('packPerson');
   const list = document.getElementById('packList');
@@ -1376,19 +1452,63 @@ function renderPack() {
   if (!personSel || !list) return;
   const person = personSel.value || PACK_PEOPLE[0];
   const data = getPackForPerson(person);
-  const done = data.items.filter(i => i.done).length;
-  progress.textContent = `${done}/${data.items.length} listos`;
+  const { done, total } = countPackDone(data.items);
+  progress.textContent = `${done}/${total} listos`;
 
-  list.innerHTML = data.items.map(item => `
-    <li class="pack-item ${item.done ? 'is-done' : ''}">
-      <label class="pack-check">
-        <input type="checkbox" data-pack-id="${escapeHtml(item.id)}" ${item.done ? 'checked' : ''} />
-        <span class="pack-text">${escapeHtml(item.text)}</span>
-      </label>
-      <button type="button" class="pack-del" data-pack-del="${escapeHtml(item.id)}" aria-label="Quitar">×</button>
-    </li>
-  `).join('');
+  list.innerHTML = data.items.map(item => {
+    if (item.group && Array.isArray(item.children)) {
+      const gDone = item.children.filter(c => c.done).length;
+      const allDone = item.children.length > 0 && gDone === item.children.length;
+      return `
+      <li class="pack-row ${allDone ? 'is-done' : ''}">
+        <div class="pack-item pack-group">
+          <div class="pack-group-head">
+            <button type="button" class="pack-toggle" data-pack-toggle="${escapeHtml(item.id)}" aria-expanded="${item.open ? 'true' : 'false'}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="transform:${item.open ? 'rotate(90deg)' : 'rotate(0)'};transition:transform .15s"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+            <div class="pack-check pack-check-right">
+              <span class="pack-text">${escapeHtml(item.text)}</span>
+              <span class="pack-count">${gDone}/${item.children.length}</span>
+              <input type="checkbox" data-pack-group="${escapeHtml(item.id)}" ${allDone ? 'checked' : ''} />
+            </div>
+          </div>
+          <ul class="pack-children" ${item.open ? '' : 'hidden'}>
+            ${item.children.map(ch => `
+              <li class="pack-child ${ch.done ? 'is-done' : ''}">
+                <label class="pack-check pack-check-right">
+                  <span class="pack-qty-label">${Number(ch.qty)||0}×</span>
+                  <span class="pack-text">${escapeHtml(ch.text)}</span>
+                  <input type="checkbox" data-pack-child="${escapeHtml(item.id)}::${escapeHtml(ch.id)}" ${ch.done ? 'checked' : ''} />
+                </label>
+                <div class="pack-qty-wrap">
+                  <button type="button" class="pack-qty-btn" data-qty-dec="${escapeHtml(item.id)}::${escapeHtml(ch.id)}" aria-label="Menos">−</button>
+                  <input class="pack-qty" type="number" min="0" max="99" value="${Number(ch.qty)||0}" data-qty="${escapeHtml(item.id)}::${escapeHtml(ch.id)}" />
+                  <button type="button" class="pack-qty-btn" data-qty-inc="${escapeHtml(item.id)}::${escapeHtml(ch.id)}" aria-label="Más">+</button>
+                </div>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+        <button type="button" class="pack-del" data-pack-del="${escapeHtml(item.id)}" aria-label="Borrar" title="Borrar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M7 7l1 12h8l1-12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </li>`;
+    }
+    return `
+    <li class="pack-row ${item.done ? 'is-done' : ''}">
+      <div class="pack-item">
+        <label class="pack-check pack-check-right">
+          <span class="pack-text">${escapeHtml(item.text)}</span>
+          <input type="checkbox" data-pack-id="${escapeHtml(item.id)}" ${item.done ? 'checked' : ''} />
+        </label>
+      </div>
+      <button type="button" class="pack-del" data-pack-del="${escapeHtml(item.id)}" aria-label="Borrar" title="Borrar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M7 7l1 12h8l1-12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </li>`;
+  }).join('');
 
+  // simple items
   list.querySelectorAll('[data-pack-id]').forEach(cb => {
     cb.addEventListener('change', () => {
       const id = cb.getAttribute('data-pack-id');
@@ -1397,10 +1517,75 @@ function renderPack() {
       if (it) { it.done = cb.checked; setPackForPerson(person, d); renderPack(); }
     });
   });
+
+  // group toggle
+  list.querySelectorAll('[data-pack-toggle]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-pack-toggle');
+      const d = getPackForPerson(person);
+      const it = d.items.find(x => x.id === id);
+      if (it) { it.open = !it.open; setPackForPerson(person, d); renderPack(); }
+    });
+  });
+
+  // group check
+  list.querySelectorAll('[data-pack-group]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      const id = cb.getAttribute('data-pack-group');
+      const d = getPackForPerson(person);
+      const it = d.items.find(x => x.id === id);
+      if (it && it.children) { it.children.forEach(ch => ch.done = cb.checked); setPackForPerson(person, d); renderPack(); }
+    });
+  });
+
+  // child check
+  list.querySelectorAll('[data-pack-child]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      const [gid, cid] = cb.getAttribute('data-pack-child').split('::');
+      const d = getPackForPerson(person);
+      const g = d.items.find(x => x.id === gid);
+      const ch = g && g.children && g.children.find(x => x.id === cid);
+      if (ch) { ch.done = cb.checked; setPackForPerson(person, d); renderPack(); }
+    });
+  });
+
+  // qty inputs
+  list.querySelectorAll('[data-qty]').forEach(inp => {
+    inp.addEventListener('change', () => {
+      const [gid, cid] = inp.getAttribute('data-qty').split('::');
+      const d = getPackForPerson(person);
+      const g = d.items.find(x => x.id === gid);
+      const ch = g && g.children && g.children.find(x => x.id === cid);
+      if (ch) { ch.qty = Math.max(0, Math.min(99, parseInt(inp.value || '0', 10))); setPackForPerson(person, d); renderPack(); }
+    });
+  });
+  list.querySelectorAll('[data-qty-dec]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const [gid, cid] = btn.getAttribute('data-qty-dec').split('::');
+      const d = getPackForPerson(person);
+      const g = d.items.find(x => x.id === gid);
+      const ch = g && g.children && g.children.find(x => x.id === cid);
+      if (ch) { ch.qty = Math.max(0, (Number(ch.qty)||0)-1); setPackForPerson(person, d); renderPack(); }
+    });
+  });
+  list.querySelectorAll('[data-qty-inc]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const [gid, cid] = btn.getAttribute('data-qty-inc').split('::');
+      const d = getPackForPerson(person);
+      const g = d.items.find(x => x.id === gid);
+      const ch = g && g.children && g.children.find(x => x.id === cid);
+      if (ch) { ch.qty = Math.min(99, (Number(ch.qty)||0)+1); setPackForPerson(person, d); renderPack(); }
+    });
+  });
+
+  // delete
   list.querySelectorAll('[data-pack-del]').forEach(btn => {
     btn.addEventListener('click', () => {
       const id = btn.getAttribute('data-pack-del');
       const d = getPackForPerson(person);
+      const item = d.items.find(x => x.id === id);
+      const name = item ? item.text : 'este elemento';
+      if (!confirm(`¿Borrar "${name}" de la maleta? Esta acción no se puede deshacer.`)) return;
       d.items = d.items.filter(x => x.id !== id);
       setPackForPerson(person, d);
       renderPack();
