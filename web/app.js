@@ -589,12 +589,19 @@ async function addCustomEvent(event) {
   if (res && res.state) {
     saveCustomEvents(res.state.events || []);
     saveDeletedIds(res.state.deleted || []);
-    return;
+    saveEdits(res.state.edits && typeof res.state.edits === 'object' ? res.state.edits : {});
+    _lastStateSig = JSON.stringify({
+      events: Array.isArray(res.state.events) ? res.state.events : [],
+      deleted: Array.isArray(res.state.deleted) ? res.state.deleted : [],
+      edits: res.state.edits && typeof res.state.edits === 'object' ? res.state.edits : {}
+    });
+    return true;
   }
-  // fallback local
+  // fallback local (keep locally; will migrate on next sync)
   const events = loadCustomEvents();
   events.push(event);
   saveCustomEvents(events);
+  return false;
 }
 
 let _lastStateSig = '';
@@ -622,8 +629,19 @@ async function syncSharedState({renderAfter=true, migrateLocal=false}={}) {
     }
   }
 
+  // Preserve local-only events that server doesn't know yet (avoids disappearing just-created events)
+  const mergedEvents = Array.isArray(state.events) ? [...state.events] : [...serverEvents];
+  const mergedDeleted = new Set(Array.isArray(state.deleted) ? state.deleted : serverDeleted);
+  const mergedIds = new Set(mergedEvents.map(e => e && e.id));
+  for (const evt of loadCustomEvents()) {
+    if (!evt || !evt.id) continue;
+    if (mergedDeleted.has(evt.id) || mergedIds.has(evt.id)) continue;
+    mergedEvents.push(evt);
+    apiAddEvent(evt).catch(()=>{});
+  }
+
   const finalState = {
-    events: Array.isArray(state.events) ? state.events : serverEvents,
+    events: mergedEvents,
     deleted: Array.isArray(state.deleted) ? state.deleted : serverDeleted,
     edits: state.edits && typeof state.edits === 'object' ? state.edits : serverEdits
   };
@@ -634,7 +652,7 @@ async function syncSharedState({renderAfter=true, migrateLocal=false}={}) {
   saveDeletedIds(finalState.deleted);
   saveEdits(finalState.edits);
   mergeCustomEvents();
-  if (renderAfter && !isDragging) { try{render();}catch(e){console.error(e)} try{renderFlights();}catch(e){} try{renderCar();}catch(e){} }
+  if (renderAfter && !isDragging) { render(); renderFlights(); renderCar(); }
   return true;
 }
 
@@ -676,7 +694,7 @@ function mergeCustomEvents() {
         location: evt.location || 'Por confirmar',
         people: Array.isArray(evt.people) && evt.people.length ? evt.people : ['Todos'],
         peopleLabel: evt.peopleLabel || 'Todos',
-        image: evt.image || pickImageForType(evt.type || 'visita'),
+        image: evt.image || pickImageForEvent({type: evt.type || 'visita', title: evt.title || '', location: evt.location || '', description: evt.description || ''}),
         description: evt.description || 'Sin descripción.'
       });
     } catch (e) {
@@ -707,17 +725,35 @@ function pickImageForType(type) {
     comida: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=70',
     playa: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=70',
     naturaleza: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=70',
-    familia: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=70',
-    traslado: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=70',
-    vuelo: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=70',
-    coche: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=70'
+    familia: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1200&q=70',
+    traslado: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=70'
   };
   return images[type] || images.visita;
 }
 
-/* ---------------------------------------------------------
-   HELPERS
---------------------------------------------------------- */
+function pickImageForEvent({type='visita', title='', location='', description=''} = {}) {
+  const text = `${title} ${location} ${description}`.toLowerCase();
+  const has = (...words) => words.some(w => text.includes(w));
+  if (has('teide', 'cañadas', 'canadas')) return 'https://commons.wikimedia.org/wiki/Special:FilePath/Teide%20-%20Teide%20National%20Park%20%28Tenerife%29%2001.jpg?width=1280';
+  if (has('loro parque')) return 'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=70';
+  if (has('siam park','siam')) return 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=70';
+  if (has('masca')) return 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=70';
+  if (has('anaga','teresitas','taganana')) return 'https://commons.wikimedia.org/wiki/Special:FilePath/Playa%20de%20Las%20Teresitas%20en%20Santa%20Cruz.jpg?width=1280';
+  if (has('garachico')) return 'https://commons.wikimedia.org/wiki/Special:FilePath/Garachico%20%2822%29.jpg?width=1280';
+  if (has('la laguna','laguna')) return 'https://commons.wikimedia.org/wiki/Special:FilePath/La%20Laguna%20BW%201.JPG?width=1280';
+  if (has('candelaria')) return 'https://commons.wikimedia.org/wiki/Special:FilePath/Bas%C3%ADlica%20de%20Nuestra%20Se%C3%B1ora%20de%20la%20Candelaria%2C%20Candelaria%2C%20Tenerife%2C%20Espa%C3%B1a%2C%202012-12-12%2C%20DD%2002.jpg?width=1280';
+  if (has('puerto de la cruz')) return 'https://commons.wikimedia.org/wiki/Special:FilePath/Puerto%20de%20la%20Cruz%20-%20Playa%20Jard%C3%ADn%20y%20Castillo%20San%20Felipe%20Dec%202017.jpg?width=1280';
+  if (has('santa cruz')) return 'https://commons.wikimedia.org/wiki/Special:FilePath/At%20Plaza%20de%20Espa%C3%B1a%2C%20Santa%20Cruz%20de%20Tenerife%202019%20009.jpg?width=1280';
+  if (has('los gigantes','acantilado')) return 'https://commons.wikimedia.org/wiki/Special:FilePath/Acantilados%20de%20Los%20Gigantes.jpg?width=1280';
+  if (has('playa','baño','piscina','costa','mar ','océano','oceano','snorkel')) return 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=70';
+  if (has('vuelo','avion','avión','aeropuerto','binter','despegue','aterriz')) return 'https://commons.wikimedia.org/wiki/Special:FilePath/EC-NFA%20Embraer%20E195-E2%20Binter%20VGO.jpg?width=1280';
+  if (has('coche','alquiler','topcar','conduc','carretera','parking','recogida coche','devolución coche','devolucion coche')) return 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=70';
+  if (has('comida','cena','almuerzo','restaurante','guachinche','tapas','desayuno','brunch')) return 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=70';
+  if (has('cumple','familia','casa','reunión','reunion','visita familiar')) return 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1200&q=70';
+  if (has('sender','camino','ruta','excurs','mirador','montaña','naturaleza')) return 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=70';
+  return pickImageForType(type);
+}
+
 function timeToMinutes(timeStr) {
   const [h, m] = timeStr.split(':').map(Number);
   return h * 60 + m;
@@ -1804,7 +1840,7 @@ function setupModal() {
         location: location || 'Por confirmar',
         people,
         peopleLabel,
-        image: imageUrl || pickImageForType(type),
+        image: imageUrl || pickImageForEvent({type, title, location, description}),
         description: description || 'Sin descripción.'
       };
       const custom = loadCustomEvents();
