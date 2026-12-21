@@ -2241,7 +2241,8 @@ document.addEventListener('DOMContentLoaded', () => {
   try { setupPackModal(); } catch(e) { console.error(e); }
   try { setupSwipe(); } catch(e) { console.error(e); }
   try { startSharedSync(); } catch(e) { console.error(e); }
-  try { registerServiceWorker(); } catch(e) { console.error(e); }
+  try { console.log('Tenerife app v82');
+registerServiceWorker(); } catch(e) { console.error(e); }
 });
 
 
