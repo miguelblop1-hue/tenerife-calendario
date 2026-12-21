@@ -149,7 +149,7 @@ p, h1, h2, h3, h4 {
 
 .title {
   font-family: var(--header-font);
-  font-size: clamp(34px, 5.5vw, 54px);
+  font-size: clamp(30px, 4.8vw, 50px);
   line-height: 1.06;
   font-weight: 700;
   color: #14161a;
@@ -2060,3 +2060,34 @@ p, h1, h2, h3, h4 {
 .day-alert-slot { margin: 4px 0 6px; }
 .day-alert-slot:empty { display:none; margin:0; }
 .day-alert-slot .day-alert { margin-top:0; }
+
+
+/* filter dropdown */
+.filter-select {
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid #dfe8e3;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 160px;
+  cursor: pointer;
+}
+.filter-select:focus { outline: 2px solid rgba(46,125,91,0.18); border-color: #9fceb8; }
+
+
+/* alert clamp + leer mas */
+.day-alert-text { display: inline; }
+.day-alert-toggle { display:none; border:none; background:none; padding:0; margin-left:6px; font:inherit; font-size:12px; font-weight:800; color:#7a5a12; text-decoration:underline; cursor:pointer; white-space:nowrap; }
+@media (max-width:700px){
+  .day-alert-text {
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+  .day-alert.is-expanded .day-alert-text { display:inline; -webkit-line-clamp:unset; overflow:visible; }
+  .day-alert-toggle { display:inline; }
+}

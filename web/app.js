@@ -10,9 +10,41 @@
  * =========================================================
  */
 
+const DAY_MIN = 8;
+const DAY_MAX = 24;
 const DAY_START = 8;
 const DAY_END = 24;
 const TOTAL_HOURS = DAY_END - DAY_START;
+
+function getDayRange(activities) {
+  const minStart = DAY_MIN;
+  const maxEnd = DAY_MAX;
+  if (!activities || !activities.length) {
+    return { start: 10, end: 20, totalHours: 10 };
+  }
+  let earliest = Infinity;
+  let latest = -Infinity;
+  activities.forEach((a) => {
+    const s = timeToMinutes(a.time);
+    const e = timeToMinutes(a.end === '00:00' ? '24:00' : a.end);
+    if (!Number.isFinite(s) || !Number.isFinite(e)) return;
+    earliest = Math.min(earliest, s);
+    latest = Math.max(latest, e);
+  });
+  if (!Number.isFinite(earliest) || !Number.isFinite(latest)) {
+    return { start: 10, end: 20, totalHours: 10 };
+  }
+  // Max 2 empty hours above/below
+  let startHour = Math.floor(earliest / 60) - 2;
+  let endHour = Math.ceil(latest / 60) + 2;
+  startHour = clamp(startHour, minStart, maxEnd - 1);
+  endHour = clamp(endHour, startHour + 1, maxEnd);
+  if (startHour * 60 > earliest) startHour = Math.max(minStart, Math.floor(earliest / 60));
+  if (endHour * 60 < latest) endHour = Math.min(maxEnd, Math.ceil(latest / 60));
+  startHour = clamp(startHour, minStart, maxEnd - 1);
+  endHour = clamp(endHour, startHour + 1, maxEnd);
+  return { start: startHour, end: endHour, totalHours: Math.max(1, endHour - startHour) };
+}
 
 const WEEK = [
   {
@@ -626,25 +658,20 @@ function layoutActivities(activities) {
 --------------------------------------------------------- */
 function buildFilters() {
   const container = document.getElementById('filtersChips');
-  container.innerHTML = FILTERS.map((f) => `
-    <button
-      type="button"
-      class="filter-chip ${f === activeFilter ? 'active' : ''}"
-      data-filter="${escapeHtml(f)}"
-      aria-pressed="${f === activeFilter ? 'true' : 'false'}"
-    >
-      ${escapeHtml(f)}
-    </button>
-  `).join('');
+  container.innerHTML = `
+    <select class="filter-select" id="filterSelect" aria-label="Filtrar por persona o grupo">
+      ${FILTERS.map((f) => `<option value="${escapeHtml(f)}" ${f === activeFilter ? 'selected' : ''}>${escapeHtml(f)}</option>`).join('')}
+    </select>
+  `;
 
-  container.querySelectorAll('.filter-chip').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeFilter = btn.dataset.filter;
+  const sel = container.querySelector('#filterSelect');
+  if (sel) {
+    sel.addEventListener('change', () => {
+      activeFilter = sel.value;
       render();
-      // keep current day in view
       goToDay(currentIndex, false);
     });
-  });
+  }
 }
 
 function buildDayStrip() {
@@ -673,38 +700,41 @@ function buildDayStrip() {
   });
 }
 
-function buildHourLabels() {
+function buildHourLabels(range) {
+  const { start, end, totalHours } = range;
   let html = '';
-  for (let hour = DAY_START; hour <= DAY_END; hour += 1) {
-    const topPct = ((hour - DAY_START) / TOTAL_HOURS) * 100;
+  for (let hour = start; hour <= end; hour += 1) {
+    const topPct = ((hour - start) / totalHours) * 100;
     const label = `${String(hour).padStart(2, '0')}:00`;
     html += `<div class="hour-label" style="top:${topPct}%">${label}</div>`;
   }
   return html;
 }
 
-function buildHourDots() {
+function buildHourDots(range) {
+  const { start, end, totalHours } = range;
   let html = '';
-  for (let hour = DAY_START; hour <= DAY_END; hour += 1) {
-    const topPct = ((hour - DAY_START) / TOTAL_HOURS) * 100;
+  for (let hour = start; hour <= end; hour += 1) {
+    const topPct = ((hour - start) / totalHours) * 100;
     html += `<div class="hour-dot" style="top:${topPct}%" aria-hidden="true"></div>`;
   }
   return html;
 }
 
-function buildCard(activity, layoutInfo) {
+function buildCard(activity, layoutInfo, range) {
+  const { start: dayStartHour, end: dayEndHour, totalHours } = range;
   const startMin = timeToMinutes(activity.time);
   const endMin = timeToMinutes(activity.end);
-  const dayStartMin = DAY_START * 60;
-  const dayEndMin = DAY_END * 60;
+  const dayStartMin = dayStartHour * 60;
+  const dayEndMin = dayEndHour * 60;
 
   const clampedStart = clamp(startMin, dayStartMin, dayEndMin);
   const clampedEnd = clamp(endMin, dayStartMin, dayEndMin);
 
   const startOffsetMin = clampedStart - dayStartMin;
   const durationMin = Math.max(clampedEnd - clampedStart, 30);
-  const topPct = (startOffsetMin / (TOTAL_HOURS * 60)) * 100;
-  const heightPct = (durationMin / (TOTAL_HOURS * 60)) * 100;
+  const topPct = (startOffsetMin / (totalHours * 60)) * 100;
+  const heightPct = (durationMin / (totalHours * 60)) * 100;
 
   const duration = formatDuration(activity.time, activity.end);
   // Give more height for content-heavy cards so text is visible
@@ -882,9 +912,10 @@ function buildCard(activity, layoutInfo) {
 
 function buildDayPanel(day, index) {
   const visible = getVisibleActivities(day);
+  const range = getDayRange(visible);
   const layout = layoutActivities(visible);
   const cardsHtml = visible.length
-    ? visible.map((act) => buildCard(act, layout.get(act))).join('')
+    ? visible.map((act) => buildCard(act, layout.get(act), range)).join('')
     : `
       <div class="empty-state">
         <div class="empty-icon" aria-hidden="true">
@@ -906,12 +937,12 @@ function buildDayPanel(day, index) {
       aria-hidden="${index === currentIndex ? 'false' : 'true'}"
       data-day-index="${index}"
     >
-      <div class="timeline">
+      <div class="timeline" style="min-height:calc(${range.totalHours} * var(--hour-height));">
         <div class="hours-col" aria-hidden="true">
-          ${buildHourLabels()}
+          ${buildHourLabels(range)}
         </div>
-        <div class="grid-col">
-          ${buildHourDots()}
+        <div class="grid-col" style="min-height:calc(${range.totalHours} * var(--hour-height));">
+          ${buildHourDots(range)}
           ${cardsHtml}
         </div>
       </div>
@@ -990,8 +1021,22 @@ function renderWeather(day) {
   const alertSlot = document.getElementById('dayAlertSlot');
   if (alertSlot) {
     if (day.carAlert) {
-      alertSlot.innerHTML = `<div class="day-alert day-alert-${escapeHtml(day.carAlert.type || 'warning')}">${escapeHtml(day.carAlert.text)}</div>`;
+      const alertId = 'alert-' + (day.id || 'day');
+      alertSlot.innerHTML = `
+        <div class="day-alert day-alert-${escapeHtml(day.carAlert.type || 'warning')}" id="${alertId}">
+          <span class="day-alert-text">${escapeHtml(day.carAlert.text)}</span>
+          <button type="button" class="day-alert-toggle" data-alert-toggle="${alertId}" aria-expanded="false">Leer más</button>
+        </div>`;
       alertSlot.style.display = '';
+      const btn = alertSlot.querySelector('[data-alert-toggle]');
+      const box = alertSlot.querySelector('.day-alert');
+      if (btn && box) {
+        btn.addEventListener('click', () => {
+          const expanded = box.classList.toggle('is-expanded');
+          btn.setAttribute('aria-expanded', String(expanded));
+          btn.textContent = expanded ? 'Leer menos' : 'Leer más';
+        });
+      }
     } else {
       alertSlot.innerHTML = '';
       alertSlot.style.display = 'none';
