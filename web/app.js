@@ -722,26 +722,8 @@ function buildHourDots(range) {
 }
 
 function buildCard(activity, layoutInfo, range) {
-  const { start: dayStartHour, end: dayEndHour, totalHours } = range;
-  const startMin = timeToMinutes(activity.time);
-  const endMin = timeToMinutes(activity.end);
-  const dayStartMin = dayStartHour * 60;
-  const dayEndMin = dayEndHour * 60;
-
-  const clampedStart = clamp(startMin, dayStartMin, dayEndMin);
-  const clampedEnd = clamp(endMin, dayStartMin, dayEndMin);
-
-  const startOffsetMin = clampedStart - dayStartMin;
-  const durationMin = Math.max(clampedEnd - clampedStart, 30);
-  const topPct = (startOffsetMin / (totalHours * 60)) * 100;
-  const heightPct = (durationMin / (totalHours * 60)) * 100;
-
   const duration = formatDuration(activity.time, activity.end);
-  // Give more height for content-heavy cards so text is visible
-  const baseHeightPx = (durationMin / 60) * 100;
-  const textBoost = Math.min(140, Math.max(0, ((activity.title||'').length + (activity.location||'').length + (activity.peopleLabel||'').length - 40) * 1.2));
-  const minHeightPx = Math.max(150, baseHeightPx, 150 + textBoost);
-  const isCompact = minHeightPx < 180;
+  const isCompact = false;
 
   const totalCols = layoutInfo ? layoutInfo.totalCols : 1;
   const col = layoutInfo ? layoutInfo.col : 0;
@@ -887,9 +869,8 @@ function buildCard(activity, layoutInfo, range) {
               ${activity._customId ? `<button type="button" class="card-delete" data-delete-id="${escapeHtml(activity._customId)}">Eliminar evento</button>` : ''}
             </div>`;
 
-  const slotHeightStyle = `max(calc(${heightPct}% - 6px), ${Math.round(minHeightPx)}px)`;
   return `
-    <div class="card-slot ${isCompact ? 'is-compact' : ''} ${totalCols > 1 ? 'is-parallel' : ''} ${isFlight ? 'is-flight' : ''}" style="top:calc(${topPct}% + 2px);height:${slotHeightStyle};min-height:${Math.round(minHeightPx)}px;left:${leftStyle};width:${widthStyle};right:auto;">
+    <div class="card-slot ${isCompact ? 'is-compact' : ''} ${totalCols > 1 ? 'is-parallel' : ''} ${isFlight ? 'is-flight' : ''}">
       <button
         class="card type-${escapeHtml(type)} ${isFlight ? 'card-flight' : ''}"
         type="button"
@@ -912,12 +893,35 @@ function buildCard(activity, layoutInfo, range) {
 
 function buildDayPanel(day, index) {
   const visible = getVisibleActivities(day);
-  const range = getDayRange(visible);
   const layout = layoutActivities(visible);
-  const cardsHtml = visible.length
-    ? visible.map((act) => buildCard(act, layout.get(act), range)).join('')
-    : `
-      <div class="empty-state">
+
+  // Group into rows by overlap/layout columns so parallels sit side-by-side
+  const rows = [];
+  const placed = new Set();
+  const sorted = visible.slice().sort((a,b) => timeToMinutes(a.time) - timeToMinutes(b.time) || timeToMinutes(a.end)-timeToMinutes(b.end));
+  sorted.forEach((act) => {
+    if (placed.has(act)) return;
+    // find all activities that overlap with this act (same visual row group)
+    const group = [act];
+    placed.add(act);
+    // collect overlapping cluster
+    let changed = true;
+    while (changed) {
+      changed = false;
+      sorted.forEach((other) => {
+        if (placed.has(other)) return;
+        const overlaps = group.some(g => timeToMinutes(other.time) < timeToMinutes(g.end) && timeToMinutes(other.end) > timeToMinutes(g.time));
+        if (overlaps) { group.push(other); placed.add(other); changed = true; }
+      });
+    }
+    group.sort((a,b) => timeToMinutes(a.time)-timeToMinutes(b.time));
+    rows.push(group);
+  });
+
+  let cardsHtml = '';
+  if (!visible.length) {
+    cardsHtml = `
+      <div class="empty-state empty-state-list">
         <div class="empty-icon" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         </div>
@@ -925,8 +929,15 @@ function buildDayPanel(day, index) {
         <p>${activeFilter === 'Todos'
           ? 'No hay actividades programadas para este día.'
           : `No hay actividades para <strong>${escapeHtml(activeFilter)}</strong> en este día con el filtro actual.`}</p>
-      </div>
-    `;
+      </div>`;
+  } else {
+    cardsHtml = rows.map((group) => {
+      if (group.length === 1) {
+        return `<div class="cards-row">${buildCard(group[0], { col: 0, totalCols: 1 }, null)}</div>`;
+      }
+      return `<div class="cards-row cards-row-parallel">${group.map(act => buildCard(act, { col: 0, totalCols: group.length }, null)).join('')}</div>`;
+    }).join('');
+  }
 
   return `
     <section
@@ -937,14 +948,8 @@ function buildDayPanel(day, index) {
       aria-hidden="${index === currentIndex ? 'false' : 'true'}"
       data-day-index="${index}"
     >
-      <div class="timeline" style="min-height:calc(${range.totalHours} * var(--hour-height));">
-        <div class="hours-col" aria-hidden="true">
-          ${buildHourLabels(range)}
-        </div>
-        <div class="grid-col" style="min-height:calc(${range.totalHours} * var(--hour-height));">
-          ${buildHourDots(range)}
-          ${cardsHtml}
-        </div>
+      <div class="cards-list">
+        ${cardsHtml}
       </div>
     </section>
   `;

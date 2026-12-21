@@ -2091,3 +2091,23 @@ p, h1, h2, h3, h4 {
   .day-alert.is-expanded .day-alert-text { display:inline; -webkit-line-clamp:unset; overflow:visible; }
   .day-alert-toggle { display:inline; }
 }
+
+
+/* simplified cards list (no timeline) */
+.cards-list { display:flex; flex-direction:column; gap:14px; padding:8px 0 10px; }
+.cards-row { display:block; }
+.cards-row-parallel { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:14px; }
+.cards-list .card-slot { position:relative; left:auto; right:auto; top:auto; width:100%; height:auto; min-height:0; }
+.cards-list .card { min-height: 280px; height:auto; }
+.cards-list .card-inner { min-height: 280px; height:auto; position:relative; }
+.cards-list .card-face { position:relative; min-height:280px; height:auto; }
+.cards-list .card.is-flipped .card-face.card-front { display:none; }
+.cards-list .card.is-flipped .card-face.card-back { display:flex; }
+.cards-list .card:not(.is-flipped) .card-face.card-back { display:none; }
+.cards-list .card:not(.is-flipped) .card-face.card-front { display:flex; }
+.cards-list .card-media { min-height: 150px; max-height: 240px; }
+.empty-state-list { position:relative; left:auto; right:auto; top:auto; }
+@media (max-width:700px){
+  .cards-row-parallel { grid-template-columns: 1fr; }
+  .cards-list .card, .cards-list .card-inner, .cards-list .card-face { min-height: 240px; }
+}
