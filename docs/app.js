@@ -652,7 +652,7 @@ function buildCard(activity, layoutInfo) {
   const topPct = (startOffsetMin / (TOTAL_HOURS * 60)) * 100;
   const heightPct = (durationMin / (TOTAL_HOURS * 60)) * 100;
 
-  const approxHeightPx = (durationMin / 60) * 96;
+  const approxHeightPx = (durationMin / 60) * 78;
   const isCompact = approxHeightPx < 150;
   const duration = formatDuration(activity.time, activity.end);
 
@@ -944,6 +944,12 @@ function updateUI() {
 
   renderWeather(day);
 
+  const flightsPanel = document.querySelector('.flights-panel');
+  if (flightsPanel) {
+    const showFlights = (day.id === 'dia-28' || day.id === 'dia-4');
+    flightsPanel.style.display = showFlights ? '' : 'none';
+  }
+
   const start = WEEK[0].date;
   const end = WEEK[WEEK.length - 1].date;
   document.getElementById('weekRange').textContent = `Viaje del ${start} al ${end} · 8 días`;
@@ -1135,6 +1141,7 @@ function openModal() {
 }
 
 function openModalForNote(note) {
+  closeNotesModal();
   openModal();
   pendingNoteId = note.id;
   const titleEl = document.getElementById('modalTitle');
@@ -1421,6 +1428,34 @@ function closePackModal() {
   document.body.style.overflow='';
 }
 
+function openNotesModal() {
+  const modal = document.getElementById('notesModal');
+  if (!modal) return;
+  modal.classList.add('is-open');
+  modal.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  renderNotes();
+}
+function closeNotesModal() {
+  const modal = document.getElementById('notesModal');
+  if (!modal) return;
+  modal.classList.remove('is-open');
+  modal.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+}
+
+function setupNotesModal() {
+  document.getElementById('fabNotes')?.addEventListener('click', openNotesModal);
+  document.getElementById('notesClose')?.addEventListener('click', closeNotesModal);
+  document.getElementById('notesBackdrop')?.addEventListener('click', closeNotesModal);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const nm = document.getElementById('notesModal');
+      if (nm && nm.classList.contains('is-open')) closeNotesModal();
+    }
+  });
+}
+
 function setupPackModal() {
   document.getElementById('fabPack')?.addEventListener('click', openPackModal);
   document.getElementById('packClose')?.addEventListener('click', closePackModal);
@@ -1558,6 +1593,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupControls();
   setupModal();
   setupNotesToggle();
+  setupNotesModal();
   setupPackModal();
   registerServiceWorker();
 });
