@@ -1973,7 +1973,7 @@ p, h1, h2, h3, h4 {
   .weather-strip-top { padding:6px 8px; }
   .weather-strip-top .weather-row { gap:6px; flex-wrap:nowrap; }
   .weather-strip-top .weather-main { gap:6px; flex:1 1 auto; min-width:0; }
-  .weather-strip-top .weather-label { display:block; font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .weather-strip-top .weather-label { display:none; }
   .weather-strip-top .weather-note { display:none; }
   .weather-strip-top .weather-metrics { gap:4px; margin-left:0; flex-shrink:0; }
   .weather-strip-top .weather-pill { padding:4px 6px; font-size:10px; }

@@ -1017,8 +1017,8 @@ function renderWeather(day) {
           </div>
         </div>
         <div class="weather-metrics">
-          <span class="weather-pill"><strong>${escapeHtml(w.temp)}</strong> temp.</span>
-          <span class="weather-pill"><strong>${escapeHtml(w.wind)}</strong> viento</span>
+          <span class="weather-pill"><strong>${escapeHtml(w.temp)}</strong></span>
+          <span class="weather-pill"><strong>${escapeHtml(w.wind)}</strong></span>
           <span class="weather-pill weather-pill-muted">Previsión orientativa</span>
         </div>
       </div>
