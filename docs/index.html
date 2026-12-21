@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#3d5cff" />
+  <meta name="description" content="Calendario dinámico semanal de actividades del viaje." />
+  <title>Plan del viaje | Calendario semanal</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <p class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Plan de viaje · Tenerife
+        </p>
+        <div class="title-row">
+          <div>
+            <h1 class="title">Calendario <span class="title-accent">semanal</span></h1>
+            <p class="subtitle" id="weekRange">Una semana, un vistazo.</p>
+          </div>
+          <div class="week-pill" aria-label="Semana actual">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>7 días</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="day-nav" aria-label="Días del plan">
+      <button class="nav-arrow" id="prevDay" aria-label="Día anterior">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="day-strip" id="dayStrip" role="tablist" aria-label="Seleccionar día">
+        <!-- Días generados por JS -->
+      </div>
+      <button class="nav-arrow" id="nextDay" aria-label="Día siguiente">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </nav>
+
+    <main class="schedule-shell">
+      <div class="day-header">
+        <div class="day-header-left">
+          <p class="day-header-label">Agenda del día</p>
+          <h2 class="day-header-title" id="dayTitle">Día 29</h2>
+          <p class="day-accommodation" id="dayAccommodation"></p>
+        </div>
+        <div class="day-header-right">
+          <p class="day-header-date" id="dayDate">29 dic</p>
+          <p class="day-header-count" id="dayCount">0 actividades</p>
+        </div>
+      </div>
+
+      <div class="filters" aria-label="Filtrar por persona o grupo">
+        <span class="filters-label">Mostrar:</span>
+        <div class="filters-chips" id="filtersChips">
+          <!-- Filtros generados por JS -->
+        </div>
+      </div>
+
+      <div class="swipe-hint" id="swipeHint" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 16l-4-4 4-4M17 8l4 4-4 4M3 12h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>Desliza para cambiar de día</span>
+      </div>
+
+      <div class="viewport" id="viewport">
+        <div class="slider" id="slider">
+          <!-- Paneles de día generados por JS -->
+        </div>
+      </div>
+    </main>
+
+    <section class="notes-panel" aria-labelledby="notes-title">
+      <div class="notes-panel-head">
+        <p class="day-header-label">Pendientes</p>
+        <h2 class="notes-title" id="notes-title">Por confirmar</h2>
+      </div>
+      <ul class="notes-list" id="notesList"></ul>
+    </section>
+
+    <footer class="footer">
+      <p><span class="footer-dot" aria-hidden="true"></span>Toca una tarjeta para ver los detalles. Desliza para cambiar de día.</p>
+    </footer>
+  </div>
+
+  <button class="fab-add" id="fabAdd" type="button" aria-label="Añadir evento" aria-haspopup="dialog" aria-controls="eventModal">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+
+  <div class="modal" id="eventModal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <p class="day-header-label">Nuevo plan</p>
+          <h2 class="modal-title" id="modalTitle">Añadir evento</h2>
+        </div>
+        <button class="modal-close" id="modalClose" type="button" aria-label="Cerrar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <form class="event-form" id="eventForm">
+        <div class="form-grid">
+          <label class="field">
+            <span class="field-label">Día</span>
+            <select class="field-input" id="eventDay" name="day" required></select>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Tipo</span>
+            <select class="field-input" id="eventType" name="type">
+              <option value="visita">Visita</option>
+              <option value="comida">Comida</option>
+              <option value="playa">Playa</option>
+              <option value="naturaleza">Naturaleza</option>
+              <option value="familia">Familia</option>
+              <option value="traslado">Traslado</option>
+            </select>
+          </label>
+
+          <label class="field field-full">
+            <span class="field-label">Nombre del evento</span>
+            <input class="field-input" id="eventTitle" name="title" type="text" maxlength="80" placeholder="Ej. Visita a Garachico" required />
+          </label>
+
+          <label class="field">
+            <span class="field-label">Hora inicio</span>
+            <input class="field-input" id="eventStart" name="start" type="time" min="08:00" max="23:45" step="900" required />
+          </label>
+
+          <label class="field">
+            <span class="field-label">Hora fin</span>
+            <input class="field-input" id="eventEnd" name="end" type="time" min="08:15" max="23:59" step="900" required />
+          </label>
+
+          <label class="field field-full">
+            <span class="field-label">Asistentes</span>
+            <input class="field-input" id="eventPeople" name="people" type="text" placeholder="Ej. Todos, o Gonzalo y Cristina" />
+            <span class="field-hint">Separa por comas. Si lo dejas vacío, se asigna a “Todos”.</span>
+          </label>
+
+          <label class="field field-full">
+            <span class="field-label">Lugar</span>
+            <input class="field-input" id="eventLocation" name="location" type="text" maxlength="100" placeholder="Ej. Puerto de la Cruz" />
+          </label>
+
+          <label class="field field-full">
+            <span class="field-label">Descripción</span>
+            <textarea class="field-input field-textarea" id="eventDescription" name="description" rows="3" maxlength="280" placeholder="Detalles del plan..."></textarea>
+          </label>
+        </div>
+
+        <p class="form-error" id="formError" role="status" aria-live="polite"></p>
+
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" id="modalCancel">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar evento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
