@@ -315,7 +315,7 @@ const WEEK = [
         location: 'Garachico / Puerto de la Cruz',
         people: ['Todos'],
         peopleLabel: 'Quien esté libre',
-        image: 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=1200&q=70',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Garachico%20%2822%29.jpg?width=1280',
         description: 'Sugerencias: Garachico (piscinas naturales y pueblo), Puerto de la Cruz y Lago Martiánez. También opción de playa. Plan flexible.'
       }
     ]
