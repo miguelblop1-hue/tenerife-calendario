@@ -1,5 +1,5 @@
 ﻿/* Service worker bÃƒÂ¡sico para PWA (cache offline de la app shell) */
-const CACHE_NAME = 'calendario-semanal-v6';
+const CACHE_NAME = 'calendario-semanal-v7';
 const APP_SHELL = [
   './',
   './index.html',

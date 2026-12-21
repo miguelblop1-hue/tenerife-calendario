@@ -21,6 +21,7 @@ const WEEK = [
     name: 'Lunes 28',
     date: '28 dic',
     accommodation: 'Alojamiento inicial: Casas de Juan Carlos y de Cristóbal (pendiente confirmar reparto exacto por persona).',
+    weather: { icon: 'partly-cloudy', label: 'Nubes y claros', temp: '17–21°C', wind: '18 km/h NE', note: 'Tarde suave en Santa Cruz/La Laguna' },
     activities: [
       {
         time: '16:40',
@@ -51,6 +52,7 @@ const WEEK = [
     name: 'Martes 29',
     date: '29 dic',
     accommodation: 'Alojamiento: casas de Juan Carlos y de Cristóbal (antes) / casa de Juan Carlos (después).',
+    weather: { icon: 'sun', label: 'Soleado', temp: '18–22°C', wind: '14 km/h E', note: 'Buen día en el norte' },
     activities: [
       {
         time: '10:00',
@@ -108,6 +110,7 @@ const WEEK = [
     name: 'Miércoles 30',
     date: '30 dic',
     accommodation: 'Alojamiento: casas de Juan Carlos.',
+    weather: { icon: 'partly-cloudy', label: 'Sol y nubes', temp: '16–21°C', wind: '20 km/h NE', note: 'Anaga con nubes en zonas altas' },
     activities: [
       {
         time: '09:00',
@@ -153,6 +156,7 @@ const WEEK = [
     name: 'Jueves 31',
     date: '31 dic',
     accommodation: 'Alojamiento: por confirmar (misma zona).',
+    weather: { icon: 'sun', label: 'Soleado', temp: '18–23°C', wind: '12 km/h SE', note: 'Ideal para Santa Cruz' },
     activities: [
       {
         time: '10:00',
@@ -186,6 +190,7 @@ const WEEK = [
     name: 'Viernes 1',
     date: '1 ene',
     accommodation: 'Alojamiento: casa de Juan Carlos (tras el Día 1).',
+    weather: { icon: 'sun', label: 'Soleado', temp: '19–23°C', wind: '10 km/h E', note: 'Playa agradable' },
     activities: [
       {
         time: '10:00',
@@ -231,6 +236,7 @@ const WEEK = [
     name: 'Sábado 2',
     date: '2 ene',
     accommodation: 'Alojamiento: casa de Juan Carlos.',
+    weather: { icon: 'cloudy', label: 'Nuboso', temp: '17–21°C', wind: '22 km/h NE', note: 'Nubes en el norte, posibles claros' },
     activities: [
       {
         time: '10:00',
@@ -276,6 +282,7 @@ const WEEK = [
     name: 'Domingo 3',
     date: '3 ene',
     accommodation: 'Alojamiento: por confirmar.',
+    weather: { icon: 'sun', label: 'Soleado', temp: '12–18°C', wind: '25 km/h NE', note: 'Teide más frío: llevar abrigo' },
     activities: [
       {
         time: '09:00',
@@ -309,6 +316,7 @@ const WEEK = [
     name: 'Lunes 4',
     date: '4 ene',
     accommodation: 'Salida / regreso.',
+    weather: { icon: 'partly-cloudy', label: 'Nubes y claros', temp: '18–22°C', wind: '16 km/h E', note: 'Buen tiempo para el regreso' },
     activities: [
       {
         time: '12:30',
@@ -350,18 +358,29 @@ const WEEK = [
 const FILTERS = ['Todos', 'Cristina', 'Miguel', 'Carmen', 'Niños', 'Gonzalo', 'Jorge', 'Cris'];
 let activeFilter = 'Todos';
 
-const NOTES = [
-  'Vuelo de ida confirmado: NT6075 (Binter Canarias, Turista) · 28 dic 2026 · MAD 16:40 (CET) → TFN 18:30 (WET) · 2h 50min. Reserva: Gotogate.',
-  'Vuelo de vuelta confirmado: NT6064 (Binter Canarias, Turista) · 4 ene 2027 · TFN 15:45 (WET) → MAD 19:45 (CET) · 3h. Reserva: Gotogate.',
-  'Hora de llegada de Jorge el Día 1 (Los Rodeos / Tenerife Norte, TFN) pendiente de confirmar.',
-  'Confirmar qué casa corresponde a cada persona mientras dura el reparto entre Juan Carlos y Cristóbal.',
-  'Ubicación exacta y horario del plan «MAQUINEROS» (Día 2, Gonzalo y Cristina).',
-  'Día 3: confirmar si el Teide ocupa todo el día o solo la mañana (según borrador).',
-  'Hora aproximada de recogida de Cris (Día 29, ~21:00, TFN Los Rodeos) y reserva en Casa Tomás.',
-  'Llevar lomo para Juan Carlos y para Cristóbal; también jamón (y jamón para nosotros).',
-  'Día 1: confirmar comida en familia con la familia de Cristóbal (Zarzo) o alternativa de excursión con bocatas.',
-  'Casa/cuartel: puede hacerse el día que vayamos a Santa Cruz (Día 31) como alternativa.'
+const DEFAULT_NOTES = [
+  { id: 'n1', text: 'Hora de llegada de Jorge el Día 1 (Los Rodeos / Tenerife Norte, TFN) pendiente de confirmar.' },
+  { id: 'n2', text: 'Confirmar qué casa corresponde a cada persona mientras dura el reparto entre Juan Carlos y Cristóbal.' },
+  { id: 'n3', text: 'Ubicación exacta y horario del plan «MAQUINEROS» (Día 2, Gonzalo y Cristina).' },
+  { id: 'n4', text: 'Día 3: confirmar si el Teide ocupa todo el día o solo la mañana (según borrador).' },
+  { id: 'n5', text: 'Hora aproximada de recogida de Cris (Día 29, ~21:00, TFN Los Rodeos) y reserva en Casa Tomás.' },
+  { id: 'n6', text: 'Llevar lomo para Juan Carlos y para Cristóbal; también jamón (y jamón para nosotros).' },
+  { id: 'n7', text: 'Día 1: confirmar comida en familia con la familia de Cristóbal (Zarzo) o alternativa de excursión con bocatas.' },
+  { id: 'n8', text: 'Casa/cuartel: puede hacerse el día que vayamos a Santa Cruz (Día 31) como alternativa.' }
 ];
+
+const NOTES_KEY = 'tenerife-notes-v1';
+function loadNotes() {
+  try {
+    const raw = localStorage.getItem(NOTES_KEY);
+    if (!raw) return DEFAULT_NOTES.slice();
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : DEFAULT_NOTES.slice();
+  } catch { return DEFAULT_NOTES.slice(); }
+}
+function saveNotes(notes) { localStorage.setItem(NOTES_KEY, JSON.stringify(notes)); }
+let NOTES = loadNotes();
+let pendingNoteId = null;
 
 /* ---------------------------------------------------------
    STATE
@@ -875,6 +894,39 @@ function render() {
 /* ---------------------------------------------------------
    NAVIGATION / STATE
 --------------------------------------------------------- */
+function weatherIcon(kind) {
+  const icons = {
+    sun: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    'partly-cloudy': '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 17h8a3.5 3.5 0 0 0 0-7h-.5A4.5 4.5 0 0 0 7 8.5 3 3 0 0 0 7 14.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M9 6.5A3 3 0 0 1 14.5 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    cloudy: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 0-8h-.7A5 5 0 0 0 6.5 8 3.5 3.5 0 0 0 7 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    rain: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 15h10a4 4 0 0 0 0-8h-.7A5 5 0 0 0 6.5 5 3.5 3.5 0 0 0 7 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M9 17l-1 2.5M13 17l-1 2.5M17 17l-1 2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    fog: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9h16M4 13h16M6 17h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'
+  };
+  return icons[kind] || icons.sun;
+}
+
+function renderWeather(day) {
+  const el = document.getElementById('weatherStrip');
+  if (!el) return;
+  const w = day.weather;
+  if (!w) { el.innerHTML = ''; el.style.display = 'none'; return; }
+  el.style.display = '';
+  el.innerHTML = `
+    <div class="weather-main">
+      <span class="weather-icon">${weatherIcon(w.icon)}</span>
+      <div>
+        <p class="weather-label">${escapeHtml(w.label)}</p>
+        <p class="weather-note">${escapeHtml(w.note || '')}</p>
+      </div>
+    </div>
+    <div class="weather-metrics">
+      <span class="weather-pill"><strong>${escapeHtml(w.temp)}</strong> temp.</span>
+      <span class="weather-pill"><strong>${escapeHtml(w.wind)}</strong> viento</span>
+      <span class="weather-pill weather-pill-muted">Previsión orientativa</span>
+    </div>
+  `;
+}
+
 function updateUI() {
   const day = WEEK[currentIndex];
   const visible = getVisibleActivities(day);
@@ -890,9 +942,11 @@ function updateUI() {
   const acc = document.getElementById('dayAccommodation');
   acc.textContent = day.accommodation || '';
 
+  renderWeather(day);
+
   const start = WEEK[0].date;
   const end = WEEK[WEEK.length - 1].date;
-  document.getElementById('weekRange').textContent = `Viaje del ${start} al ${end} · 1 semana`;
+  document.getElementById('weekRange').textContent = `Viaje del ${start} al ${end} · 8 días`;
 
   document.querySelectorAll('.day-chip').forEach((chip, index) => {
     const isActive = index === currentIndex;
@@ -1058,17 +1112,16 @@ function setupControls() {
    ADD EVENT MODAL
 --------------------------------------------------------- */
 function openModal() {
+  pendingNoteId = null;
   const modal = document.getElementById('eventModal');
   if (!modal) return;
   modal.classList.add('is-open');
   modal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
 
-  // Default day = current day
   const daySelect = document.getElementById('eventDay');
   if (daySelect) daySelect.value = WEEK[currentIndex].id;
 
-  // Default times
   const start = document.getElementById('eventStart');
   const end = document.getElementById('eventEnd');
   if (start && !start.value) start.value = '12:00';
@@ -1076,8 +1129,41 @@ function openModal() {
 
   const err = document.getElementById('formError');
   if (err) err.textContent = '';
-
+  const titleEl = document.getElementById('modalTitle');
+  if (titleEl) titleEl.textContent = 'Añadir evento';
   setTimeout(() => document.getElementById('eventTitle')?.focus(), 50);
+}
+
+function openModalForNote(note) {
+  openModal();
+  pendingNoteId = note.id;
+  const titleEl = document.getElementById('modalTitle');
+  if (titleEl) titleEl.textContent = 'Confirmar pendiente';
+
+  // Prefill best-effort
+  const text = note.text || '';
+  document.getElementById('eventTitle').value = text.split('.')[0].slice(0, 80);
+  document.getElementById('eventDescription').value = text;
+  document.getElementById('eventLocation').value = '';
+  document.getElementById('eventPeople').value = '';
+
+  // Guess day from text
+  const dayMatch = text.match(/D[ií]a\s*(\d+)/i);
+  if (dayMatch) {
+    const found = WEEK.find(d => d.name.includes(dayMatch[1]) || d.date.startsWith(dayMatch[1] + ' '));
+    if (found) document.getElementById('eventDay').value = found.id;
+  }
+  // Guess time
+  const timeMatch = text.match(/(\d{1,2}):(\d{2})/);
+  if (timeMatch) {
+    const h = String(timeMatch[1]).padStart(2,'0');
+    const m = timeMatch[2];
+    document.getElementById('eventStart').value = `${h}:${m}`;
+    const endH = String(Math.min(23, parseInt(h,10)+1)).padStart(2,'0');
+    document.getElementById('eventEnd').value = `${endH}:${m}`;
+  }
+  const err = document.getElementById('formError');
+  if (err) err.textContent = 'Revisa los datos, guarda como evento y se quitará de pendientes.';
 }
 
 function closeModal() {
@@ -1211,13 +1297,154 @@ function setupModal() {
     addCustomEvent(newEvent);
     mergeCustomEvents();
 
+    // If this came from a pending note, remove it
+    if (pendingNoteId) {
+      NOTES = NOTES.filter((n) => n.id !== pendingNoteId);
+      saveNotes(NOTES);
+      pendingNoteId = null;
+    }
+
     // Jump to the day where it was added
     const dayIndex = WEEK.findIndex((d) => d.id === dayId);
     if (dayIndex >= 0) currentIndex = dayIndex;
 
     render();
+    renderFlights();
+    renderNotes();
     closeModal();
     form.reset();
+  });
+}
+
+/* ---------------------------------------------------------
+   PACKING LIST (MALETA)
+--------------------------------------------------------- */
+const PACK_KEY = 'tenerife-pack-v1';
+const PACK_PEOPLE = ['Miguel', 'Cristina', 'Gonzalo', 'Carmen', 'Jorge', 'Cris'];
+const DEFAULT_PACK_ITEMS = [
+  'DNI / documentación',
+  'Billetes / reserva Gotogate (NT6075 ida, NT6064 vuelta)',
+  'Móvil + cargador',
+  'Batería externa',
+  'Ropa cómoda para 8 días',
+  'Abrigo / capa para el Teide (frío y viento)',
+  'Chubasquero o cortavientos ligero',
+  'Zapatillas para caminar (Anaga / Teide)',
+  'Bañador y toalla',
+  'Chanclas',
+  'Protector solar y gafas de sol',
+  'Gorra / sombrero',
+  'Neceser (cepillo, gel, etc.)',
+  'Medicamentos personales',
+  'Botella de agua reutilizable',
+  'Mochila pequeña de excursión',
+  'Lomo/jamón para llevar (encargo familiar)',
+  'Bocatas/snacks para excursión (día 1, opción)'
+];
+
+function loadPackState() {
+  try { return JSON.parse(localStorage.getItem(PACK_KEY)) || {}; } catch { return {}; }
+}
+function savePackState(state) { localStorage.setItem(PACK_KEY, JSON.stringify(state)); }
+
+function getPackForPerson(person) {
+  const state = loadPackState();
+  if (!state[person]) {
+    state[person] = { items: DEFAULT_PACK_ITEMS.map((text, i) => ({ id: 'p'+i, text, done: false })) };
+    savePackState(state);
+  }
+  return state[person];
+}
+
+function setPackForPerson(person, data) {
+  const state = loadPackState();
+  state[person] = data;
+  savePackState(state);
+}
+
+function renderPack() {
+  const personSel = document.getElementById('packPerson');
+  const list = document.getElementById('packList');
+  const progress = document.getElementById('packProgress');
+  if (!personSel || !list) return;
+  const person = personSel.value || PACK_PEOPLE[0];
+  const data = getPackForPerson(person);
+  const done = data.items.filter(i => i.done).length;
+  progress.textContent = `${done}/${data.items.length} listos`;
+
+  list.innerHTML = data.items.map(item => `
+    <li class="pack-item ${item.done ? 'is-done' : ''}">
+      <label class="pack-check">
+        <input type="checkbox" data-pack-id="${escapeHtml(item.id)}" ${item.done ? 'checked' : ''} />
+        <span class="pack-text">${escapeHtml(item.text)}</span>
+      </label>
+      <button type="button" class="pack-del" data-pack-del="${escapeHtml(item.id)}" aria-label="Quitar">×</button>
+    </li>
+  `).join('');
+
+  list.querySelectorAll('[data-pack-id]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      const id = cb.getAttribute('data-pack-id');
+      const d = getPackForPerson(person);
+      const it = d.items.find(x => x.id === id);
+      if (it) { it.done = cb.checked; setPackForPerson(person, d); renderPack(); }
+    });
+  });
+  list.querySelectorAll('[data-pack-del]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-pack-del');
+      const d = getPackForPerson(person);
+      d.items = d.items.filter(x => x.id !== id);
+      setPackForPerson(person, d);
+      renderPack();
+    });
+  });
+}
+
+function openPackModal() {
+  const modal = document.getElementById('packModal');
+  if (!modal) return;
+  modal.classList.add('is-open');
+  modal.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  const sel = document.getElementById('packPerson');
+  if (sel && !sel.options.length) {
+    sel.innerHTML = PACK_PEOPLE.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+  }
+  renderPack();
+}
+function closePackModal() {
+  const modal = document.getElementById('packModal');
+  if (!modal) return;
+  modal.classList.remove('is-open');
+  modal.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+}
+
+function setupPackModal() {
+  document.getElementById('fabPack')?.addEventListener('click', openPackModal);
+  document.getElementById('packClose')?.addEventListener('click', closePackModal);
+  document.getElementById('packBackdrop')?.addEventListener('click', closePackModal);
+  document.getElementById('packPerson')?.addEventListener('change', renderPack);
+  document.getElementById('packAddBtn')?.addEventListener('click', () => {
+    const input = document.getElementById('packNewItem');
+    const person = document.getElementById('packPerson').value || PACK_PEOPLE[0];
+    const val = (input.value || '').trim();
+    if (!val) return;
+    const d = getPackForPerson(person);
+    d.items.push({ id: 'p' + Date.now() + Math.random().toString(36).slice(2,6), text: val, done:false });
+    setPackForPerson(person, d);
+    input.value = '';
+    renderPack();
+  });
+  document.getElementById('packNewItem')?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); document.getElementById('packAddBtn').click(); }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const pm = document.getElementById('packModal');
+      if (pm && pm.classList.contains('is-open')) closePackModal();
+    }
   });
 }
 
@@ -1285,12 +1512,41 @@ function renderFlights() {
 function renderNotes() {
   const list = document.getElementById('notesList');
   if (!list) return;
+  if (!NOTES.length) {
+    list.innerHTML = `<li class="note-item note-item-empty"><span class="note-bullet" aria-hidden="true"></span><span>No hay pendientes. Todo confirmado.</span></li>`;
+    return;
+  }
   list.innerHTML = NOTES.map((note) => `
     <li class="note-item">
-      <span class="note-bullet" aria-hidden="true"></span>
-      <span>${escapeHtml(note)}</span>
+      <button type="button" class="note-edit-btn" data-note-id="${escapeHtml(note.id)}">
+        <span class="note-bullet" aria-hidden="true"></span>
+        <span class="note-text">${escapeHtml(note.text)}</span>
+        <span class="note-edit-tag">Editar / confirmar</span>
+      </button>
     </li>
   `).join('');
+
+  list.querySelectorAll('[data-note-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-note-id');
+      const note = NOTES.find((n) => n.id === id);
+      if (note) openModalForNote(note);
+    });
+  });
+}
+
+function setupNotesToggle() {
+  const btn = document.getElementById('notesToggle');
+  const body = document.getElementById('notesBody');
+  const txt = document.getElementById('notesToggleText');
+  if (!btn || !body) return;
+  btn.addEventListener('click', () => {
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!expanded));
+    body.hidden = expanded;
+    if (txt) txt.textContent = expanded ? 'Mostrar' : 'Ocultar';
+    btn.classList.toggle('is-collapsed', expanded);
+  });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -1301,6 +1557,8 @@ document.addEventListener('DOMContentLoaded', () => {
   setupSwipe();
   setupControls();
   setupModal();
+  setupNotesToggle();
+  setupPackModal();
   registerServiceWorker();
 });
 

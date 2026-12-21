@@ -58,6 +58,7 @@
           <p class="day-header-count" id="dayCount">0 actividades</p>
         </div>
       </div>
+      <div class="weather-strip" id="weatherStrip" aria-label="Previsión del tiempo"></div>
 
       <div class="filters" aria-label="Filtrar por persona o grupo">
         <span class="filters-label">Mostrar:</span>
@@ -94,11 +95,20 @@
     </section>
 
     <section class="notes-panel" aria-labelledby="notes-title">
-      <div class="notes-panel-head">
-        <p class="day-header-label">Pendientes</p>
-        <h2 class="notes-title" id="notes-title">Por confirmar</h2>
+      <div class="notes-panel-head notes-panel-head-row">
+        <div>
+          <p class="day-header-label">Pendientes</p>
+          <h2 class="notes-title" id="notes-title">Por confirmar</h2>
+        </div>
+        <button type="button" class="notes-toggle" id="notesToggle" aria-expanded="true" aria-controls="notesBody">
+          <span id="notesToggleText">Ocultar</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
       </div>
-      <ul class="notes-list" id="notesList"></ul>
+      <div class="notes-body" id="notesBody">
+        <p class="notes-hint">Pulsa un pendiente para abrirlo en el modal, ajustarlo y guardarlo como evento (se quitará de la lista).</p>
+        <ul class="notes-list" id="notesList"></ul>
+      </div>
     </section>
 
     <footer class="footer">
@@ -106,9 +116,14 @@
     </footer>
   </div>
 
-  <button class="fab-add" id="fabAdd" type="button" aria-label="Añadir evento" aria-haspopup="dialog" aria-controls="eventModal">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-  </button>
+  <div class="fab-group" aria-label="Acciones rápidas">
+    <button class="fab-secondary" id="fabPack" type="button" aria-label="Abrir maleta" aria-haspopup="dialog" aria-controls="packModal">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="7" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18" stroke="currentColor" stroke-width="1.8"/></svg>
+    </button>
+    <button class="fab-add" id="fabAdd" type="button" aria-label="Añadir evento" aria-haspopup="dialog" aria-controls="eventModal">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
 
   <div class="modal" id="eventModal" aria-hidden="true">
     <div class="modal-backdrop" id="modalBackdrop"></div>
@@ -181,6 +196,37 @@
           <button type="submit" class="btn-primary">Guardar evento</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <div class="modal" id="packModal" aria-hidden="true">
+    <div class="modal-backdrop" id="packBackdrop"></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="packTitle">
+      <div class="modal-head">
+        <div>
+          <p class="day-header-label">Preparativos</p>
+          <h2 class="modal-title" id="packTitle">Maleta</h2>
+          <p class="flights-sub">Lista según el plan: vuelos, playa, Anaga, Teide y comidas en familia.</p>
+        </div>
+        <button class="modal-close" id="packClose" type="button" aria-label="Cerrar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="pack-controls">
+        <label class="field pack-name-field">
+          <span class="field-label">Tu nombre</span>
+          <select class="field-input" id="packPerson"></select>
+        </label>
+        <div class="pack-progress" id="packProgress">0/0</div>
+      </div>
+
+      <div class="pack-add-row">
+        <input class="field-input" id="packNewItem" type="text" placeholder="Añadir cosa a la maleta..." maxlength="80" />
+        <button type="button" class="btn-primary pack-add-btn" id="packAddBtn">Añadir</button>
+      </div>
+
+      <ul class="pack-list" id="packList"></ul>
     </div>
   </div>
 
