@@ -118,6 +118,16 @@ export default {
       return json({ error: 'not found' }, 404);
     }
 
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    const p = pathname.toLowerCase();
+    const isAppShell = p === '/' || p === '/index.html' || p.endsWith('.html') || p.endsWith('/app.js') || p.endsWith('/styles.css') || p.endsWith('/sw.js') || p.endsWith('.webmanifest') || p.endsWith('/manifest.json');
+    if (isAppShell) {
+      const h = new Headers(res.headers);
+      h.set('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+      h.set('Pragma', 'no-cache');
+      h.set('Expires', '0');
+      return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+    }
+    return res;
   }
 };
