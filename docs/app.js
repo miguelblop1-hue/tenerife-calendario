@@ -1152,22 +1152,27 @@ function renderFlights() {
   flights.forEach(({day,a}) => { const k=(a.flight.numero||a.title)+'|'+(a.flight.fecha||day.id); if(seen.has(k)) return; seen.add(k); uniq.push({day,a}); });
   grid.innerHTML = uniq.map(({day,a}) => {
     const f=a.flight;
-    const salida = `${escapeHtml(f.salida_local||'')} ${escapeHtml(f.salida_tz||'')}`.trim();
-    const llegada = `${escapeHtml(f.llegada_local||'')} ${escapeHtml(f.llegada_tz||'')}`.trim();
+    const origen = f.origen && typeof f.origen === 'object' ? f.origen : { ciudad: f.origen || '', iata: '', hora: f.salida_local || '', tz: f.salida_tz || '' };
+    const destino = f.destino && typeof f.destino === 'object' ? f.destino : { ciudad: f.destino || '', iata: '', hora: f.llegada_local || '', tz: f.llegada_tz || '' };
+    const origenCode = origen.iata || origen.ciudad || '';
+    const destinoCode = destino.iata || destino.ciudad || '';
+    const salida = [origen.hora, origen.tz].filter(Boolean).join(' ');
+    const llegada = [destino.hora, destino.tz].filter(Boolean).join(' ');
+    const pax = Array.isArray(f.pasajeros) ? f.pasajeros.join(', ') : (f.pasajeros || '');
     return `<article class="flight-card">
       <div class="flight-top">
-        <span class="flight-badge">${escapeHtml(f.numero||'Vuelo')}</span>
+        <span class="flight-badge">${escapeHtml(String(f.numero||'Vuelo'))}</span>
         <span class="flight-date">${escapeHtml(day.name)} · ${escapeHtml(day.date)}</span>
       </div>
       <div class="flight-route">
-        <div class="flight-point"><span class="flight-code">${escapeHtml(f.origen||'')}</span><span class="flight-time">${salida}</span></div>
+        <div class="flight-point"><span class="flight-code">${escapeHtml(String(origenCode))}</span><span class="flight-time">${escapeHtml(salida)}</span></div>
         <div class="flight-arrow" aria-hidden="true">→</div>
-        <div class="flight-point flight-point-right"><span class="flight-code">${escapeHtml(f.destino||'')}</span><span class="flight-time">${llegada}</span></div>
+        <div class="flight-point flight-point-right"><span class="flight-code">${escapeHtml(String(destinoCode))}</span><span class="flight-time">${escapeHtml(llegada)}</span></div>
       </div>
       <div class="flight-meta">
-        <span class="flight-meta-item">${escapeHtml(f.duracion||'')}</span>
-        <span class="flight-meta-item">${escapeHtml(f.aerolinea||'Binter Canarias')}</span>
-        <span class="flight-meta-item">${escapeHtml((f.pasajeros||[]).join(', ')||'')}</span>
+        <span class="flight-meta-item">${escapeHtml(String(f.duracion||''))}</span>
+        <span class="flight-meta-item">${escapeHtml(String(f.aerolinea||'Binter Canarias'))}</span>
+        <span class="flight-meta-item">${escapeHtml(String(pax))}</span>
       </div>
     </article>`;
   }).join('') || '<p class="flights-sub">Sin vuelos.</p>';
@@ -1176,19 +1181,24 @@ function renderFlights() {
 function renderCar() {
   const grid = document.getElementById('carGrid');
   if (!grid) return;
-  const c = CAR_RENTAL;
+  const c = CAR_RENTAL || {};
+  const safe = (v) => (v && typeof v === 'object') ? '' : (v ?? '');
+  const recogida = c.recogida || {};
+  const devolucion = c.devolucion || {};
+  const recogidaTxt = [safe(recogida.fecha), safe(recogida.hora_local), safe(recogida.tz)].filter(Boolean).join(' ');
+  const devolucionTxt = [safe(devolucion.fecha), safe(devolucion.hora_local), safe(devolucion.tz)].filter(Boolean).join(' ');
   grid.innerHTML = `<article class="flight-card car-card">
     <div class="flight-top">
-      <span class="flight-badge">${escapeHtml(c.compania||'Coche')}</span>
-      <span class="flight-date">Reserva ${escapeHtml(c.numero_reserva||'')}</span>
+      <span class="flight-badge">${escapeHtml(String(safe(c.compania) || 'Coche'))}</span>
+      <span class="flight-date">Reserva ${escapeHtml(String(safe(c.numero_reserva) || ''))}</span>
     </div>
     <div class="flight-route car-route">
-      <div class="flight-point"><span class="flight-code">${escapeHtml(c.vehiculo||'')}</span><span class="flight-time">${escapeHtml(c.transmision||'')} · ${escapeHtml(c.grupo||'')}</span></div>
+      <div class="flight-point"><span class="flight-code">${escapeHtml(String(safe(c.vehiculo) || ''))}</span><span class="flight-time">${escapeHtml([safe(c.transmision), safe(c.grupo)].filter(Boolean).join(' · '))}</span></div>
     </div>
     <div class="flight-meta car-meta">
-      <span class="flight-meta-item"><strong>Recogida</strong> ${escapeHtml(c.recogida.fecha)} ${escapeHtml(c.recogida.hora_local)} ${escapeHtml(c.recogida.tz||'')}</span>
-      <span class="flight-meta-item"><strong>Devolución</strong> ${escapeHtml(c.devolucion.fecha)} ${escapeHtml(c.devolucion.hora_local)} ${escapeHtml(c.devolucion.tz||'')}</span>
-      <span class="flight-meta-item">${escapeHtml(c.recogida.oficina||'')}</span>
+      <span class="flight-meta-item"><strong>Recogida</strong> ${escapeHtml(recogidaTxt)}</span>
+      <span class="flight-meta-item"><strong>Devolución</strong> ${escapeHtml(devolucionTxt)}</span>
+      <span class="flight-meta-item">${escapeHtml(String(safe(recogida.oficina) || ''))}</span>
     </div>
   </article>`;
 }
@@ -1874,3 +1884,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
+
+
+function registerServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+  let refreshing = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (refreshing) return;
+    refreshing = true;
+    window.location.reload();
+  });
+}
