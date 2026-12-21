@@ -120,7 +120,7 @@ const WEEK = [
         location: 'Zona local (por confirmar)',
         people: ['Gonzalo'],
         peopleLabel: 'Gonzalo',
-        image: 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1200&q=70',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Palacio%20de%20la%20Capitan%C3%ADa%20General%20de%20Canarias%2001.jpg?width=1280',
         description: 'Visita al cuartel, la casa donde vivieron, etc. Plan en paralelo al grupo de Loro Parque. Pendiente concretar ubicaciones y horario exacto.'
       },
       {
@@ -1089,9 +1089,8 @@ function updateUI() {
     panel.style.display = showTravelPanels ? '' : 'none';
   });
 
-  const start = WEEK[0].date;
-  const end = WEEK[WEEK.length - 1].date;
-  document.getElementById('weekRange').textContent = `Viaje del ${start} al ${end} · 8 días`;
+  const weekRange = document.getElementById('weekRange');
+  if (weekRange) weekRange.textContent = '';
 
   document.querySelectorAll('.day-chip').forEach((chip, index) => {
     const isActive = index === currentIndex;
@@ -1104,8 +1103,10 @@ function updateUI() {
     panel.setAttribute('aria-hidden', String(index !== currentIndex));
   });
 
-  document.getElementById('prevDay').disabled = currentIndex === 0;
-  document.getElementById('nextDay').disabled = currentIndex === WEEK.length - 1;
+  const prevDay = document.getElementById('prevDay');
+  const nextDay = document.getElementById('nextDay');
+  if (prevDay) prevDay.disabled = currentIndex === 0;
+  if (nextDay) nextDay.disabled = currentIndex === WEEK.length - 1;
 }
 
 function updateSliderPosition(animate) {
