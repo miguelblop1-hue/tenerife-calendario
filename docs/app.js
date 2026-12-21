@@ -56,6 +56,18 @@ const WEEK = [
     weather: { icon: 'partly-cloudy', label: 'Nubes y claros', temp: '17–21°C', wind: '18 km/h NE', note: 'Tarde suave en Santa Cruz/La Laguna' },
     activities: [
       {
+        time: '10:00',
+        end: '13:00',
+        category: 'Traslado',
+        type: 'traslado',
+        title: 'Traslado Burgos a Madrid',
+        location: 'Burgos → Madrid',
+        people: ['Miguel', 'Carmen', 'Niños'],
+        peopleLabel: 'Miguel, Carmen y los niños',
+        image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=70',
+        description: 'Traslado en coche de Burgos a Madrid para coger el vuelo de ida.'
+      },
+      {
         time: '16:40',
         end: '18:30',
         category: 'Vuelo',
