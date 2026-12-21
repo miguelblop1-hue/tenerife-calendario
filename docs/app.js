@@ -1066,7 +1066,10 @@ function updateUI() {
   const countLabel = count === 1 ? '1 actividad' : `${count} actividades`;
   if (dayCountEl) dayCountEl.textContent = activeFilter === 'Todos' ? countLabel : `${countLabel} (de ${total})`;
   const agendaDayEl = document.getElementById('agendaDay');
-  if (agendaDayEl) agendaDayEl.textContent = `(${day.name} ${day.date})`;
+  if (agendaDayEl) {
+    const dayName = day.name.replace(/\s+\d+$/, ''); // "Lunes"
+    agendaDayEl.textContent = `- ${dayName} ${day.date}`;
+  }
 
   const acc = document.getElementById('dayAccommodation');
   const accText = day.accommodation || '';
