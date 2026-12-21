@@ -956,8 +956,8 @@ function buildCard(activity, layoutInfo, range) {
               <div class="card-body-right">
                 <span class="card-duration">${escapeHtml(f.duracion)}</span>
                 <div class="card-actions">
-                  ${deleteBtn(cardEventId)}
                   ${editBtn(cardEventId)}
+                  ${deleteBtn(cardEventId)}
                 </div>
               </div>
             </div>` : `
@@ -1280,7 +1280,7 @@ function updateUI() {
   const agendaDayEl = document.getElementById('agendaDay');
   if (agendaDayEl) {
     const dayNum = (day.date || '').split(' ')[0] || (day.name || '').split(' ').pop() || '';
-    agendaDayEl.textContent = ` - Día ${dayNum}`;
+    agendaDayEl.textContent = `Día ${dayNum}`;
   }
 
   const acc = document.getElementById('dayAccommodation');
@@ -1497,8 +1497,6 @@ function openModal() {
 
   const err = document.getElementById('formError');
   if (err) err.textContent = '';
-  const titleEl = document.getElementById('modalTitle');
-  if (titleEl) titleEl.textContent = 'Añadir evento';
   setTimeout(() => document.getElementById('eventTitle')?.focus(), 50);
 }
 
@@ -1749,7 +1747,6 @@ function setupModal() {
     closeModal();
     syncSharedState({renderAfter:true});
   });
-  });
 }
 
 function setupNotesToggle() {
@@ -1766,7 +1763,18 @@ function setupNotesToggle() {
   });
 }
 
+function assignStableIds() {
+  WEEK.forEach((day) => {
+    day.activities.forEach((act, i) => {
+      if (!act._id && !act._customId) {
+        act._id = 'b-' + day.id + '-' + i + '-' + String(act.title||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40);
+      }
+    });
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  assignStableIds();
   mergeCustomEvents();
   render();
   renderFlights();

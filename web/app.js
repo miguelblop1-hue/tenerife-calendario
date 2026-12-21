@@ -956,8 +956,8 @@ function buildCard(activity, layoutInfo, range) {
               <div class="card-body-right">
                 <span class="card-duration">${escapeHtml(f.duracion)}</span>
                 <div class="card-actions">
-                  ${deleteBtn(cardEventId)}
                   ${editBtn(cardEventId)}
+                  ${deleteBtn(cardEventId)}
                 </div>
               </div>
             </div>` : `
@@ -1280,7 +1280,7 @@ function updateUI() {
   const agendaDayEl = document.getElementById('agendaDay');
   if (agendaDayEl) {
     const dayNum = (day.date || '').split(' ')[0] || (day.name || '').split(' ').pop() || '';
-    agendaDayEl.textContent = ` - Día ${dayNum}`;
+    agendaDayEl.textContent = `Día ${dayNum}`;
   }
 
   const acc = document.getElementById('dayAccommodation');
