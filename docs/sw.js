@@ -1,5 +1,5 @@
 ﻿/* Service worker bÃƒÂ¡sico para PWA (cache offline de la app shell) */
-const CACHE_NAME = 'calendario-semanal-v70';
+const CACHE_NAME = 'calendario-semanal-v71';
 const APP_SHELL = [
   './',
   './index.html',
@@ -38,6 +38,30 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  const isAppShell =
+    req.mode === 'navigate' ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('.js') ||
+    url.pathname.endsWith('.css') ||
+    url.pathname.endsWith('.webmanifest') ||
+    url.pathname === '/' ||
+    url.pathname.endsWith('/');
+
+  if (isAppShell) {
+    // Network-first for app shell so updates arrive.
+    event.respondWith(
+      fetch(req)
+        .then((response) => {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          return response;
+        })
+        .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  // Cache-first for static assets (icons/images).
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;
@@ -51,6 +75,7 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
 
 
 
