@@ -641,10 +641,15 @@ async function syncSharedState({renderAfter=true, migrateLocal=false}={}) {
 function startSharedSync() {
   // initial sync + migrate local-only events to server
   syncSharedState({renderAfter:true, migrateLocal:true});
-  // polling for "instant enough" shared updates
-  setInterval(() => { syncSharedState({renderAfter:true}); }, 5000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) syncSharedState({renderAfter:true}); });
-  window.addEventListener('focus', () => syncSharedState({renderAfter:true}));
+  // polling for shared updates (lightweight)
+  setInterval(() => {
+    if (document.hidden) return;
+    if (document.querySelector('.modal.is-open')) return;
+    syncSharedState({renderAfter:true});
+  }, 30000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !document.querySelector('.modal.is-open')) syncSharedState({renderAfter:true});
+  });
 }
 
 function mergeCustomEvents() {
@@ -1965,7 +1970,7 @@ function renderPack() {
     </li>`).join('');
 
   const itemsHtml = (data.items||[]).map(i => renderItem(i, null)).join('');
-  list.innerHTML = itemsHtml + groupsHtml;
+  list.innerHTML = groupsHtml + itemsHtml;
 }
 
 function setupPackModal() {
