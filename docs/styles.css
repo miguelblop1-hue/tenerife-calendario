@@ -1956,4 +1956,5 @@ p, h1, h2, h3, h4 {
 .pack-del { width:32px; height:32px; border:none; background:transparent; color:#9aa0aa; border-radius:8px; cursor:pointer; font-size:18px; line-height:1; }
 .pack-del:hover { background:#f3f4f6; color:#d9534a; }
 @media (max-width:700px){ .fab-group{ right:16px; bottom:16px; } .pack-add-row{flex-direction:column;} .pack-name-field{max-width:none;} }
-.title-flag { display:inline-block; vertical-align:0.08em; margin-left:10px; border-radius:4px; box-shadow:0 1px 4px rgba(0,0,0,0.12); border:1px solid rgba(0,0,0,0.08); height:0.72em; width:auto; }
+.title-flag { display:inline-flex; align-items:center; vertical-align:middle; margin-left:14px; height:0.78em; width:auto; border-radius:6px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.10); border:1px solid rgba(0,0,0,0.10); transform:translateY(-0.04em); }
+.title-flag svg { display:block; height:100%; width:auto; aspect-ratio:3/2; }
