@@ -503,28 +503,35 @@ function addCustomEvent(event) {
 }
 
 function mergeCustomEvents() {
-  // Remove previously merged custom events
+  // Remove previously merged custom events (never touch built-in events)
   WEEK.forEach((day) => {
     day.activities = day.activities.filter((a) => !a._customId);
   });
 
-  const custom = loadCustomEvents();
+  const custom = loadCustomEvents().filter((evt) => evt && typeof evt === 'object');
   custom.forEach((evt) => {
-    const day = WEEK.find((d) => d.id === evt.dayId);
-    if (!day) return;
-    day.activities.push({
-      _customId: evt.id,
-      time: evt.time,
-      end: evt.end,
-      category: evt.category || 'Plan',
-      type: evt.type || 'visita',
-      title: evt.title,
-      location: evt.location || 'Por confirmar',
-      people: evt.people && evt.people.length ? evt.people : ['Todos'],
-      peopleLabel: evt.peopleLabel || 'Todos',
-      image: evt.image || pickImageForType(evt.type || 'visita'),
-      description: evt.description || 'Sin descripción.'
-    });
+    try {
+      const day = WEEK.find((d) => d.id === evt.dayId);
+      if (!day) return;
+      const time = typeof evt.time === 'string' ? evt.time : '';
+      const end = typeof evt.end === 'string' ? evt.end : '';
+      if (!/^\d{1,2}:\d{2}$/.test(time) || !/^\d{1,2}:\d{2}$/.test(end)) return;
+      day.activities.push({
+        _customId: evt.id || ('custom-' + Date.now()),
+        time,
+        end,
+        category: evt.category || 'Plan',
+        type: evt.type || 'visita',
+        title: evt.title || 'Evento',
+        location: evt.location || 'Por confirmar',
+        people: Array.isArray(evt.people) && evt.people.length ? evt.people : ['Todos'],
+        peopleLabel: evt.peopleLabel || 'Todos',
+        image: evt.image || pickImageForType(evt.type || 'visita'),
+        description: evt.description || 'Sin descripción.'
+      });
+    } catch (e) {
+      // ignore bad custom event
+    }
   });
 }
 
@@ -1017,8 +1024,8 @@ function renderWeather(day) {
           </div>
         </div>
         <div class="weather-metrics">
-          <span class="weather-pill"><strong>${escapeHtml(w.temp)}</strong></span>
-          <span class="weather-pill"><strong>${escapeHtml(w.wind)}</strong></span>
+          <span class="weather-pill"><strong>${escapeHtml(w.temp)}</strong> temp.</span>
+          <span class="weather-pill"><strong>${escapeHtml(w.wind)}</strong> viento</span>
           <span class="weather-pill weather-pill-muted">Previsión orientativa</span>
         </div>
       </div>
