@@ -634,7 +634,7 @@ async function syncSharedState({renderAfter=true, migrateLocal=false}={}) {
   saveDeletedIds(finalState.deleted);
   saveEdits(finalState.edits);
   mergeCustomEvents();
-  if (renderAfter) { render(); renderFlights(); renderCar(); }
+  if (renderAfter && !isDragging) { render(); renderFlights(); renderCar(); }
   return true;
 }
 

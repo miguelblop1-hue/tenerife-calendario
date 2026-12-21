@@ -501,6 +501,7 @@ p, h1, h2, h3, h4 {
   align-items: flex-start;
   transition: transform 0.38s cubic-bezier(0.25, 0.8, 0.25, 1);
   will-change: transform;
+  touch-action: pan-y;
 }
 
 .slider.no-anim {
