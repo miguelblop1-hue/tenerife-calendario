@@ -7,7 +7,8 @@
   <meta name="description" content="Viaje a Tenerife" />
   <title>Viaje a Tenerife</title>
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
@@ -197,7 +198,12 @@
 
         <div class="form-actions">
           <button type="button" class="btn-secondary" id="modalCancel">Cancelar</button>
-          <button type="submit" class="btn-primary">Guardar evento</button>
+        </div>
+        <div class="form-actions form-actions-bottom">
+          <button type="submit" class="btn-primary btn-save-full" id="eventSubmitBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h12l2 2v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 4h7v5H8V4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><rect x="8.5" y="13" width="7" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span class="btn-label">Guardar evento</span>
+          </button>
         </div>
       </form>
     </div>

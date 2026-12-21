@@ -76,7 +76,7 @@ const WEEK = [
         location: 'Madrid Barajas (MAD) → Tenerife Norte (TFN)',
         people: ['Todos'],
         peopleLabel: 'Todos',
-        image: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=70',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/EC-NFA%20Embraer%20E195-E2%20Binter%20VGO.jpg?width=1280',
         description: 'Vuelo de ida confirmado. Salida de Madrid y llegada a Tenerife Norte. Reserva en Gotogate · Binter Canarias · Turista.',
         flight: {
           sentido: 'Salida',
@@ -189,7 +189,7 @@ const WEEK = [
         location: 'Restaurante Casa África',
         people: ['Todos'],
         peopleLabel: 'Todos',
-        image: 'https://restaurantecasaafrica.es/web/image/4704-ce428c11/Inicio%20-%20Carta%20y%20siguenos-2-min.jpg',
+        image: 'https://img.descubrecanarias.com/HcqR5cKCb6DwNighovGCwhGBs1suonG8otrfeHTkv1M/rs:fit:1280:0:0/g:ce/czM6Ly9kZXNjdWJyZS1jYW5hcmlhcy91cGxvYWRzLzY0YjM0MzE0LTM1MGYtNGZiMS05YTczLTcxNDgwM2E3ZTI2Yi53ZWJw.webp',
         description: 'Parada para comer todos juntos en Casa África después de la ruta por Anaga.'
       },
       {
@@ -223,7 +223,7 @@ const WEEK = [
         location: 'Santa Cruz de Tenerife, zona de Paso Alto',
         people: ['Todos'],
         peopleLabel: 'Todos',
-        image: 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1200&q=70',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/At%20Plaza%20de%20Espa%C3%B1a%2C%20Santa%20Cruz%20de%20Tenerife%202019%20009.jpg?width=1280',
         description: 'Visita a Santa Cruz de Tenerife, con paseo por la zona de Paso Alto. También puede cuadrar este día para ver el cuartel y la casa donde vivieron (alternativa al Día 29).'
       },
       {
@@ -257,7 +257,7 @@ const WEEK = [
         location: 'Playa (por confirmar)',
         people: ['Todos'],
         peopleLabel: 'Todos',
-        image: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1200&q=70',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Puerto%20de%20la%20Cruz%20-%20Playa%20Jard%C3%ADn%20y%20Castillo%20San%20Felipe%20Dec%202017.jpg?width=1280',
         description: 'Mañana relajada de Año Nuevo: baño en la playa, churros y tiempo tranquilo en grupo.'
       },
       {
@@ -303,7 +303,7 @@ const WEEK = [
         location: 'Santa Cruz de Tenerife y Candelaria',
         people: ['Todos', 'Cris', 'Jorge'],
         peopleLabel: 'Grupo general (con Cris y Jorge)',
-        image: 'https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?auto=format&fit=crop&w=1200&q=70',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bas%C3%ADlica%20de%20Nuestra%20Se%C3%B1ora%20de%20la%20Candelaria%2C%20Candelaria%2C%20Tenerife%2C%20Espa%C3%B1a%2C%202012-12-12%2C%20DD%2002.jpg?width=1280',
         description: 'Salida del grupo general para visitar Santa Cruz y Candelaria. Cris y Jorge (Zarzo) nos ense\u00f1an el pueblo y la Bas\u00edlica. Ubicaci\u00f3n de referencia: https://maps.app.goo.gl/G4BKGQgudwF2eNPu7?g_st=iw'
       },
       {
@@ -384,7 +384,7 @@ const WEEK = [
         location: 'Tenerife Norte - Aeropuerto Los Rodeos (TFN)',
         people: ['Todos'],
         peopleLabel: 'Titular: Miguel Blanco López',
-        image: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=70',
+        image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=70',
         description: 'Devolución recomendada antes del vuelo. Reserva 3747306 (TopCar). Hora reservada en contrato: 15:00 WET, pero el vuelo sale a las 15:45 WET: margen muy justo. Mejor devolver entre 13:30–14:00 WET.'
       },
       {
@@ -396,7 +396,7 @@ const WEEK = [
         location: 'Tenerife Norte (TFN) → Madrid Barajas (MAD)',
         people: ['Todos'],
         peopleLabel: 'Todos',
-        image: 'https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&fit=crop&w=1200&q=70',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/EC-NFA%20Embraer%20E195-E2%20Binter%20VGO.jpg?width=1280',
         description: 'Vuelo de vuelta confirmado. Salida de Tenerife Norte y llegada a Madrid Barajas. Reserva en Gotogate · Binter Canarias · Turista.',
         flight: {
           sentido: 'Vuelta',
@@ -598,23 +598,49 @@ async function addCustomEvent(event) {
 }
 
 let _lastStateSig = '';
-async function syncSharedState({renderAfter=true}={}) {
+async function syncSharedState({renderAfter=true, migrateLocal=false}={}) {
   const state = await apiGetState();
   if (!state) return false;
-  const sig = JSON.stringify(state);
+  const serverEvents = Array.isArray(state.events) ? state.events : [];
+  const serverDeleted = Array.isArray(state.deleted) ? state.deleted : [];
+  const serverEdits = state.edits && typeof state.edits === 'object' ? state.edits : {};
+
+  if (migrateLocal) {
+    const local = loadCustomEvents();
+    const serverIds = new Set(serverEvents.map(e => e && e.id));
+    const deletedSet = new Set(serverDeleted);
+    for (const evt of local) {
+      if (!evt || !evt.id) continue;
+      if (serverIds.has(evt.id) || deletedSet.has(evt.id)) continue;
+      // push local-only event to server
+      const res = await apiAddEvent(evt);
+      if (res && res.state) {
+        state.events = res.state.events || serverEvents;
+        state.deleted = res.state.deleted || serverDeleted;
+        state.edits = res.state.edits || serverEdits;
+      }
+    }
+  }
+
+  const finalState = {
+    events: Array.isArray(state.events) ? state.events : serverEvents,
+    deleted: Array.isArray(state.deleted) ? state.deleted : serverDeleted,
+    edits: state.edits && typeof state.edits === 'object' ? state.edits : serverEdits
+  };
+  const sig = JSON.stringify(finalState);
   if (sig === _lastStateSig) return false;
   _lastStateSig = sig;
-  saveCustomEvents(Array.isArray(state.events) ? state.events : []);
-  saveDeletedIds(Array.isArray(state.deleted) ? state.deleted : []);
-  saveEdits(state.edits && typeof state.edits === 'object' ? state.edits : {});
+  saveCustomEvents(finalState.events);
+  saveDeletedIds(finalState.deleted);
+  saveEdits(finalState.edits);
   mergeCustomEvents();
   if (renderAfter) { render(); renderFlights(); renderCar(); }
   return true;
 }
 
 function startSharedSync() {
-  // initial sync
-  syncSharedState({renderAfter:true});
+  // initial sync + migrate local-only events to server
+  syncSharedState({renderAfter:true, migrateLocal:true});
   // polling for "instant enough" shared updates
   setInterval(() => { syncSharedState({renderAfter:true}); }, 5000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) syncSharedState({renderAfter:true}); });
@@ -1484,8 +1510,8 @@ function openModal() {
   document.body.style.overflow = 'hidden';
   const titleEl = modal.querySelector('#modalTitle');
   if (titleEl) titleEl.textContent = 'Añadir evento';
-  const submitBtn = modal.querySelector('button[type="submit"], .event-submit');
-  if (submitBtn) submitBtn.textContent = 'Guardar evento';
+  const submitBtn = modal.querySelector('#eventSubmitBtn, button[type="submit"], .event-submit');
+  if (submitBtn) { const lbl = submitBtn.querySelector('.btn-label'); if (lbl) lbl.textContent = 'Guardar evento'; else submitBtn.textContent = 'Guardar evento'; }
 
   const daySelect = document.getElementById('eventDay');
   if (daySelect) daySelect.value = WEEK[currentIndex].id;
@@ -1545,8 +1571,8 @@ function openEditModal(dayId, activity) {
   document.body.style.overflow = 'hidden';
   const titleEl = modal.querySelector('#modalTitle');
   if (titleEl) titleEl.textContent = 'Editar actividad';
-  const submitBtn = modal.querySelector('button[type="submit"], .event-submit');
-  if (submitBtn) submitBtn.textContent = 'Guardar cambios';
+  const submitBtn = modal.querySelector('#eventSubmitBtn, button[type="submit"], .event-submit');
+  if (submitBtn) { const lbl = submitBtn.querySelector('.btn-label'); if (lbl) lbl.textContent = 'Guardar cambios'; else submitBtn.textContent = 'Guardar cambios'; }
 
   const daySelect = document.getElementById('eventDay');
   if (daySelect) daySelect.value = dayId;
@@ -1572,8 +1598,8 @@ function closeModal() {
   if (err) err.textContent = '';
   const titleEl = modal.querySelector('#modalTitle');
   if (titleEl) titleEl.textContent = 'Añadir evento';
-  const submitBtn = modal.querySelector('button[type="submit"], .event-submit');
-  if (submitBtn) submitBtn.textContent = 'Guardar evento';
+  const submitBtn = modal.querySelector('#eventSubmitBtn, button[type="submit"], .event-submit');
+  if (submitBtn) { const lbl = submitBtn.querySelector('.btn-label'); if (lbl) lbl.textContent = 'Guardar evento'; else submitBtn.textContent = 'Guardar evento'; }
   editingEventId = null;
   editingEventDayId = null;
 }
