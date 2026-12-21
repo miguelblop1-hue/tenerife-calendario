@@ -660,6 +660,7 @@ function layoutActivities(activities) {
 --------------------------------------------------------- */
 function buildFilters() {
   const container = document.getElementById('filtersChips');
+  if (!container) return;
   container.innerHTML = `
     <select class="filter-select" id="filterSelect" aria-label="Filtrar por persona o grupo">
       ${FILTERS.map((f) => `<option value="${escapeHtml(f)}" ${f === activeFilter ? 'selected' : ''}>${escapeHtml(f)}</option>`).join('')}

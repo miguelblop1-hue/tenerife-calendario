@@ -1998,7 +1998,9 @@ p, h1, h2, h3, h4 {
 .pack-del { width:32px; height:32px; border:none; background:transparent; color:#9aa0aa; border-radius:8px; cursor:pointer; font-size:18px; line-height:1; }
 .pack-del:hover { background:#f3f4f6; color:#d9534a; }
 @media (max-width:700px){ .fab-group{ right:16px; bottom:16px; } .pack-add-row{flex-direction:column;} .pack-name-field{max-width:none;} }
-.title-flag { display:inline-block; vertical-align:middle; margin-left:14px; height:0.82em; width:auto; border-radius:6px; box-shadow:0 2px 8px rgba(0,0,0,0.10); border:1px solid rgba(0,0,0,0.10); transform:translateY(-0.05em); object-fit:cover; }
+.eyebrow-row { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:16px; }
+.eyebrow-row .eyebrow { margin-bottom:0; }
+.title-flag { display:block; height:34px; width:auto; border-radius:6px; box-shadow:0 2px 8px rgba(0,0,0,0.10); border:1px solid rgba(0,0,0,0.10); object-fit:cover; flex-shrink:0; margin-left:auto; }
 
 .day-accommodation.has-alert { flex-direction: column; gap: 6px; }
 .day-accommodation.has-alert::before { display:none; }

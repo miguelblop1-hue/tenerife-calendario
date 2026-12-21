@@ -17,16 +17,17 @@
   <div class="app" id="app">
     <header class="topbar">
       <div class="topbar-inner">
-        <p class="eyebrow">
-          <span class="eyebrow-icon" aria-hidden="true">🌴</span>
-          Viaje a Tenerife 40 aniversario
-        </p>
+        <div class="eyebrow-row">
+          <p class="eyebrow">
+            <span class="eyebrow-icon" aria-hidden="true">🌴</span>
+            Viaje a Tenerife 40 aniversario
+          </p>
+          <img class="title-flag" src="https://upload.wikimedia.org/wikipedia/commons/6/67/Bandera_Provincial_de_Santa_Cruz_de_Tenerife.png" alt="Bandera de Santa Cruz de Tenerife" title="Tenerife" loading="lazy" decoding="async" />
+        </div>
         <div class="title-row">
           <div>
-            <h1 class="title">Calendario <span class="title-accent">semanal</span><img class="title-flag" src="https://upload.wikimedia.org/wikipedia/commons/6/67/Bandera_Provincial_de_Santa_Cruz_de_Tenerife.png" alt="Bandera de Santa Cruz de Tenerife" title="Tenerife" loading="lazy" decoding="async" /></h1>
-            <p class="subtitle" id="weekRange"></p>
+            <h1 class="title">Calendario <span class="title-accent">semanal</span></h1>
           </div>
-
         </div>
       </div>
     </header>
@@ -47,15 +48,6 @@
         </div>
       </div>
       <div class="day-alert-slot" id="dayAlertSlot"></div>
-
-      <div class="toolbar-row">
-        <div class="filters filters-inline" aria-label="Filtrar por persona o grupo">
-          <span class="filters-label">Mostrar:</span>
-          <div class="filters-chips" id="filtersChips">
-            <!-- Filtros generados por JS -->
-          </div>
-        </div>
-      </div>
 
       <div class="agenda-row">
         <p class="agenda-title">Agenda del día <span class="agenda-day" id="agendaDay"></span></p>
