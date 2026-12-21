@@ -1,5 +1,5 @@
 ﻿/* Service worker bÃƒÂ¡sico para PWA (cache offline de la app shell) */
-const CACHE_NAME = 'calendario-semanal-v62';
+const CACHE_NAME = 'calendario-semanal-v63';
 const APP_SHELL = [
   './',
   './index.html',
@@ -30,9 +30,13 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-
-  // Solo manejamos mismo origen (app shell). Las imÃƒÂ¡genes externas se dejan a la red.
   if (url.origin !== self.location.origin) return;
+
+  // Never cache API/state responses (shared calendar sync).
+  if (url.pathname.startsWith('/api/')) {
+    event.respondWith(fetch(req, { cache: 'no-store' }));
+    return;
+  }
 
   event.respondWith(
     caches.match(req).then((cached) => {
@@ -47,6 +51,7 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
 
 
 
