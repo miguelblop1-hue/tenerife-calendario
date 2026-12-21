@@ -300,12 +300,12 @@ const WEEK = [
         end: '14:00',
         category: 'Plan paralelo',
         type: 'visita',
-        title: 'MAQUINEROS',
+        title: 'Maquineros',
         location: 'Ubicación por confirmar',
         people: ['Gonzalo', 'Cristina'],
         peopleLabel: 'Gonzalo y Cristina',
         image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=70',
-        description: 'Plan paralelo etiquetado como "MAQUINEROS". Sin franja fija indicada en el borrador; se muestra en paralelo al plan general. Pendiente confirmar ubicación y horario.'
+        description: 'Plan paralelo etiquetado como "Maquineros". Sin franja fija indicada en el borrador; se muestra en paralelo al plan general. Pendiente confirmar ubicación y horario.'
       },
       {
         time: '16:00',
@@ -446,7 +446,7 @@ const CAR_RENTAL = {
 const DEFAULT_NOTES = [
   { id: 'n1', text: 'Hora de llegada de Jorge el Día 1 (Los Rodeos / Tenerife Norte, TFN) pendiente de confirmar.' },
   { id: 'n2', text: 'Confirmar qué casa corresponde a cada persona mientras dura el reparto entre Juan Carlos y Cristóbal.' },
-  { id: 'n3', text: 'Ubicación exacta y horario del plan «MAQUINEROS» (Día 2, Gonzalo y Cristina).' },
+  { id: 'n3', text: 'Ubicación exacta y horario del plan «Maquineros» (Día 2, Gonzalo y Cristina).' },
   { id: 'n4', text: 'Día 3: confirmar si el Teide ocupa todo el día o solo la mañana (según borrador).' },
   { id: 'n5', text: 'Hora aproximada de recogida de Cris (Día 29, ~21:00, TFN Los Rodeos) y reserva en Casa Tomás.' },
   { id: 'n6', text: 'Llevar lomo para Juan Carlos y para Cristóbal; también jamón (y jamón para nosotros).' },
