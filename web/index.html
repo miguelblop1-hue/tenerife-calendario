@@ -46,7 +46,6 @@
     <main class="schedule-shell">
       <div class="day-header day-header-compact">
         <div class="day-header-left day-header-left-inline">
-          <p class="day-header-label">Agenda del día</p>
           <div class="weather-strip weather-strip-inline" id="weatherStrip" aria-label="Previsión del tiempo"></div>
         </div>
         <div class="day-header-right day-header-right-compact">
@@ -55,16 +54,17 @@
       </div>
       <div class="day-alert-slot" id="dayAlertSlot"></div>
 
-      <div class="filters" aria-label="Filtrar por persona o grupo">
-        <span class="filters-label">Mostrar:</span>
-        <div class="filters-chips" id="filtersChips">
-          <!-- Filtros generados por JS -->
+      <div class="toolbar-row">
+        <div class="filters filters-inline" aria-label="Filtrar por persona o grupo">
+          <span class="filters-label">Mostrar:</span>
+          <div class="filters-chips" id="filtersChips">
+            <!-- Filtros generados por JS -->
+          </div>
         </div>
-      </div>
-
-      <div class="swipe-hint" id="swipeHint" aria-hidden="true">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 16l-4-4 4-4M17 8l4 4-4 4M3 12h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <span>Desliza para cambiar de día</span>
+        <div class="swipe-hint" id="swipeHint" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 16l-4-4 4-4M17 8l4 4-4 4M3 12h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span>Desliza para cambiar de día</span>
+        </div>
       </div>
 
       <div class="viewport" id="viewport">
@@ -199,6 +199,12 @@
           <label class="field field-full">
             <span class="field-label">Descripción</span>
             <textarea class="field-input field-textarea" id="eventDescription" name="description" rows="3" maxlength="280" placeholder="Detalles del plan..."></textarea>
+          </label>
+
+          <label class="field field-full">
+            <span class="field-label">Imagen (URL, opcional)</span>
+            <input class="field-input" id="eventImage" name="image" type="url" placeholder="https://... (se sugiere automáticamente según el tipo)" />
+            <span class="field-hint">Pega la URL de una imagen (ej. foto de Unsplash). Si lo dejas vacío, se asigna una automática según el tipo.</span>
           </label>
         </div>
 

@@ -108,7 +108,7 @@ const WEEK = [
         location: 'Puerto de la Cruz',
         people: ['Cristina', 'Miguel', 'Carmen', 'Niños'],
         peopleLabel: 'Cristina, Miguel, Carmen y los niños',
-        image: 'https://images.unsplash.com/photo-1474511320723-9a56873867b5?auto=format&fit=crop&w=1200&q=70',
+        image: 'https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=1200&q=70',
         description: 'Visita en grupo a Loro Parque. Plan de mañana para el grupo 1. Confirmar hora de salida y entradas.'
       },
       {
@@ -132,7 +132,7 @@ const WEEK = [
         location: 'Restaurante Casa Tomás',
         people: ['Todos'],
         peopleLabel: 'Todo el grupo',
-        image: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=70',
+        image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=70',
         description: 'Cena de grupo en Casa Tomás. Buena ocasión para reunir a todos al final del día.'
       },
       {
@@ -166,7 +166,7 @@ const WEEK = [
         location: 'Playa de Las Teresitas, El Bailadero y Cordillera de Anaga',
         people: ['Todos'],
         peopleLabel: 'Todos',
-        image: 'https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?auto=format&fit=crop&w=1200&q=70',
+        image: 'https://images.unsplash.com/photo-1471922694854-ff1b63b20054?auto=format&fit=crop&w=1200&q=70',
         description: 'Mañana completa en la zona de Anaga: Playa de Las Teresitas, El Bailadero y la cordillera de Taganana. Llevar calzado cómodo y algo de abrigo para los miradores.'
       },
       {
@@ -246,7 +246,7 @@ const WEEK = [
         location: 'Playa (por confirmar)',
         people: ['Todos'],
         peopleLabel: 'Todos',
-        image: 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=1200&q=70',
+        image: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1200&q=70',
         description: 'Mañana relajada de Año Nuevo: baño en la playa, churros y tiempo tranquilo en grupo.'
       },
       {
@@ -292,7 +292,7 @@ const WEEK = [
         location: 'Santa Cruz de Tenerife y Candelaria',
         people: ['Todos', 'Cris', 'Jorge'],
         peopleLabel: 'Grupo general (con Cris y Jorge)',
-        image: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=70',
+        image: 'https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?auto=format&fit=crop&w=1200&q=70',
         description: 'Salida del grupo general para visitar Santa Cruz y Candelaria. Cris y Jorge (Zarzo) nos ense\u00f1an el pueblo y la Bas\u00edlica. Ubicaci\u00f3n de referencia: https://maps.app.goo.gl/G4BKGQgudwF2eNPu7?g_st=iw'
       },
       {
@@ -338,7 +338,7 @@ const WEEK = [
         location: 'Parque Nacional del Teide',
         people: ['Todos'],
         peopleLabel: 'Todos',
-        image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=70',
+        image: 'https://images.unsplash.com/photo-1605443791607-80a259dd3c3c?auto=format&fit=crop&w=1200&q=70',
         description: 'Excursión al Teide por la mañana (en el borrador aparece como "el día Teide"; confirmar si ocupa también parte de la tarde). Llevar abrigo, agua y protección solar.'
       },
       {
@@ -350,7 +350,7 @@ const WEEK = [
         location: 'Acantilados de Los Gigantes, Los Cristianos y Las Américas',
         people: ['Todos'],
         peopleLabel: 'Todos',
-        image: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=70',
+        image: 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=1200&q=70',
         description: 'Ruta por la costa suroeste: Acantilado de Los Gigantes, Los Cristianos y Las Américas. Tarde completa con varios puntos.'
       }
     ]
@@ -531,12 +531,14 @@ function mergeCustomEvents() {
 
 function pickImageForType(type) {
   const images = {
-    visita: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=70',
+    visita: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=70',
     comida: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=70',
     playa: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=70',
     naturaleza: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=70',
     familia: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=70',
-    traslado: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=70'
+    traslado: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=70',
+    vuelo: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=70',
+    coche: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=70'
   };
   return images[type] || images.visita;
 }
@@ -1417,6 +1419,7 @@ function setupModal() {
       traslado: 'Traslado'
     };
 
+    const imageUrl = (document.getElementById('eventImage')?.value || '').trim();
     const newEvent = {
       id: 'custom-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
       dayId,
@@ -1428,7 +1431,7 @@ function setupModal() {
       location: location || 'Por confirmar',
       people,
       peopleLabel,
-      image: pickImageForType(type),
+      image: imageUrl || pickImageForType(type),
       description: description || 'Sin descripción.'
     };
 
