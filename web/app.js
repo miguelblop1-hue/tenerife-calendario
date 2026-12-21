@@ -1965,12 +1965,10 @@ function renderPack() {
       <label class="pack-check">
         <input type="checkbox" data-pack-check="${escapeHtml(item.id)}" data-group-id="${escapeHtml(groupId||'')}" ${item.checked ? 'checked' : ''} />
       </label>
-      <div class="pack-item-main">
-        <span class="pack-qty" data-pack-qty="${escapeHtml(item.id)}" data-group-id="${escapeHtml(groupId||'')}">${Number(item.qty)||1}</span>
-        <span class="pack-label">${escapeHtml(item.label)}</span>
-      </div>
-      <div class="pack-item-actions">
+      <span class="pack-label">${escapeHtml(item.label)}</span>
+      <div class="pack-qty-wrap">
         <button type="button" class="pack-qty-btn" data-pack-qty-minus="${escapeHtml(item.id)}" data-group-id="${escapeHtml(groupId||'')}" aria-label="Menos">−</button>
+        <span class="pack-qty" data-pack-qty="${escapeHtml(item.id)}" data-group-id="${escapeHtml(groupId||'')}">${Number(item.qty)||1}</span>
         <button type="button" class="pack-qty-btn" data-pack-qty-plus="${escapeHtml(item.id)}" data-group-id="${escapeHtml(groupId||'')}" aria-label="Más">+</button>
       </div>
       <button type="button" class="pack-delete" data-pack-delete="${escapeHtml(item.id)}" data-group-id="${escapeHtml(groupId||'')}" aria-label="Eliminar" title="Eliminar">
