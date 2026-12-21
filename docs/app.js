@@ -132,7 +132,7 @@ const WEEK = [
         location: 'Restaurante Casa Tomás',
         people: ['Todos'],
         peopleLabel: 'Todo el grupo',
-        image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=70',
+        image: 'https://guachinchestenerife.com/wp-content/uploads/2023/03/Restaurante-Bodegon-Casa-Tomas-09.jpg',
         description: 'Cena de grupo en Casa Tomás. Buena ocasión para reunir a todos al final del día.'
       },
       {
@@ -166,7 +166,7 @@ const WEEK = [
         location: 'Playa de Las Teresitas, El Bailadero y Cordillera de Anaga',
         people: ['Todos'],
         peopleLabel: 'Todos',
-        image: 'https://images.unsplash.com/photo-1471922694854-ff1b63b20054?auto=format&fit=crop&w=1200&q=70',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Playa%20de%20Las%20Teresitas%20en%20Santa%20Cruz.jpg?width=1280',
         description: 'Mañana completa en la zona de Anaga: Playa de Las Teresitas, El Bailadero y la cordillera de Taganana. Llevar calzado cómodo y algo de abrigo para los miradores.'
       },
       {
@@ -178,7 +178,7 @@ const WEEK = [
         location: 'Restaurante Casa África',
         people: ['Todos'],
         peopleLabel: 'Todos',
-        image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=70',
+        image: 'https://restaurantecasaafrica.es/web/image/4704-ce428c11/Inicio%20-%20Carta%20y%20siguenos-2-min.jpg',
         description: 'Parada para comer todos juntos en Casa África después de la ruta por Anaga.'
       },
       {
@@ -190,7 +190,7 @@ const WEEK = [
         location: 'Casco histórico de La Laguna',
         people: ['Todos'],
         peopleLabel: 'Todos',
-        image: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=70',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/La%20Laguna%20BW%201.JPG?width=1280',
         description: 'Paseo por el casco histórico de San Cristóbal de La Laguna. Tarde tranquila para ver calles, plazas y ambiente local.'
       }
     ]
@@ -350,7 +350,7 @@ const WEEK = [
         location: 'Acantilados de Los Gigantes, Los Cristianos y Las Américas',
         people: ['Todos'],
         peopleLabel: 'Todos',
-        image: 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=1200&q=70',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Acantilados%20de%20Los%20Gigantes.jpg?width=1280',
         description: 'Ruta por la costa suroeste: Acantilado de Los Gigantes, Los Cristianos y Las Américas. Tarde completa con varios puntos.'
       }
     ]
@@ -1081,6 +1081,8 @@ function updateUI() {
     acc.textContent = accText;
     acc.classList.remove('has-alert');
   }
+  const dayMetaRow = document.getElementById('dayMetaRow');
+  if (dayMetaRow) dayMetaRow.style.display = accText.trim() ? '' : 'none';
 
   renderWeather(day);
 
