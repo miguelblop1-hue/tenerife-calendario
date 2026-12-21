@@ -16,9 +16,39 @@ const TOTAL_HOURS = DAY_END - DAY_START;
 
 const WEEK = [
   {
+    id: 'dia-28',
+    short: 'Lun',
+    name: 'Lunes 28',
+    date: '28 dic',
+    accommodation: 'Alojamiento inicial: Casas de Juan Carlos y de Cristóbal (pendiente confirmar reparto exacto por persona).',
+    activities: [
+      {
+        time: '16:40',
+        end: '19:30',
+        category: 'Vuelo',
+        type: 'vuelo',
+        title: 'Vuelo de ida · NT6075',
+        location: 'Madrid Barajas (MAD) → Tenerife Norte (TFN)',
+        people: ['Todos'],
+        peopleLabel: 'Todos',
+        image: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=70',
+        description: 'Vuelo de ida confirmado. Salida de Madrid y llegada a Tenerife Norte. Reserva en Gotogate · Binter Canarias · Turista.',
+        flight: {
+          sentido: 'Salida',
+          numero: 'NT6075',
+          aerolinea: 'Binter Canarias',
+          cabina: 'Turista',
+          duracion: '2h 50min',
+          origen: { ciudad: 'Madrid', aeropuerto: 'Madrid Barajas Aeropuerto', iata: 'MAD', hora: '16:40', tz: 'CET', tzName: 'Europe/Madrid' },
+          destino: { ciudad: 'Tenerife', aeropuerto: 'Tenerife Norte Aeropuerto', iata: 'TFN', hora: '18:30', tz: 'WET', tzName: 'Atlantic/Canary' }
+        }
+      }
+    ]
+  },
+  {
     id: 'dia-29',
-    short: 'Día',
-    name: 'Día 29',
+    short: 'Mar',
+    name: 'Martes 29',
     date: '29 dic',
     accommodation: 'Alojamiento: casas de Juan Carlos y de Cristóbal (antes) / casa de Juan Carlos (después).',
     activities: [
@@ -43,7 +73,7 @@ const WEEK = [
         location: 'Zona local (por confirmar)',
         people: ['Gonzalo'],
         peopleLabel: 'Gonzalo',
-        image: 'https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1200&q=70',
+        image: 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1200&q=70',
         description: 'Visita al cuartel, la casa donde vivieron, etc. Plan en paralelo al grupo de Loro Parque. Pendiente concretar ubicaciones y horario exacto.'
       },
       {
@@ -74,8 +104,8 @@ const WEEK = [
   },
   {
     id: 'dia-30',
-    short: 'Día',
-    name: 'Día 30',
+    short: 'Mié',
+    name: 'Miércoles 30',
     date: '30 dic',
     accommodation: 'Alojamiento: casas de Juan Carlos.',
     activities: [
@@ -88,7 +118,7 @@ const WEEK = [
         location: 'Playa de Las Teresitas, El Bailadero y Cordillera de Anaga',
         people: ['Todos'],
         peopleLabel: 'Todos',
-        image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=70',
+        image: 'https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?auto=format&fit=crop&w=1200&q=70',
         description: 'Mañana completa en la zona de Anaga: Playa de Las Teresitas, El Bailadero y la cordillera de Taganana. Llevar calzado cómodo y algo de abrigo para los miradores.'
       },
       {
@@ -119,8 +149,8 @@ const WEEK = [
   },
   {
     id: 'dia-31',
-    short: 'Día',
-    name: 'Día 31',
+    short: 'Jue',
+    name: 'Jueves 31',
     date: '31 dic',
     accommodation: 'Alojamiento: por confirmar (misma zona).',
     activities: [
@@ -133,8 +163,8 @@ const WEEK = [
         location: 'Santa Cruz de Tenerife, zona de Paso Alto',
         people: ['Todos'],
         peopleLabel: 'Todos',
-        image: 'https://images.unsplash.com/photo-1523531294919-4bcd7c65e216?auto=format&fit=crop&w=1200&q=70',
-        description: 'Visita a Santa Cruz de Tenerife, con paseo por la zona de Paso Alto. Tambi?n puede cuadrar este d?a para ver el cuartel y la casa donde vivieron (alternativa al D?a 29).'
+        image: 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1200&q=70',
+        description: 'Visita a Santa Cruz de Tenerife, con paseo por la zona de Paso Alto. También puede cuadrar este día para ver el cuartel y la casa donde vivieron (alternativa al Día 29).'
       },
       {
         time: '17:00',
@@ -152,8 +182,8 @@ const WEEK = [
   },
   {
     id: 'dia-1',
-    short: 'Día',
-    name: 'Día 1',
+    short: 'Vie',
+    name: 'Viernes 1',
     date: '1 ene',
     accommodation: 'Alojamiento: casa de Juan Carlos (tras el Día 1).',
     activities: [
@@ -174,12 +204,12 @@ const WEEK = [
         end: '16:30',
         category: 'Familia',
         type: 'familia',
-        title: 'Comida en familia (Crist?bal / Zarzo)',
+        title: 'Comida en familia (Cristóbal / Zarzo)',
         location: 'Por confirmar',
         people: ['Todos'],
         peopleLabel: 'Todos',
-        image: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=70',
-        description: 'Seg?n coment? Zarzo, comida preparada con la familia de Crist?bal. Alternativa: excursi?n y llevar bocatas si se complica comer por ah?. Confirmar plan final.'
+        image: 'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=1200&q=70',
+        description: 'Según comentó Zarzo, comida preparada con la familia de Cristóbal. Alternativa: excursión y llevar bocatas si se complica comer por ahí. Confirmar plan final.'
       },
       {
         time: '18:00',
@@ -197,8 +227,8 @@ const WEEK = [
   },
   {
     id: 'dia-2',
-    short: 'Día',
-    name: 'Día 2',
+    short: 'Sáb',
+    name: 'Sábado 2',
     date: '2 ene',
     accommodation: 'Alojamiento: casa de Juan Carlos.',
     activities: [
@@ -211,7 +241,7 @@ const WEEK = [
         location: 'Santa Cruz de Tenerife y Candelaria',
         people: ['Todos', 'Cris', 'Jorge'],
         peopleLabel: 'Grupo general (con Cris y Jorge)',
-        image: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=70',
+        image: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=70',
         description: 'Salida del grupo general para visitar Santa Cruz y Candelaria. Cris y Jorge (Zarzo) nos ense\u00f1an el pueblo y la Bas\u00edlica. Ubicaci\u00f3n de referencia: https://maps.app.goo.gl/G4BKGQgudwF2eNPu7?g_st=iw'
       },
       {
@@ -224,7 +254,7 @@ const WEEK = [
         people: ['Gonzalo', 'Cristina'],
         peopleLabel: 'Gonzalo y Cristina',
         image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=70',
-        description: 'Plan paralelo etiquetado como "MAQUINEROS". Sin franja fija indicada en el borrador; se muestra en paralelo al plan general. Pendiente confirmar ubicaci?n y horario.'
+        description: 'Plan paralelo etiquetado como "MAQUINEROS". Sin franja fija indicada en el borrador; se muestra en paralelo al plan general. Pendiente confirmar ubicación y horario.'
       },
       {
         time: '16:00',
@@ -234,16 +264,16 @@ const WEEK = [
         title: 'Tarde a vuestro aire (sugerencias)',
         location: 'Garachico / Puerto de la Cruz',
         people: ['Todos'],
-        peopleLabel: 'Quien est? libre',
-        image: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1200&q=70',
-        description: 'Sugerencias: Garachico (piscinas naturales y pueblo), Puerto de la Cruz y Lago Marti?nez. Tambi?n opci?n de playa. Plan flexible.'
+        peopleLabel: 'Quien esté libre',
+        image: 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=1200&q=70',
+        description: 'Sugerencias: Garachico (piscinas naturales y pueblo), Puerto de la Cruz y Lago Martiánez. También opción de playa. Plan flexible.'
       }
     ]
   },
   {
     id: 'dia-3',
-    short: 'Día',
-    name: 'Día 3',
+    short: 'Dom',
+    name: 'Domingo 3',
     date: '3 ene',
     accommodation: 'Alojamiento: por confirmar.',
     activities: [
@@ -256,7 +286,7 @@ const WEEK = [
         location: 'Parque Nacional del Teide',
         people: ['Todos'],
         peopleLabel: 'Todos',
-        image: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=70',
+        image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=70',
         description: 'Excursión al Teide por la mañana (en el borrador aparece como "el día Teide"; confirmar si ocupa también parte de la tarde). Llevar abrigo, agua y protección solar.'
       },
       {
@@ -275,22 +305,43 @@ const WEEK = [
   },
   {
     id: 'dia-4',
-    short: 'Día',
-    name: 'Día 4',
+    short: 'Lun',
+    name: 'Lunes 4',
     date: '4 ene',
     accommodation: 'Salida / regreso.',
     activities: [
       {
-        time: '10:00',
-        end: '12:00',
-        category: 'Salida',
+        time: '12:30',
+        end: '15:00',
+        category: 'Recordatorio',
         type: 'traslado',
-        title: 'Regreso a Madrid',
-        location: 'Hora y punto de salida por confirmar',
+        title: 'Salida hacia TFN (con antelación)',
+        location: 'Traslado a Tenerife Norte (TFN)',
         people: ['Todos'],
         peopleLabel: 'Todos',
-        image: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=70',
-        description: 'Día de regreso a Madrid. Pendiente confirmar hora exacta de salida y logística de traslado al aeropuerto.'
+        image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=70',
+        description: 'Recordatorio: salir con antelación hacia el aeropuerto Tenerife Norte (TFN, Los Rodeos) para el vuelo de vuelta de las 15:45 (hora canaria, WET).'
+      },
+      {
+        time: '15:45',
+        end: '19:45',
+        category: 'Vuelo',
+        type: 'vuelo',
+        title: 'Vuelo de vuelta · NT6064',
+        location: 'Tenerife Norte (TFN) → Madrid Barajas (MAD)',
+        people: ['Todos'],
+        peopleLabel: 'Todos',
+        image: 'https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&fit=crop&w=1200&q=70',
+        description: 'Vuelo de vuelta confirmado. Salida de Tenerife Norte y llegada a Madrid Barajas. Reserva en Gotogate · Binter Canarias · Turista.',
+        flight: {
+          sentido: 'Vuelta',
+          numero: 'NT6064',
+          aerolinea: 'Binter Canarias',
+          cabina: 'Turista',
+          duracion: '3h',
+          origen: { ciudad: 'Tenerife', aeropuerto: 'Tenerife Norte Aeropuerto', iata: 'TFN', hora: '15:45', tz: 'WET', tzName: 'Atlantic/Canary' },
+          destino: { ciudad: 'Madrid', aeropuerto: 'Madrid Barajas Aeropuerto', iata: 'MAD', hora: '19:45', tz: 'CET', tzName: 'Europe/Madrid' }
+        }
       }
     ]
   }
@@ -300,15 +351,16 @@ const FILTERS = ['Todos', 'Cristina', 'Miguel', 'Carmen', 'Niños', 'Gonzalo', '
 let activeFilter = 'Todos';
 
 const NOTES = [
-  'Hora exacta de salida del D?a 4 (regreso a Madrid).',
-  'Hora de llegada de Jorge el D?a 1 (Los Rodeos / Tenerife Norte).',
-  'Confirmar qu? casa corresponde a cada persona mientras dura el reparto entre Juan Carlos y Crist?bal.',
-  'Ubicaci?n exacta y horario del plan ?MAQUINEROS? (D?a 2, Gonzalo y Cristina).',
-  'D?a 3: confirmar si el Teide ocupa todo el d?a o solo la ma?ana (seg?n borrador).',
-  'Hora aproximada de recogida de Cris (D?a 29, ~21:00) y reserva en Casa Tom?s.',
-  'Llevar lomo para Juan Carlos y para Crist?bal; tambi?n jam?n (y jam?n para nosotros).',
-  'D?a 1: confirmar comida en familia con la familia de Crist?bal (Zarzo) o alternativa de excursi?n con bocatas.',
-  'Casa/cuartel: puede hacerse el d?a que vayamos a Santa Cruz (D?a 31) como alternativa.'
+  'Vuelo de ida confirmado: NT6075 (Binter Canarias, Turista) · 28 dic 2026 · MAD 16:40 (CET) → TFN 18:30 (WET) · 2h 50min. Reserva: Gotogate.',
+  'Vuelo de vuelta confirmado: NT6064 (Binter Canarias, Turista) · 4 ene 2027 · TFN 15:45 (WET) → MAD 19:45 (CET) · 3h. Reserva: Gotogate.',
+  'Hora de llegada de Jorge el Día 1 (Los Rodeos / Tenerife Norte, TFN) pendiente de confirmar.',
+  'Confirmar qué casa corresponde a cada persona mientras dura el reparto entre Juan Carlos y Cristóbal.',
+  'Ubicación exacta y horario del plan «MAQUINEROS» (Día 2, Gonzalo y Cristina).',
+  'Día 3: confirmar si el Teide ocupa todo el día o solo la mañana (según borrador).',
+  'Hora aproximada de recogida de Cris (Día 29, ~21:00, TFN Los Rodeos) y reserva en Casa Tomás.',
+  'Llevar lomo para Juan Carlos y para Cristóbal; también jamón (y jamón para nosotros).',
+  'Día 1: confirmar comida en familia con la familia de Cristóbal (Zarzo) o alternativa de excursión con bocatas.',
+  'Casa/cuartel: puede hacerse el día que vayamos a Santa Cruz (Día 31) como alternativa.'
 ];
 
 /* ---------------------------------------------------------
@@ -432,7 +484,8 @@ function typeIcon(type) {
     traslado: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 17h14l-1.2-5.2A2 2 0 0 0 15.8 10H8.2a2 2 0 0 0-2 1.6L5 17Z" stroke="currentColor" stroke-width="1.6"/><circle cx="8.5" cy="17.5" r="1.5" fill="currentColor"/><circle cx="15.5" cy="17.5" r="1.5" fill="currentColor"/></svg>',
     familia: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1" stroke="currentColor" stroke-width="1.6"/><circle cx="9.5" cy="7.5" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M21 20v-1a4 4 0 0 0-3-3.87M16 4.13a3 3 0 0 1 0 5.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
     playa: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 5a7 7 0 0 0-7 7h14a7 7 0 0 0-7-7Z" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v3m0 7v10M5 21h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
-    naturaleza: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4 19h16L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 19l3-5 3 5" stroke="currentColor" stroke-width="1.4"/></svg>'
+    naturaleza: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4 19h16L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 19l3-5 3 5" stroke="currentColor" stroke-width="1.4"/></svg>',
+    vuelo: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 1 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z" fill="currentColor"/></svg>'
   };
   return icons[type] || '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10Z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="11" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>';
 }
@@ -595,46 +648,116 @@ function buildCard(activity, layoutInfo) {
 
   const peopleLabel = activity.peopleLabel || (activity.people || []).join(', ');
   const type = activity.type || 'visita';
+  const isFlight = type === 'vuelo' && activity.flight;
+  const f = activity.flight || null;
 
-  return `
-    <div class="card-slot ${isCompact ? 'is-compact' : ''} ${totalCols > 1 ? 'is-parallel' : ''}" style="top:calc(${topPct}% + 2px);height:calc(${heightPct}% - 6px);left:${leftStyle};width:${widthStyle};right:auto;">
-      <button
-        class="card type-${escapeHtml(type)}"
-        type="button"
-        aria-pressed="false"
-        aria-label="Ver detalles de ${escapeHtml(activity.title)}"
-      >
-        <div class="card-inner">
-          <div class="card-face card-front">
+  const timeBadge = isFlight
+    ? `${escapeHtml(f.origen.hora)} ${escapeHtml(f.origen.tz)} → ${escapeHtml(f.destino.hora)} ${escapeHtml(f.destino.tz)}`
+    : `${escapeHtml(activity.time)} - ${escapeHtml(activity.end)}`;
+
+  const frontTitle = escapeHtml(activity.title);
+  const frontLocation = escapeHtml(activity.location);
+
+  const frontMedia = isFlight ? `
+            <div class="card-media card-media-flight">
+              <div class="flight-card-visual">
+                <div class="flight-visual-top">
+                  <span class="flight-airline">${escapeHtml(f.aerolinea)}</span>
+                  <span class="flight-cabin">${escapeHtml(f.cabina)}</span>
+                </div>
+                <div class="flight-route">
+                  <div class="flight-point">
+                    <span class="flight-code">${escapeHtml(f.origen.iata)}</span>
+                    <span class="flight-city">${escapeHtml(f.origen.ciudad)}</span>
+                    <span class="flight-time">${escapeHtml(f.origen.hora)} <small>${escapeHtml(f.origen.tz)}</small></span>
+                  </div>
+                  <div class="flight-path" aria-hidden="true">
+                    <span class="flight-path-line"></span>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 1 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z" fill="currentColor"/></svg>
+                    <span class="flight-path-line"></span>
+                  </div>
+                  <div class="flight-point flight-point-end">
+                    <span class="flight-code">${escapeHtml(f.destino.iata)}</span>
+                    <span class="flight-city">${escapeHtml(f.destino.ciudad)}</span>
+                    <span class="flight-time">${escapeHtml(f.destino.hora)} <small>${escapeHtml(f.destino.tz)}</small></span>
+                  </div>
+                </div>
+                <div class="flight-meta-row">
+                  <span>${escapeHtml(f.numero)}</span>
+                  <span>${escapeHtml(f.duracion)}</span>
+                  <span>${escapeHtml(f.sentido)}</span>
+                </div>
+              </div>
+            </div>` : `
             <div class="card-media">
               <img src="${escapeHtml(activity.image)}" alt="${escapeHtml(activity.title)}" loading="lazy" />
               <div class="card-media-overlay"></div>
               <div class="card-time-badge">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v4l2.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                <span>${escapeHtml(activity.time)} - ${escapeHtml(activity.end)}</span>
+                <span>${timeBadge}</span>
               </div>
               <div class="card-flip-hint" aria-hidden="true">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 7h10v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17 7L7 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
               </div>
-            </div>
+            </div>`;
+
+  const frontBody = isFlight ? `
             <div class="card-body">
               <div class="card-body-main">
                 <p class="card-category"><span class="card-type-icon">${typeIcon(type)}</span>${escapeHtml(activity.category)}</p>
-                <h3 class="card-title">${escapeHtml(activity.title)}</h3>
+                <h3 class="card-title">${frontTitle}</h3>
                 <p class="card-location">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10Z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="11" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
-                  <span>${escapeHtml(activity.location)}</span>
+                  <span>${frontLocation}</span>
                 </p>
                 <p class="card-people">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1" stroke="currentColor" stroke-width="1.5"/><circle cx="9.5" cy="7.5" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M20 20v-1a3.5 3.5 0 0 0-2.5-3.36M16 4.14a3 3 0 0 1 0 5.72" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1" stroke="currentColor" stroke-width="1.5"/><circle cx="9.5" cy="7.5" r="3" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <span>${escapeHtml(peopleLabel)}</span>
+                </p>
+              </div>
+              <span class="card-duration">${escapeHtml(f.duracion)}</span>
+            </div>` : `
+            <div class="card-body">
+              <div class="card-body-main">
+                <p class="card-category"><span class="card-type-icon">${typeIcon(type)}</span>${escapeHtml(activity.category)}</p>
+                <h3 class="card-title">${frontTitle}</h3>
+                <p class="card-location">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10Z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="11" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <span>${frontLocation}</span>
+                </p>
+                <p class="card-people">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1" stroke="currentColor" stroke-width="1.5"/><circle cx="9.5" cy="7.5" r="3" stroke="currentColor" stroke-width="1.5"/></svg>
                   <span>${escapeHtml(peopleLabel)}</span>
                 </p>
               </div>
               <span class="card-duration">${escapeHtml(duration)}</span>
-            </div>
-          </div>
+            </div>`;
 
-          <div class="card-face card-back">
+  const backContent = isFlight ? `
+            <div class="card-back-top">
+              <div>
+                <p class="card-back-label">Vuelo confirmado · ${escapeHtml(f.numero)}</p>
+                <h3 class="card-back-title">${escapeHtml(f.origen.iata)} → ${escapeHtml(f.destino.iata)}</h3>
+                <p class="card-back-time">${escapeHtml(f.origen.hora)} ${escapeHtml(f.origen.tz)} · ${escapeHtml(f.destino.hora)} ${escapeHtml(f.destino.tz)} · ${escapeHtml(f.duracion)}</p>
+              </div>
+              <span class="card-back-close" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>
+            </div>
+            <p class="card-back-desc">${escapeHtml(activity.description)}</p>
+            <div class="flight-back-grid">
+              <div><span class="flight-back-k">Aerolínea</span><span class="flight-back-v">${escapeHtml(f.aerolinea)}</span></div>
+              <div><span class="flight-back-k">Cabina</span><span class="flight-back-v">${escapeHtml(f.cabina)}</span></div>
+              <div><span class="flight-back-k">Origen</span><span class="flight-back-v">${escapeHtml(f.origen.aeropuerto)} (${escapeHtml(f.origen.tz)})</span></div>
+              <div><span class="flight-back-k">Destino</span><span class="flight-back-v">${escapeHtml(f.destino.aeropuerto)} (${escapeHtml(f.destino.tz)})</span></div>
+            </div>
+            <div class="card-back-footer">
+              <div class="card-back-meta">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h18M3 12l4-4M3 12l4 4M21 12l-4-4M21 12l-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span>Reserva: Gotogate · ${escapeHtml(f.aerolinea)}</span>
+              </div>
+              ${activity._customId ? `<button type="button" class="card-delete" data-delete-id="${escapeHtml(activity._customId)}">Eliminar evento</button>` : ''}
+            </div>` : `
             <div class="card-back-top">
               <div>
                 <p class="card-back-label">${escapeHtml(activity.category)}</p>
@@ -656,7 +779,23 @@ function buildCard(activity, layoutInfo) {
                 <span>${escapeHtml(peopleLabel)}</span>
               </div>
               ${activity._customId ? `<button type="button" class="card-delete" data-delete-id="${escapeHtml(activity._customId)}">Eliminar evento</button>` : ''}
-            </div>
+            </div>`;
+
+  return `
+    <div class="card-slot ${isCompact ? 'is-compact' : ''} ${totalCols > 1 ? 'is-parallel' : ''} ${isFlight ? 'is-flight' : ''}" style="top:calc(${topPct}% + 2px);height:calc(${heightPct}% - 6px);left:${leftStyle};width:${widthStyle};right:auto;">
+      <button
+        class="card type-${escapeHtml(type)} ${isFlight ? 'card-flight' : ''}"
+        type="button"
+        aria-pressed="false"
+        aria-label="Ver detalles de ${escapeHtml(activity.title)}"
+      >
+        <div class="card-inner">
+          <div class="card-face card-front">
+            ${frontMedia}
+            ${frontBody}
+          </div>
+          <div class="card-face card-back ${isFlight ? 'card-back-flight' : ''}">
+            ${backContent}
           </div>
         </div>
       </button>
@@ -1098,6 +1237,51 @@ function registerServiceWorker() {
 /* ---------------------------------------------------------
    INIT
 --------------------------------------------------------- */
+function renderFlights() {
+  const grid = document.getElementById('flightsGrid');
+  if (!grid) return;
+  const flights = [];
+  WEEK.forEach((day) => {
+    day.activities.forEach((act) => {
+      if (act.type === 'vuelo' && act.flight) {
+        flights.push({ day, act, f: act.flight });
+      }
+    });
+  });
+
+  grid.innerHTML = flights.map(({ day, act, f }) => `
+    <article class="flight-summary">
+      <div class="flight-summary-top">
+        <div>
+          <p class="flight-summary-label">${escapeHtml(f.sentido)} · ${escapeHtml(day.name)}</p>
+          <p class="flight-summary-date">${escapeHtml(day.date)} 2026/2027 · ${escapeHtml(f.numero)}</p>
+        </div>
+        <span class="flight-cabin">${escapeHtml(f.cabina)}</span>
+      </div>
+      <div class="flight-summary-route">
+        <div>
+          <span class="flight-summary-code">${escapeHtml(f.origen.iata)}</span>
+          <span class="flight-summary-city">${escapeHtml(f.origen.ciudad)}</span>
+          <span class="flight-summary-time">${escapeHtml(f.origen.hora)} <small>${escapeHtml(f.origen.tz)}</small></span>
+        </div>
+        <div class="flight-summary-mid">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 1 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z" fill="currentColor"/></svg>
+          <span>${escapeHtml(f.duracion)}</span>
+        </div>
+        <div style="text-align:right;">
+          <span class="flight-summary-code">${escapeHtml(f.destino.iata)}</span>
+          <span class="flight-summary-city">${escapeHtml(f.destino.ciudad)}</span>
+          <span class="flight-summary-time">${escapeHtml(f.destino.hora)} <small>${escapeHtml(f.destino.tz)}</small></span>
+        </div>
+      </div>
+      <div class="flight-summary-foot">
+        <span>${escapeHtml(f.aerolinea)}</span>
+        <span>${escapeHtml(f.origen.aeropuerto)} → ${escapeHtml(f.destino.aeropuerto)}</span>
+      </div>
+    </article>
+  `).join('');
+}
+
 function renderNotes() {
   const list = document.getElementById('notesList');
   if (!list) return;
@@ -1112,6 +1296,7 @@ function renderNotes() {
 document.addEventListener('DOMContentLoaded', () => {
   mergeCustomEvents();
   render();
+  renderFlights();
   renderNotes();
   setupSwipe();
   setupControls();

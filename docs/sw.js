@@ -1,5 +1,5 @@
-/* Service worker bÃ¡sico para PWA (cache offline de la app shell) */
-const CACHE_NAME = 'calendario-semanal-v4';
+﻿/* Service worker bÃƒÂ¡sico para PWA (cache offline de la app shell) */
+const CACHE_NAME = 'calendario-semanal-v6';
 const APP_SHELL = [
   './',
   './index.html',
@@ -31,7 +31,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
 
-  // Solo manejamos mismo origen (app shell). Las imÃ¡genes externas se dejan a la red.
+  // Solo manejamos mismo origen (app shell). Las imÃƒÂ¡genes externas se dejan a la red.
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
@@ -47,5 +47,6 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
 
 
