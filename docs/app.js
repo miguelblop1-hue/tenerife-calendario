@@ -22,7 +22,20 @@ const WEEK = [
     date: '28 dic',
     accommodation: 'Alojamiento inicial: Casas de Juan Carlos y de Cristóbal (pendiente confirmar reparto exacto por persona).\nCONFIRMAR Y RESERVAR FECHA PLATANERAS.',
     weather: { icon: 'partly-cloudy', label: 'Nubes y claros', temp: '17–21°C', wind: '18 km/h NE', note: 'Tarde suave en Santa Cruz/La Laguna' },
+    carAlert: { type: 'warning', text: '⚠ Desfase horario: la recogida del coche figura a las 15:00 WET (hora canaria), pero el vuelo de ida NT6075 aterriza a las 18:30 WET (3 h 30 min más tarde). Conviene avisar a TopCar o ajustar la hora de recogida para evitar cancelación por no presentación. Oficina abierta hasta las 23:00.' },
     activities: [
+      {
+        time: '15:00',
+        end: '16:00',
+        category: 'Coche',
+        type: 'coche',
+        title: 'Recogida coche · TopCar',
+        location: 'Tenerife Norte - Aeropuerto Los Rodeos (TFN)',
+        people: ['Todos'],
+        peopleLabel: 'Titular: Miguel Blanco López',
+        image: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=70',
+        description: 'Recogida de coche en TopCar (reserva 3747306). KIA RIO o similar · Manual · Grupo B. Extras: 2 asientos infantiles (9-18 kg). Horario oficina: 07:00–23:00. IMPORTANTE: la hora reservada (15:00 WET) choca con la llegada del vuelo NT6075 (18:30 WET). Ajustar/avisar a TopCar.'
+      },
       {
         time: '16:40',
         end: '19:30',
@@ -317,18 +330,19 @@ const WEEK = [
     date: '4 ene',
     accommodation: 'Salida / regreso.',
     weather: { icon: 'partly-cloudy', label: 'Nubes y claros', temp: '18–22°C', wind: '16 km/h E', note: 'Buen tiempo para el regreso' },
+    carAlert: { type: 'warning', text: '⚠ Margen ajustado: la devolución del coche está fijada a las 15:00 WET y el vuelo NT6064 sale a las 15:45 WET (solo 45 min). Recomendado devolver antes (13:30–14:00 WET).' },
     activities: [
       {
-        time: '12:30',
-        end: '15:00',
-        category: 'Recordatorio',
-        type: 'traslado',
-        title: 'Salida hacia TFN (con antelación)',
-        location: 'Traslado a Tenerife Norte (TFN)',
+        time: '13:30',
+        end: '14:30',
+        category: 'Coche',
+        type: 'coche',
+        title: 'Devolución coche · TopCar (recomendado)',
+        location: 'Tenerife Norte - Aeropuerto Los Rodeos (TFN)',
         people: ['Todos'],
-        peopleLabel: 'Todos',
-        image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=70',
-        description: 'Recordatorio: salir con antelación hacia el aeropuerto Tenerife Norte (TFN, Los Rodeos) para el vuelo de vuelta de las 15:45 (hora canaria, WET).'
+        peopleLabel: 'Titular: Miguel Blanco López',
+        image: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=70',
+        description: 'Devolución recomendada antes del vuelo. Reserva 3747306 (TopCar). Hora reservada en contrato: 15:00 WET, pero el vuelo sale a las 15:45 WET: margen muy justo. Mejor devolver entre 13:30–14:00 WET.'
       },
       {
         time: '15:45',
@@ -357,6 +371,45 @@ const WEEK = [
 
 const FILTERS = ['Todos', 'Cristina', 'Miguel', 'Carmen', 'Niños', 'Gonzalo', 'Jorge', 'Cris'];
 let activeFilter = 'Todos';
+
+const CAR_RENTAL = {
+  id: 'coche-topcar-3747306',
+  compania: 'TopCar',
+  estado: 'Reserva confirmada',
+  numero_reserva: '3747306',
+  titular: 'Miguel Blanco López',
+  vehiculo: 'KIA RIO o similar',
+  transmision: 'Manual',
+  grupo: 'Grupo B',
+  precio_total: 389.66,
+  moneda: 'EUR',
+  impuestos: 'IGIC incluido',
+  extras: [{ nombre: 'Asiento infantil (9-18kg)', cantidad: 2 }],
+  recogida: {
+    fecha: '2026-12-28',
+    hora_local: '15:00',
+    tz: 'WET',
+    oficina: 'Tenerife Norte - Aeropuerto Los Rodeos',
+    direccion: 'Aeropuerto de Tenerife Norte, Los Rodeos, La Laguna, 38297 - Santa Cruz de Tenerife',
+    horario_oficina: 'Horario continuo de 07:00 a 23:00'
+  },
+  devolucion: {
+    fecha: '2027-01-04',
+    hora_local: '15:00',
+    tz: 'WET',
+    oficina: 'Tenerife Norte - Aeropuerto Los Rodeos',
+    direccion: 'Aeropuerto de Tenerife Norte, Los Rodeos, La Laguna, 38297 - Santa Cruz de Tenerife',
+    horario_oficina: 'Horario continuo de 07:00 a 23:00'
+  },
+  checkin_online: {
+    url: 'https://top-car-hire.com/checkin-online/es?utm_source=tc_systems&utm_medium=email&utm_campaign=reserva_aceptada&utm_content=cta',
+    campos_formulario: {
+      numero_reserva: '3747306',
+      apellidos: 'Blanco LÓPEZ',
+      oficina: 'Tenerife Norte - Aeropuerto Los Rodeos'
+    }
+  }
+};
 
 const DEFAULT_NOTES = [
   { id: 'n1', text: 'Hora de llegada de Jorge el Día 1 (Los Rodeos / Tenerife Norte, TFN) pendiente de confirmar.' },
@@ -504,7 +557,8 @@ function typeIcon(type) {
     familia: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1" stroke="currentColor" stroke-width="1.6"/><circle cx="9.5" cy="7.5" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M21 20v-1a4 4 0 0 0-3-3.87M16 4.13a3 3 0 0 1 0 5.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
     playa: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 5a7 7 0 0 0-7 7h14a7 7 0 0 0-7-7Z" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v3m0 7v10M5 21h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
     naturaleza: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4 19h16L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 19l3-5 3 5" stroke="currentColor" stroke-width="1.4"/></svg>',
-    vuelo: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 1 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z" fill="currentColor"/></svg>'
+    vuelo: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 1 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z" fill="currentColor"/></svg>',
+    coche: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 17h14l-1.2-5.2A2 2 0 0 0 15.8 10H8.2a2 2 0 0 0-2 1.6L5 17Z" stroke="currentColor" stroke-width="1.6"/><circle cx="8.5" cy="17.5" r="1.5" fill="currentColor"/><circle cx="15.5" cy="17.5" r="1.5" fill="currentColor"/></svg>'
   };
   return icons[type] || '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10Z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="11" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>';
 }
@@ -911,19 +965,23 @@ function renderWeather(day) {
   const w = day.weather;
   if (!w) { el.innerHTML = ''; el.style.display = 'none'; return; }
   el.style.display = '';
+  const alertHtml = day.carAlert ? `<div class="day-alert day-alert-${escapeHtml(day.carAlert.type || 'warning')}">${escapeHtml(day.carAlert.text)}</div>` : '';
   el.innerHTML = `
-    <div class="weather-main">
-      <span class="weather-icon">${weatherIcon(w.icon)}</span>
-      <div>
-        <p class="weather-label">${escapeHtml(w.label)}</p>
-        <p class="weather-note">${escapeHtml(w.note || '')}</p>
+    <div class="weather-row">
+      <div class="weather-main">
+        <span class="weather-icon">${weatherIcon(w.icon)}</span>
+        <div>
+          <p class="weather-label">${escapeHtml(w.label)}</p>
+          <p class="weather-note">${escapeHtml(w.note || '')}</p>
+        </div>
+      </div>
+      <div class="weather-metrics">
+        <span class="weather-pill"><strong>${escapeHtml(w.temp)}</strong> temp.</span>
+        <span class="weather-pill"><strong>${escapeHtml(w.wind)}</strong> viento</span>
+        <span class="weather-pill weather-pill-muted">Previsión orientativa</span>
       </div>
     </div>
-    <div class="weather-metrics">
-      <span class="weather-pill"><strong>${escapeHtml(w.temp)}</strong> temp.</span>
-      <span class="weather-pill"><strong>${escapeHtml(w.wind)}</strong> viento</span>
-      <span class="weather-pill weather-pill-muted">Previsión orientativa</span>
-    </div>
+    ${alertHtml}
   `;
 }
 
@@ -952,11 +1010,10 @@ function updateUI() {
 
   renderWeather(day);
 
-  const flightsPanel = document.querySelector('.flights-panel');
-  if (flightsPanel) {
-    const showFlights = (day.id === 'dia-28' || day.id === 'dia-4');
-    flightsPanel.style.display = showFlights ? '' : 'none';
-  }
+  const showTravelPanels = (day.id === 'dia-28' || day.id === 'dia-4');
+  document.querySelectorAll('.flights-panel').forEach((panel) => {
+    panel.style.display = showTravelPanels ? '' : 'none';
+  });
 
   const start = WEEK[0].date;
   const end = WEEK[WEEK.length - 1].date;
@@ -1729,6 +1786,68 @@ function renderFlights() {
   `).join('');
 }
 
+function renderCar() {
+  const grid = document.getElementById('carGrid');
+  if (!grid || typeof CAR_RENTAL === 'undefined') return;
+  const c = CAR_RENTAL;
+  const f = c.checkin_online.campos_formulario;
+  grid.innerHTML = `
+    <article class="car-card">
+      <div class="car-card-main">
+        <div class="car-badge-row">
+          <span class="flight-cabin">${escapeHtml(c.estado)}</span>
+          <span class="car-price">${c.precio_total.toFixed(2)} € <small>(${escapeHtml(c.impuestos)})</small></span>
+        </div>
+        <h3 class="car-title">${escapeHtml(c.vehiculo)}</h3>
+        <p class="car-sub">${escapeHtml(c.compania)} · ${escapeHtml(c.transmision)} · ${escapeHtml(c.grupo)} · Reserva ${escapeHtml(c.numero_reserva)}</p>
+        <p class="car-holder">Titular: <strong>${escapeHtml(c.titular)}</strong></p>
+        <div class="car-meta">
+          <div class="car-meta-item"><span class="flight-back-k">Recogida</span><span class="flight-back-v">28 dic 2026 · ${escapeHtml(c.recogida.hora_local)} ${escapeHtml(c.recogida.tz)}</span><span class="car-meta-small">${escapeHtml(c.recogida.oficina)}</span></div>
+          <div class="car-meta-item"><span class="flight-back-k">Devolución</span><span class="flight-back-v">4 ene 2027 · ${escapeHtml(c.devolucion.hora_local)} ${escapeHtml(c.devolucion.tz)}</span><span class="car-meta-small">${escapeHtml(c.devolucion.oficina)}</span></div>
+          <div class="car-meta-item"><span class="flight-back-k">Extras</span><span class="flight-back-v">${escapeHtml(c.extras.map(e => `${e.nombre} x${e.cantidad}`).join(', '))}</span></div>
+          <div class="car-meta-item"><span class="flight-back-k">Oficina</span><span class="flight-back-v">${escapeHtml(c.recogida.direccion)}</span><span class="car-meta-small">${escapeHtml(c.recogida.horario_oficina)}</span></div>
+        </div>
+      </div>
+      <div class="car-card-side">
+        <a class="btn-primary car-checkin-btn" href="${escapeHtml(c.checkin_online.url)}" target="_blank" rel="noopener noreferrer">Hacer check-in online</a>
+        <p class="car-copy-title">Datos para el formulario</p>
+        <div class="car-copy-row">
+          <span class="car-copy-label">Número de reserva</span>
+          <span class="car-copy-value" id="copy-reserva">${escapeHtml(f.numero_reserva)}</span>
+          <button type="button" class="car-copy-btn" data-copy="${escapeHtml(f.numero_reserva)}">Copiar</button>
+        </div>
+        <div class="car-copy-row">
+          <span class="car-copy-label">Apellidos</span>
+          <span class="car-copy-value">${escapeHtml(f.apellidos)}</span>
+          <button type="button" class="car-copy-btn" data-copy="${escapeHtml(f.apellidos)}">Copiar</button>
+        </div>
+        <div class="car-copy-row">
+          <span class="car-copy-label">Oficina</span>
+          <span class="car-copy-value">${escapeHtml(f.oficina)}</span>
+          <button type="button" class="car-copy-btn" data-copy="${escapeHtml(f.oficina)}">Copiar</button>
+        </div>
+        <p class="car-copy-note">Se copian los datos exactos para pegarlos en el check-in de TopCar.</p>
+      </div>
+    </article>
+  `;
+
+  grid.querySelectorAll('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const value = btn.getAttribute('data-copy') || '';
+      try {
+        await navigator.clipboard.writeText(value);
+        btn.textContent = 'Copiado';
+        setTimeout(() => { btn.textContent = 'Copiar'; }, 1200);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = value; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+        btn.textContent = 'Copiado';
+        setTimeout(() => { btn.textContent = 'Copiar'; }, 1200);
+      }
+    });
+  });
+}
+
 function renderNotes() {
   const list = document.getElementById('notesList');
   if (!list) return;
@@ -1773,6 +1892,7 @@ document.addEventListener('DOMContentLoaded', () => {
   mergeCustomEvents();
   render();
   renderFlights();
+  renderCar();
   renderNotes();
   setupSwipe();
   setupControls();
