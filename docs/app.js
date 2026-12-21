@@ -1067,8 +1067,8 @@ function updateUI() {
   if (dayCountEl) dayCountEl.textContent = activeFilter === 'Todos' ? countLabel : `${countLabel} (de ${total})`;
   const agendaDayEl = document.getElementById('agendaDay');
   if (agendaDayEl) {
-    const dayName = day.name.replace(/\s+\d+$/, ''); // "Lunes"
-    agendaDayEl.textContent = ` ${dayName} ${day.date}`;
+    const dayNum = (day.date || '').split(' ')[0] || (day.name || '').split(' ').pop() || '';
+    agendaDayEl.textContent = ` - Día ${dayNum}`;
   }
 
   const acc = document.getElementById('dayAccommodation');
