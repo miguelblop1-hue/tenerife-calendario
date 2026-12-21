@@ -1158,11 +1158,16 @@ function buildDayPanel(day, index) {
       </div>`;
   } else {
     cardsHtml = rows.map((group) => {
-      if (group.length === 1) {
-        group[0]._stableId = eventStableId(day.id, group[0]);
-        return `<div class="cards-row">${buildCard(group[0], { col: 0, totalCols: 1 }, null)}</div>`;
+      try {
+        if (group.length === 1) {
+          group[0]._stableId = eventStableId(day.id, group[0]);
+          return `<div class="cards-row">${buildCard(group[0], { col: 0, totalCols: 1 }, null)}</div>`;
+        }
+        return `<div class="cards-row cards-row-parallel">${group.map(act => { try { act._stableId = eventStableId(day.id, act); return buildCard(act, { col: 0, totalCols: group.length }, null); } catch(e){ console.error('card build error', e, act); return ''; } }).join('')}</div>`;
+      } catch(e) {
+        console.error('row build error', e, group);
+        return '';
       }
-      return `<div class="cards-row cards-row-parallel">${group.map(act => { act._stableId = eventStableId(day.id, act); return buildCard(act, { col: 0, totalCols: group.length }, null); }).join('')}</div>`;
     }).join('');
   }
 
