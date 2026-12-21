@@ -634,7 +634,7 @@ async function syncSharedState({renderAfter=true, migrateLocal=false}={}) {
   saveDeletedIds(finalState.deleted);
   saveEdits(finalState.edits);
   mergeCustomEvents();
-  if (renderAfter && !isDragging) { render(); renderFlights(); renderCar(); }
+  if (renderAfter && !isDragging) { try{render();}catch(e){console.error(e)} try{renderFlights();}catch(e){} try{renderCar();}catch(e){} }
   return true;
 }
 
@@ -1141,6 +1141,41 @@ function buildDayPanel(day, index) {
   `;
 }
 
+
+function renderFlights() {
+  const grid = document.getElementById('flightsGrid');
+  if (!grid) return;
+  const flights = [];
+  WEEK.forEach(day => (day.activities||[]).forEach(a => { if (a.type === 'vuelo' && a.flight) flights.push({day, a}); }));
+  // dedupe by flight number+date
+  const seen = new Set();
+  const uniq = [];
+  flights.forEach(({day,a}) => { const k=(a.flight.numero||a.title)+'|'+(a.flight.fecha||day.id); if(seen.has(k)) return; seen.add(k); uniq.push({day,a}); });
+  grid.innerHTML = uniq.map(({day,a}) => {
+    const f=a.flight;
+    return `<div class="flight-card">
+      <div class="flight-top"><span class="flight-badge">${escapeHtml(f.numero||'Vuelo')}</span><span class="flight-date">${escapeHtml(day.name)} ${escapeHtml(day.date)}</span></div>
+      <div class="flight-route"><span>${escapeHtml(f.origen||'')}</span><span class="flight-arrow">→</span><span>${escapeHtml(f.destino||'')}</span></div>
+      <div class="flight-meta"><span>${escapeHtml(f.salida_local||'')} ${escapeHtml(f.salida_tz||'')}</span><span>·</span><span>${escapeHtml(f.llegada_local||'')} ${escapeHtml(f.llegada_tz||'')}</span><span>·</span><span>${escapeHtml(f.duracion||'')}</span></div>
+    </div>`;
+  }).join('');
+}
+
+function renderCar() {
+  const grid = document.getElementById('carGrid');
+  if (!grid) return;
+  const c = CAR_RENTAL;
+  grid.innerHTML = `<div class="flight-card car-card">
+    <div class="flight-top"><span class="flight-badge">${escapeHtml(c.compania||'Coche')}</span><span class="flight-date">Reserva ${escapeHtml(c.numero_reserva||'')}</span></div>
+    <div class="flight-route"><span>${escapeHtml(c.vehiculo||'')}</span><span class="flight-arrow">·</span><span>${escapeHtml(c.transmision||'')}</span></div>
+    <div class="flight-meta"><span>Recogida: ${escapeHtml(c.recogida.fecha)} ${escapeHtml(c.recogida.hora_local)} ${escapeHtml(c.recogida.tz||'')}</span></div>
+    <div class="flight-meta"><span>Devolución: ${escapeHtml(c.devolucion.fecha)} ${escapeHtml(c.devolucion.hora_local)} ${escapeHtml(c.devolucion.tz||'')}</span></div>
+  </div>`;
+}
+
+function renderNotes() {
+  // Notes are rendered by the notes modal/panel logic where applicable; safe no-op.
+}
 function render() {
   buildFilters();
   buildDayStrip();
@@ -1723,7 +1758,7 @@ function setupModal() {
       mergeCustomEvents();
       const dayIndex = WEEK.findIndex((d) => d.id === dayId);
       if (dayIndex >= 0) currentIndex = dayIndex;
-      render(); renderFlights(); renderCar(); renderNotes();
+      try{render();}catch(e){console.error(e)} try{renderFlights();}catch(e){} try{renderCar();}catch(e){} try{renderNotes();}catch(e){}
       closeModal();
       const res = await apiEditEvent(editingEventId, patch);
       if (res && res.state) {
@@ -1732,7 +1767,7 @@ function setupModal() {
         saveEdits(res.state.edits && typeof res.state.edits === 'object' ? res.state.edits : {});
         _lastStateSig = JSON.stringify(res.state);
         mergeCustomEvents();
-        render(); renderFlights(); renderCar();
+        try{render();}catch(e){console.error(e)} try{renderFlights();}catch(e){} try{renderCar();}catch(e){}
       } else if (idx >= 0) {
         await apiAddEvent({ ...custom[idx] });
       }

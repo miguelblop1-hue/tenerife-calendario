@@ -2180,3 +2180,17 @@ p, h1, h2, h3, h4 {
 /* save button full width at bottom */
 .form-actions-bottom { margin-top: 10px; padding-top: 0; border-top: none; justify-content: stretch; }
 .btn-save-full { width:100%; justify-content:center; display:inline-flex; align-items:center; gap:10px; padding:14px 18px; font-size:15px; }
+
+.flight-card{background:#fff;border:1px solid #e6ece9;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.flight-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.flight-badge{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.flight-date{font-size:12px;color:#6a7470}
+.flight-route{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:700;color:#1a1f1d}
+.flight-arrow{color:var(--teal);font-size:16px}
+.flight-meta{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:#5f6a66}
+.car-card .flight-route{font-size:16px}
+@media (max-width:700px){
+  .flights-panel .flights-grid,.flights-panel #carGrid{display:grid;grid-template-columns:1fr;gap:10px}
+  .flights-panel{display:block !important;}
+  .flights-panel .notes-body,.flights-panel .flights-grid,.flights-panel #carGrid{display:grid !important;}
+}
