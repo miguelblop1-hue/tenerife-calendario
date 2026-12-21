@@ -92,8 +92,8 @@ const WEEK = [
         description: 'Visita al cuartel, la casa donde vivieron, etc. Plan en paralelo al grupo de Loro Parque. Pendiente concretar ubicaciones y horario exacto.'
       },
       {
-        time: '19:30',
-        end: '20:45',
+        time: '20:00',
+        end: '21:15',
         category: 'Comida',
         type: 'comida',
         title: 'Cena en Casa Tomás',
