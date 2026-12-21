@@ -22,23 +22,11 @@ const WEEK = [
     date: '28 dic',
     accommodation: 'Alojamiento inicial: Casas de Juan Carlos y de Cristóbal (pendiente confirmar reparto exacto por persona).\nCONFIRMAR Y RESERVAR FECHA PLATANERAS.',
     weather: { icon: 'partly-cloudy', label: 'Nubes y claros', temp: '17–21°C', wind: '18 km/h NE', note: 'Tarde suave en Santa Cruz/La Laguna' },
-    carAlert: { type: 'warning', text: '⚠ Desfase horario: la recogida del coche figura a las 15:00 WET (hora canaria), pero el vuelo de ida NT6075 aterriza a las 18:30 WET (3 h 30 min más tarde). Conviene avisar a TopCar o ajustar la hora de recogida para evitar cancelación por no presentación. Oficina abierta hasta las 23:00.' },
+    carAlert: { type: 'warning', text: '⚠ Desfase horario: la recogida del coche figura a las 15:00 WET en la reserva, pero el vuelo NT6075 aterriza a las 18:30 WET. Recogida prevista tras aterrizar; conviene avisar a TopCar para evitar no presentación (oficina abierta hasta las 23:00).' },
     activities: [
       {
-        time: '15:00',
-        end: '16:00',
-        category: 'Coche',
-        type: 'coche',
-        title: 'Recogida coche · TopCar',
-        location: 'Tenerife Norte - Aeropuerto Los Rodeos (TFN)',
-        people: ['Todos'],
-        peopleLabel: 'Titular: Miguel Blanco López',
-        image: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=70',
-        description: 'Recogida de coche en TopCar (reserva 3747306). KIA RIO o similar · Manual · Grupo B. Extras: 2 asientos infantiles (9-18 kg). Horario oficina: 07:00–23:00. IMPORTANTE: la hora reservada (15:00 WET) choca con la llegada del vuelo NT6075 (18:30 WET). Ajustar/avisar a TopCar.'
-      },
-      {
         time: '16:40',
-        end: '19:30',
+        end: '18:30',
         category: 'Vuelo',
         type: 'vuelo',
         title: 'Vuelo de ida · NT6075',
@@ -56,6 +44,18 @@ const WEEK = [
           origen: { ciudad: 'Madrid', aeropuerto: 'Madrid Barajas Aeropuerto', iata: 'MAD', hora: '16:40', tz: 'CET', tzName: 'Europe/Madrid' },
           destino: { ciudad: 'Tenerife', aeropuerto: 'Tenerife Norte Aeropuerto', iata: 'TFN', hora: '18:30', tz: 'WET', tzName: 'Atlantic/Canary' }
         }
+      },
+      {
+        time: '18:30',
+        end: '19:30',
+        category: 'Coche',
+        type: 'coche',
+        title: 'Recogida coche · TopCar',
+        location: 'Tenerife Norte - Aeropuerto Los Rodeos (TFN)',
+        people: ['Todos'],
+        peopleLabel: 'Titular: Miguel Blanco López',
+        image: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=70',
+        description: 'Recogida de coche en TopCar (reserva 3747306). KIA RIO o similar · Manual · Grupo B. Extras: 2 asientos infantiles (9-18 kg). Horario oficina: 07:00–23:00. Hora en reserva: 15:00 WET; recogida real tras llegada del vuelo (18:30 WET). Avisar a TopCar.'
       }
     ]
   },
@@ -92,8 +92,8 @@ const WEEK = [
         description: 'Visita al cuartel, la casa donde vivieron, etc. Plan en paralelo al grupo de Loro Parque. Pendiente concretar ubicaciones y horario exacto.'
       },
       {
-        time: '20:00',
-        end: '21:15',
+        time: '19:30',
+        end: '20:45',
         category: 'Comida',
         type: 'comida',
         title: 'Cena en Casa Tomás',
@@ -967,39 +967,51 @@ function renderWeather(day) {
   const el = document.getElementById('weatherStrip');
   if (!el) return;
   const w = day.weather;
-  if (!w) { el.innerHTML = ''; el.style.display = 'none'; return; }
-  el.style.display = '';
-  const alertHtml = day.carAlert ? `<div class="day-alert day-alert-${escapeHtml(day.carAlert.type || 'warning')}">${escapeHtml(day.carAlert.text)}</div>` : '';
-  el.innerHTML = `
-    <div class="weather-row">
-      <div class="weather-main">
-        <span class="weather-icon">${weatherIcon(w.icon)}</span>
-        <div>
-          <p class="weather-label">${escapeHtml(w.label)}</p>
-          <p class="weather-note">${escapeHtml(w.note || '')}</p>
+  if (!w) { el.innerHTML = ''; el.style.display = 'none'; } else {
+    el.style.display = '';
+    el.innerHTML = `
+      <div class="weather-row">
+        <div class="weather-main">
+          <span class="weather-icon">${weatherIcon(w.icon)}</span>
+          <div>
+            <p class="weather-label">${escapeHtml(w.label)}</p>
+            <p class="weather-note">${escapeHtml(w.note || '')}</p>
+          </div>
+        </div>
+        <div class="weather-metrics">
+          <span class="weather-pill"><strong>${escapeHtml(w.temp)}</strong> temp.</span>
+          <span class="weather-pill"><strong>${escapeHtml(w.wind)}</strong> viento</span>
+          <span class="weather-pill weather-pill-muted">Previsión orientativa</span>
         </div>
       </div>
-      <div class="weather-metrics">
-        <span class="weather-pill"><strong>${escapeHtml(w.temp)}</strong> temp.</span>
-        <span class="weather-pill"><strong>${escapeHtml(w.wind)}</strong> viento</span>
-        <span class="weather-pill weather-pill-muted">Previsión orientativa</span>
-      </div>
-    </div>
-    ${alertHtml}
-  `;
+    `;
+  }
+
+  const alertSlot = document.getElementById('dayAlertSlot');
+  if (alertSlot) {
+    if (day.carAlert) {
+      alertSlot.innerHTML = `<div class="day-alert day-alert-${escapeHtml(day.carAlert.type || 'warning')}">${escapeHtml(day.carAlert.text)}</div>`;
+      alertSlot.style.display = '';
+    } else {
+      alertSlot.innerHTML = '';
+      alertSlot.style.display = 'none';
+    }
+  }
 }
 
 function updateUI() {
   const day = WEEK[currentIndex];
   const visible = getVisibleActivities(day);
 
-  document.getElementById('dayTitle').textContent = day.name;
-  document.getElementById('dayDate').textContent = day.date;
+  const dayTitleEl = document.getElementById('dayTitle');
+  const dayDateEl = document.getElementById('dayDate');
+  const dayCountEl = document.getElementById('dayCount');
+  if (dayTitleEl) dayTitleEl.textContent = day.name;
+  if (dayDateEl) dayDateEl.textContent = day.date;
   const count = visible.length;
   const total = day.activities.length;
   const countLabel = count === 1 ? '1 actividad' : `${count} actividades`;
-  document.getElementById('dayCount').textContent =
-    activeFilter === 'Todos' ? countLabel : `${countLabel} (de ${total})`;
+  if (dayCountEl) dayCountEl.textContent = activeFilter === 'Todos' ? countLabel : `${countLabel} (de ${total})`;
 
   const acc = document.getElementById('dayAccommodation');
   const accText = day.accommodation || '';

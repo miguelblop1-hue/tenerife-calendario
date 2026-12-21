@@ -18,8 +18,8 @@
     <header class="topbar">
       <div class="topbar-inner">
         <p class="eyebrow">
-          <span class="eyebrow-dot" aria-hidden="true"></span>
-          Plan de viaje · Tenerife · Vuelos confirmados
+          <span class="eyebrow-icon" aria-hidden="true">🌴</span>
+          Viaje a Tenerife 40 aniversario
         </p>
         <div class="title-row">
           <div>
@@ -45,19 +45,15 @@
 
     <main class="schedule-shell">
       <div class="day-header day-header-compact">
-        <div class="day-header-left">
+        <div class="day-header-left day-header-left-inline">
           <p class="day-header-label">Agenda del día</p>
-          <div class="day-title-row">
-            <h2 class="day-header-title" id="dayTitle">Día 29</h2>
-            <p class="day-header-date" id="dayDate">29 dic</p>
-          </div>
+          <div class="weather-strip weather-strip-inline" id="weatherStrip" aria-label="Previsión del tiempo"></div>
         </div>
         <div class="day-header-right day-header-right-compact">
-          <p class="day-header-count" id="dayCount">0 actividades</p>
           <div class="day-accommodation" id="dayAccommodation"></div>
         </div>
       </div>
-      <div class="weather-strip" id="weatherStrip" aria-label="Previsión del tiempo"></div>
+      <div class="day-alert-slot" id="dayAlertSlot"></div>
 
       <div class="filters" aria-label="Filtrar por persona o grupo">
         <span class="filters-label">Mostrar:</span>
