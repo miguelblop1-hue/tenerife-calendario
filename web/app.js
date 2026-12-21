@@ -1204,7 +1204,20 @@ function renderCar() {
 }
 
 function renderNotes() {
-  // Notes are rendered by the notes modal/panel logic where applicable; safe no-op.
+  const list = document.getElementById('notesList');
+  if (!list) return;
+  const notes = Array.isArray(NOTES) ? NOTES : [];
+  if (!notes.length) {
+    list.innerHTML = '<li class="note-empty">No hay pendientes.</li>';
+    return;
+  }
+  list.innerHTML = notes.map((n) => `
+    <li class="note-item">
+      <button type="button" class="note-btn" data-note-id="${escapeHtml(n.id)}">
+        <span class="note-text">${escapeHtml(n.text || '')}</span>
+        <span class="note-cta">Añadir</span>
+      </button>
+    </li>`).join('');
 }
 function render() {
   buildFilters();
@@ -1837,6 +1850,229 @@ function setupModal() {
     renderNotes();
     closeModal();
     syncSharedState({renderAfter:true});
+  });
+}
+
+/* -------------------- PACK / MALETA -------------------- */
+const PACK_KEY = 'tenerife-pack-v1';
+const PACK_PEOPLE = ['Miguel', 'Carmen', 'Irene', 'Carlota', 'Jorge', 'Gonzalo', 'Cristina', 'Alejandro', 'Mencía'];
+const DEFAULT_PACK_ITEMS = [
+  { id:'p-doc', label:'DNI / documentación', qty:1, checked:false },
+  { id:'p-tarjetas', label:'Tarjetas / dinero', qty:1, checked:false },
+  { id:'p-movil', label:'Móvil + cargador', qty:1, checked:false },
+  { id:'p-neceser', label:'Neceser', qty:1, checked:false },
+  { id:'p-gafas', label:'Gafas de sol', qty:1, checked:false },
+  { id:'p-bano', label:'Bañador / toalla playa', qty:1, checked:false },
+  { id:'p-zapas', label:'Zapatillas cómodas', qty:1, checked:false },
+  { id:'p-abrigo', label:'Abrigo ligero / cortavientos', qty:1, checked:false },
+  { id:'p-protector', label:'Protector solar', qty:1, checked:false }
+];
+const DEFAULT_ROPA_GROUP = {
+  id:'g-ropa', label:'Ropa cómoda para 8 días', type:'group', collapsed:false,
+  items:[
+    { id:'r-calz', label:'calzoncillos / bragas', qty:8, checked:false },
+    { id:'r-calc', label:'calcetines', qty:8, checked:false },
+    { id:'r-camis', label:'camisetas', qty:6, checked:false },
+    { id:'r-camisas', label:'camisas / polos', qty:3, checked:false },
+    { id:'r-pantal', label:'pantalones largos / cortos', qty:4, checked:false },
+    { id:'r-deporte', label:'ropa deporte', qty:2, checked:false },
+    { id:'r-pijama', label:'pijama', qty:2, checked:false },
+    { id:'r-sudadera', label:'sudadera / jersey', qty:2, checked:false }
+  ]
+};
+
+function defaultPackForPerson() {
+  return { items: DEFAULT_PACK_ITEMS.map(x=>({...x})), groups: [JSON.parse(JSON.stringify(DEFAULT_ROPA_GROUP))] };
+}
+function loadPackAll() {
+  try { const raw = localStorage.getItem(PACK_KEY); const obj = raw ? JSON.parse(raw) : {}; return obj && typeof obj === 'object' ? obj : {}; } catch { return {}; }
+}
+function savePackAll(all) { localStorage.setItem(PACK_KEY, JSON.stringify(all || {})); }
+function getPackForPerson(name) {
+  const all = loadPackAll();
+  if (!all[name]) { all[name] = defaultPackForPerson(); savePackAll(all); }
+  return all[name];
+}
+function setPackForPerson(name, data) {
+  const all = loadPackAll();
+  all[name] = data;
+  savePackAll(all);
+}
+let currentPackPerson = PACK_PEOPLE[0];
+
+function packProgress(data) {
+  let total=0, done=0;
+  (data.items||[]).forEach(i=>{ total++; if(i.checked) done++; });
+  (data.groups||[]).forEach(g=> (g.items||[]).forEach(i=>{ total++; if(i.checked) done++; }));
+  return {done,total};
+}
+
+function renderPack() {
+  const personSel = document.getElementById('packPerson');
+  const list = document.getElementById('packList');
+  const prog = document.getElementById('packProgress');
+  if (!list) return;
+  const data = getPackForPerson(currentPackPerson);
+  if (personSel && personSel.options.length === 0) {
+    personSel.innerHTML = PACK_PEOPLE.map(p=>`<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+  }
+  if (personSel) personSel.value = currentPackPerson;
+  const pr = packProgress(data);
+  if (prog) prog.textContent = `${pr.done}/${pr.total}`;
+
+  const renderItem = (item, groupId=null) => `
+    <li class="pack-item">
+      <label class="pack-check">
+        <input type="checkbox" data-pack-check="${escapeHtml(item.id)}" data-group-id="${escapeHtml(groupId||'')}" ${item.checked ? 'checked' : ''} />
+      </label>
+      <div class="pack-item-main">
+        <span class="pack-qty" data-pack-qty="${escapeHtml(item.id)}" data-group-id="${escapeHtml(groupId||'')}">${Number(item.qty)||1}</span>
+        <span class="pack-label">${escapeHtml(item.label)}</span>
+      </div>
+      <div class="pack-item-actions">
+        <button type="button" class="pack-qty-btn" data-pack-qty-minus="${escapeHtml(item.id)}" data-group-id="${escapeHtml(groupId||'')}" aria-label="Menos">−</button>
+        <button type="button" class="pack-qty-btn" data-pack-qty-plus="${escapeHtml(item.id)}" data-group-id="${escapeHtml(groupId||'')}" aria-label="Más">+</button>
+      </div>
+      <button type="button" class="pack-delete" data-pack-delete="${escapeHtml(item.id)}" data-group-id="${escapeHtml(groupId||'')}" aria-label="Eliminar" title="Eliminar">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M7 7l1 12h8l1-12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10 11v5M14 11v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </li>`;
+
+  const groupsHtml = (data.groups||[]).map(g => `
+    <li class="pack-group ${g.collapsed ? 'is-collapsed' : ''}">
+      <button type="button" class="pack-group-toggle" data-pack-toggle-group="${escapeHtml(g.id)}">
+        <span class="pack-group-title">${escapeHtml(g.label)}</span>
+        <span class="pack-group-meta">${(g.items||[]).filter(i=>i.checked).length}/${(g.items||[]).length}</span>
+        <span class="pack-group-caret">${g.collapsed ? '▸' : '▾'}</span>
+      </button>
+      <ul class="pack-sublist" ${g.collapsed ? 'hidden' : ''}>
+        ${(g.items||[]).map(i => renderItem(i, g.id)).join('')}
+      </ul>
+    </li>`).join('');
+
+  const itemsHtml = (data.items||[]).map(i => renderItem(i, null)).join('');
+  list.innerHTML = itemsHtml + groupsHtml;
+}
+
+function setupPackModal() {
+  const fab = document.getElementById('fabPack');
+  const modal = document.getElementById('packModal');
+  const close = document.getElementById('packClose');
+  const backdrop = document.getElementById('packBackdrop');
+  const personSel = document.getElementById('packPerson');
+  const addBtn = document.getElementById('packAddBtn');
+  const input = document.getElementById('packNewItem');
+  const list = document.getElementById('packList');
+
+  const open = () => { renderPack(); modal?.classList.add('is-open'); modal?.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; };
+  const closeModalFn = () => { modal?.classList.remove('is-open'); modal?.setAttribute('aria-hidden','true'); document.body.style.overflow=''; };
+
+  fab?.addEventListener('click', (e)=>{ e.preventDefault(); open(); });
+  close?.addEventListener('click', closeModalFn);
+  backdrop?.addEventListener('click', closeModalFn);
+  personSel?.addEventListener('change', () => { currentPackPerson = personSel.value; renderPack(); });
+
+  function mutate(mutator) {
+    const data = getPackForPerson(currentPackPerson);
+    mutator(data);
+    setPackForPerson(currentPackPerson, data);
+    renderPack();
+  }
+
+  addBtn?.addEventListener('click', () => {
+    const val = (input?.value || '').trim();
+    if (!val) return;
+    mutate((data) => { data.items.push({ id: 'p-' + Date.now() + '-' + Math.random().toString(36).slice(2,6), label: val, qty:1, checked:false }); });
+    if (input) input.value = '';
+  });
+  input?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addBtn?.click(); } });
+
+  list?.addEventListener('click', (e) => {
+    const toggle = e.target.closest('[data-pack-toggle-group]');
+    if (toggle) {
+      const gid = toggle.getAttribute('data-pack-toggle-group');
+      mutate((data)=>{ const g=(data.groups||[]).find(x=>x.id===gid); if(g) g.collapsed=!g.collapsed; });
+      return;
+    }
+    const del = e.target.closest('[data-pack-delete]');
+    if (del) {
+      const id = del.getAttribute('data-pack-delete');
+      const gid = del.getAttribute('data-group-id') || '';
+      const name = del.closest('.pack-item')?.querySelector('.pack-label')?.textContent?.trim() || 'este elemento';
+      if (!confirm(`¿Eliminar "${name}" de la maleta?`)) return;
+      mutate((data) => {
+        if (gid) { const g=(data.groups||[]).find(x=>x.id===gid); if(g) g.items=(g.items||[]).filter(i=>i.id!==id); }
+        else { data.items = (data.items||[]).filter(i=>i.id!==id); }
+      });
+      return;
+    }
+    const plus = e.target.closest('[data-pack-qty-plus]');
+    const minus = e.target.closest('[data-pack-qty-minus]');
+    if (plus || minus) {
+      const el = plus || minus;
+      const id = el.getAttribute(plus ? 'data-pack-qty-plus' : 'data-pack-qty-minus');
+      const gid = el.getAttribute('data-group-id') || '';
+      const delta = plus ? 1 : -1;
+      mutate((data) => {
+        const arr = gid ? ((data.groups||[]).find(x=>x.id===gid)?.items || []) : (data.items||[]);
+        const it = arr.find(i=>i.id===id);
+        if (it) it.qty = Math.max(1, (Number(it.qty)||1) + delta);
+      });
+      return;
+    }
+  });
+
+  list?.addEventListener('change', (e) => {
+    const cb = e.target.closest('[data-pack-check]');
+    if (!cb) return;
+    const id = cb.getAttribute('data-pack-check');
+    const gid = cb.getAttribute('data-group-id') || '';
+    const checked = cb.checked;
+    mutate((data) => {
+      const arr = gid ? ((data.groups||[]).find(x=>x.id===gid)?.items || []) : (data.items||[]);
+      const it = arr.find(i=>i.id===id);
+      if (it) it.checked = checked;
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('is-open')) closeModalFn();
+  });
+}
+
+function openNotesModal() {
+  const modal = document.getElementById('notesModal');
+  if (!modal) return;
+  renderNotes();
+  modal.classList.add('is-open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+function closeNotesModal() {
+  const modal = document.getElementById('notesModal');
+  if (!modal) return;
+  modal.classList.remove('is-open');
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+function setupNotesModal() {
+  const fab = document.getElementById('fabNotes');
+  const modal = document.getElementById('notesModal');
+  const close = document.getElementById('notesClose');
+  const backdrop = document.getElementById('notesBackdrop');
+  const list = document.getElementById('notesList');
+  fab?.addEventListener('click', (e) => { e.preventDefault(); openNotesModal(); });
+  close?.addEventListener('click', closeNotesModal);
+  backdrop?.addEventListener('click', closeNotesModal);
+  list?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-note-id]');
+    if (!btn) return;
+    const id = btn.getAttribute('data-note-id');
+    const note = (NOTES || []).find(n => n.id === id);
+    if (note) openModalForNote(note);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('is-open')) closeNotesModal();
   });
 }
 
