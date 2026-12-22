@@ -2014,18 +2014,23 @@ function loadPackAll() {
 function savePackAll(all) { localStorage.setItem(PACK_KEY, JSON.stringify(all || {})); }
 function getPackForPerson(name) {
   const all = loadPackAll();
-  if (!all[name]) {
-    all[name] = defaultPackForPerson();
+  let data = all[name];
+
+  // old/missing shape -> reset to default (keeps it simple and consistent)
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    data = defaultPackForPerson();
+    all[name] = data;
     savePackAll(all);
-    return all[name];
+    return data;
   }
-  // ensure ropa group exists (migration for older saved data)
-  const data = all[name];
+
   data.items = Array.isArray(data.items) ? data.items : [];
   data.groups = Array.isArray(data.groups) ? data.groups : [];
-  const hasRopa = data.groups.some(g => g && (g.id === 'g-ropa' || g.label === 'Ropa cómoda para 8 días'));
+
+  // If old flat list with no groups at all, reset to default so ropa group is visible
+  const hasRopa = data.groups.some(g => g && (g.id === 'g-ropa' || String(g.label||'').toLowerCase().includes('ropa c')));
   if (!hasRopa) {
-    data.groups.push(JSON.parse(JSON.stringify(DEFAULT_ROPA_GROUP)));
+    data = defaultPackForPerson();
     all[name] = data;
     savePackAll(all);
   }
