@@ -377,6 +377,18 @@ const WEEK = [
     carAlert: { type: 'warning', text: '⚠ Margen ajustado: la devolución del coche está fijada a las 15:00 WET y el vuelo NT6064 sale a las 15:45 WET (solo 45 min). Recomendado devolver antes (13:30–14:00 WET).' },
     activities: [
       {
+        time: '10:00',
+        end: '11:30',
+        category: 'Traslado',
+        type: 'traslado',
+        title: 'Vuelta al aeropuerto',
+        location: 'Alojamiento → TFN (Los Rodeos)',
+        people: ['Todos'],
+        peopleLabel: 'Todos',
+        image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=70',
+        description: 'Salida con margen hacia Tenerife Norte para devolver el coche y tomar el vuelo de vuelta.'
+      },
+      {
         time: '13:30',
         end: '14:30',
         category: 'Coche',
@@ -408,6 +420,18 @@ const WEEK = [
           origen: { ciudad: 'Tenerife', aeropuerto: 'Tenerife Norte Aeropuerto', iata: 'TFN', hora: '15:45', tz: 'WET', tzName: 'Atlantic/Canary' },
           destino: { ciudad: 'Madrid', aeropuerto: 'Madrid Barajas Aeropuerto', iata: 'MAD', hora: '19:45', tz: 'CET', tzName: 'Europe/Madrid' }
         }
+      },
+      {
+        time: '19:45',
+        end: '22:45',
+        category: 'Traslado',
+        type: 'traslado',
+        title: 'Vuelta a Burgos en coche',
+        location: 'Madrid (Barajas) → Burgos',
+        people: ['Migue', 'Carmen', 'Niños'],
+        peopleLabel: 'Migue, Carmen y niños',
+        image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=70',
+        description: 'Regreso a Burgos en coche tras aterrizar en Madrid.'
       }
     ]
   }
@@ -711,11 +735,19 @@ function mergeCustomEvents() {
       const patch = edits[id];
       if (!patch || typeof patch !== 'object') return act;
       const merged = { ...act, ...patch };
-      // preserve internals
       if (act._customId) merged._customId = act._customId;
       if (act._id) merged._id = act._id;
       merged._stableId = id;
       return merged;
+    });
+
+    // dedupe by stable id (prevents duplicates from sync glitches)
+    const seen = new Set();
+    day.activities = day.activities.filter((act) => {
+      const id = eventStableId(day.id, act);
+      if (seen.has(id)) return false;
+      seen.add(id);
+      return true;
     });
   });
 }
