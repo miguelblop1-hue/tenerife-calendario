@@ -697,6 +697,7 @@ function startSharedSync() {
 
 function mergeCustomEvents() {
   // Remove previously merged custom events (never touch built-in events)
+  const deletedIds = new Set(getDeletedIds());
   WEEK.forEach((day) => {
     day.activities = day.activities.filter((a) => !a._customId);
   });
@@ -745,6 +746,7 @@ function mergeCustomEvents() {
     const seen = new Set();
     day.activities = day.activities.filter((act) => {
       const id = eventStableId(day.id, act);
+      if (deletedIds.has(id) || (act._customId && deletedIds.has(act._customId))) return false;
       if (seen.has(id)) return false;
       seen.add(id);
       return true;
@@ -2093,11 +2095,14 @@ function renderPack() {
   data.groups = Array.isArray(data.groups) ? data.groups : [];
   let ropa = data.groups.find(g => g && (g.id === 'g-ropa' || String(g.label||'').toLowerCase().includes('ropa c')));
   if (!ropa) {
-    ropa = JSON.parse(JSON.stringify(DEFAULT_ROPA_GROUP));
-    data.groups.unshift(ropa);
+    data = defaultPackForPerson();
     setPackForPerson(currentPackPerson, data);
+    ropa = data.groups[0];
   } else {
-    // ensure it's first
+    if (!Array.isArray(ropa.items) || ropa.items.length === 0) {
+      const fresh = JSON.parse(JSON.stringify(DEFAULT_ROPA_GROUP));
+      ropa.items = fresh.items;
+    }
     data.groups = [ropa, ...data.groups.filter(g => g !== ropa)];
   }
   if (personSel && personSel.options.length === 0) {
@@ -2156,6 +2161,14 @@ function setupPackModal() {
   close?.addEventListener('click', closeModalFn);
   backdrop?.addEventListener('click', closeModalFn);
   personSel?.addEventListener('change', () => { currentPackPerson = personSel.value; renderPack(); });
+
+  document.getElementById('packResetBtn')?.addEventListener('click', () => {
+    if (!confirm('¿Restablecer la lista de maleta de esta persona?')) return;
+    const all = loadPackAll();
+    all[currentPackPerson] = defaultPackForPerson();
+    savePackAll(all);
+    renderPack();
+  });
 
   function mutate(mutator) {
     const data = getPackForPerson(currentPackPerson);
@@ -2299,7 +2312,7 @@ document.addEventListener('DOMContentLoaded', () => {
   try { setupPackModal(); } catch(e) { console.error(e); }
   try { setupSwipe(); } catch(e) { console.error(e); }
   try { startSharedSync(); } catch(e) { console.error(e); }
-  try { console.log('Tenerife app v92');
+  try { console.log('Tenerife app v93');
 registerServiceWorker(); } catch(e) { console.error(e); }
 });
 
