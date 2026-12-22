@@ -2307,9 +2307,9 @@ document.addEventListener('DOMContentLoaded', () => {
   try { setupPackModal(); } catch(e) { console.error(e); }
   try { setupSwipe(); } catch(e) { console.error(e); }
   try { startSharedSync(); } catch(e) { console.error(e); }
-  try { console.log('Tenerife app v100');
+  try { console.log('Tenerife app v101');
 try {
-  const packMig = 'tenerife-pack-migrated-v98';
+  const packMig = 'tenerife-pack-migrated-v101';
   if (!localStorage.getItem(packMig)) {
     localStorage.setItem(PACK_KEY, JSON.stringify({}));
     localStorage.setItem(packMig, '1');
