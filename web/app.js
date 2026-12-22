@@ -102,6 +102,18 @@ const WEEK = [
         peopleLabel: 'Titular: Gonzalo Miguel Blanco López (DNI 07448869C)',
         image: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=70',
         description: 'Recogida coche de alquiler en TFN. Toyota Aygo X-Cross o similar (Grupo A, Manual). Reserva confirmada. Hora reserva: 28/12/2026 15:00; recogida real tras llegada del vuelo (18:30 WET). Devolución: 04/01/2027 15:00 (TFN). Duración: 7 días. Precio total: 360,16 € (IGIC incluido). Titular: Gonzalo Miguel Blanco López (29/09/1960).'
+      },
+      {
+        time: '18:30',
+        end: '19:30',
+        category: 'Coche',
+        type: 'coche',
+        title: 'Recogida coche · TopCar (KIA Rio)',
+        location: 'Tenerife Norte - Aeropuerto Los Rodeos (TFN)',
+        people: ['Todos'],
+        peopleLabel: 'Titular: Miguel Blanco López',
+        image: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=70',
+        description: 'Recogida de coche en TopCar (reserva 3747306). KIA RIO o similar · Manual · Grupo B. Extras: 2 asientos infantiles (9-18 kg). Horario oficina: 07:00-23:00. Hora en reserva: 15:00 WET; recogida real tras llegada del vuelo (18:30 WET). Precio total: 389,66 € (IGIC incluido).'
       }
     ]
   },
@@ -401,6 +413,18 @@ const WEEK = [
         peopleLabel: 'Titular: Gonzalo Miguel Blanco López (DNI 07448869C)',
         image: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=70',
         description: 'Devolución coche de alquiler en TFN. Toyota Aygo X-Cross o similar (Grupo A, Manual). Hora de devolución reserva: 04/01/2027 15:00. Vuelo sale 15:45: margen justo, llegar con antelación.'
+      },
+      {
+        time: '15:00',
+        end: '15:30',
+        category: 'Coche',
+        type: 'coche',
+        title: 'Devolución coche · TopCar (KIA Rio)',
+        location: 'Tenerife Norte - Aeropuerto Los Rodeos (TFN)',
+        people: ['Todos'],
+        peopleLabel: 'Titular: Miguel Blanco López',
+        image: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=70',
+        description: 'Devolución de coche en TopCar (reserva 3747306). KIA RIO o similar · Manual · Grupo B. Hora reservada: 15:00 WET. Vuelo sale 15:45: margen justo, llegar con antelación.'
       },
       {
         time: '15:45',
@@ -2316,7 +2340,7 @@ document.addEventListener('DOMContentLoaded', () => {
   try { setupPackModal(); } catch(e) { console.error(e); }
   try { setupSwipe(); } catch(e) { console.error(e); }
   try { startSharedSync(); } catch(e) { console.error(e); }
-  try { console.log('Tenerife app v108 (vite)');
+  try { console.log('Tenerife app v109 (vite)');
 try {
   const packMig = 'tenerife-pack-migrated-v101';
   if (!localStorage.getItem(packMig)) {
