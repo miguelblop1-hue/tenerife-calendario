@@ -2312,7 +2312,14 @@ document.addEventListener('DOMContentLoaded', () => {
   try { setupPackModal(); } catch(e) { console.error(e); }
   try { setupSwipe(); } catch(e) { console.error(e); }
   try { startSharedSync(); } catch(e) { console.error(e); }
-  try { console.log('Tenerife app v93');
+  try { console.log('Tenerife app v94');
+try {
+  const packMig = 'tenerife-pack-migrated-v94';
+  if (!localStorage.getItem(packMig)) {
+    localStorage.setItem(PACK_KEY, JSON.stringify({}));
+    localStorage.setItem(packMig, '1');
+  }
+} catch {}
 registerServiceWorker(); } catch(e) { console.error(e); }
 });
 
@@ -2322,32 +2329,20 @@ registerServiceWorker(); } catch(e) { console.error(e); }
 
 
 function registerServiceWorker() {
+  // Cima-like behavior: no service worker caching (avoids stale PWA issues).
   if (!('serviceWorker' in navigator)) return;
-
   window.addEventListener('load', async () => {
     try {
-      const registration = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
-      registration.update().catch(() => {});
-      if (registration.waiting) registration.waiting.postMessage({ type: 'SKIP_WAITING' });
-      registration.addEventListener('updatefound', () => {
-        const worker = registration.installing;
-        if (!worker) return;
-        worker.addEventListener('statechange', () => {
-          if (worker.state === 'installed' && navigator.serviceWorker.controller) {
-            worker.postMessage({ type: 'SKIP_WAITING' });
-          }
-        });
-      });
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r => r.unregister()));
+      // Also clear old caches
+      if (window.caches && caches.keys) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k)));
+      }
     } catch (error) {
-      console.warn('No se pudo registrar el service worker.', error);
+      console.warn('No se pudo limpiar el service worker.', error);
     }
-  });
-
-  let refreshing = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (refreshing) return;
-    refreshing = true;
-    window.location.reload();
   });
 }
 
