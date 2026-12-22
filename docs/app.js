@@ -2089,14 +2089,16 @@ function renderPack() {
   const list = document.getElementById('packList');
   const prog = document.getElementById('packProgress');
   if (!list) return;
-  const data = getPackForPerson(currentPackPerson);
+  let data = getPackForPerson(currentPackPerson);
   // guarantee ropa group is present in rendered data (always first)
+  if (!data || typeof data !== 'object') data = defaultPackForPerson();
   data.items = Array.isArray(data.items) ? data.items : [];
   data.groups = Array.isArray(data.groups) ? data.groups : [];
   let ropa = data.groups.find(g => g && (g.id === 'g-ropa' || String(g.label||'').toLowerCase().includes('ropa c')));
   if (!ropa) {
+    // hard reset to default for this person
     data = defaultPackForPerson();
-    setPackForPerson(currentPackPerson, data);
+    const all = loadPackAll(); all[currentPackPerson] = data; savePackAll(all);
     ropa = data.groups[0];
   } else {
     if (!Array.isArray(ropa.items) || ropa.items.length === 0) {
@@ -2163,7 +2165,6 @@ function setupPackModal() {
   personSel?.addEventListener('change', () => { currentPackPerson = personSel.value; renderPack(); });
 
   document.getElementById('packResetBtn')?.addEventListener('click', () => {
-    if (!confirm('¿Restablecer la lista de maleta de esta persona?')) return;
     const all = loadPackAll();
     all[currentPackPerson] = defaultPackForPerson();
     savePackAll(all);
@@ -2312,7 +2313,7 @@ document.addEventListener('DOMContentLoaded', () => {
   try { setupPackModal(); } catch(e) { console.error(e); }
   try { setupSwipe(); } catch(e) { console.error(e); }
   try { startSharedSync(); } catch(e) { console.error(e); }
-  try { console.log('Tenerife app v94');
+  try { console.log('Tenerife app v96');
 try {
   const packMig = 'tenerife-pack-migrated-v94';
   if (!localStorage.getItem(packMig)) {
