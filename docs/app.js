@@ -1,8 +1,8 @@
-﻿/**
+/**
  * =========================================================
- * CALENDARIO SEMANAL DINÃMICO - PLAN DE VIAJE
+ * CALENDARIO SEMANAL DINÁMICO - PLAN DE VIAJE
  * ---------------------------------------------------------
- * Edita WEEK para cambiar dÃ­as/actividades.
+ * Edita WEEK para cambiar días/actividades.
  * - time / end: "HH:MM" (08:00 a 24:00)
  * - people: ["Todos"] o nombres concretos (para filtros)
  * - type: visita | comida | traslado | familia | alojamiento | playa | naturaleza
@@ -53,8 +53,8 @@ const WEEK = [
     short: 'Lun',
     name: 'Lunes 28',
     date: '28 dic',
-    accommodation: 'Alojamiento: Casas de Juan Carlos y de CristÃ³bal.\nCONFIRMAR Y RESERVAR FECHA PLATANERAS.\nLlamar a TopCar para cambiar hora de recogida.',
-    weather: { icon: 'partly-cloudy', label: 'Nubes y claros', temp: '17Ã¢â‚¬â€œ21Â°C', wind: '18 km/h NE', note: 'Tarde suave en Santa Cruz/La Laguna' },
+    accommodation: 'Alojamiento: Casas de Juan Carlos y de Cristóbal.\nCONFIRMAR Y RESERVAR FECHA PLATANERAS.\nLlamar a TopCar para cambiar hora de recogida.',
+    weather: { icon: 'partly-cloudy', label: 'Nubes y claros', temp: '17–21°C', wind: '18 km/h NE', note: 'Tarde suave en Santa Cruz/La Laguna' },
     activities: [
       {
         time: '10:00',
@@ -62,9 +62,9 @@ const WEEK = [
         category: 'Traslado',
         type: 'traslado',
         title: 'Traslado Burgos a Madrid',
-        location: 'Burgos Ã¢â€ â€™ Madrid',
-        people: ['Miguel', 'Carmen', 'NiÃ±os'],
-        peopleLabel: 'Miguel, Carmen y los niÃ±os',
+        location: 'Burgos → Madrid',
+        people: ['Miguel', 'Carmen', 'Niños'],
+        peopleLabel: 'Miguel, Carmen y los niños',
         image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=70',
         description: 'Traslado en coche de Burgos a Madrid para coger el vuelo de ida.'
       },
@@ -73,12 +73,12 @@ const WEEK = [
         end: '18:30',
         category: 'Vuelo',
         type: 'vuelo',
-        title: 'Vuelo de ida Â· NT6075',
-        location: 'Madrid Barajas (MAD) Ã¢â€ â€™ Tenerife Norte (TFN)',
+        title: 'Vuelo de ida · NT6075',
+        location: 'Madrid Barajas (MAD) → Tenerife Norte (TFN)',
         people: ['Todos'],
         peopleLabel: 'Todos',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/EC-NFA%20Embraer%20E195-E2%20Binter%20VGO.jpg?width=1280',
-        description: 'Vuelo de ida confirmado. Salida de Madrid y llegada a Tenerife Norte. Reserva en Gotogate Â· Binter Canarias Â· Turista.',
+        description: 'Vuelo de ida confirmado. Salida de Madrid y llegada a Tenerife Norte. Reserva en Gotogate · Binter Canarias · Turista.',
         flight: {
           sentido: 'Salida',
           numero: 'NT6075',
@@ -94,12 +94,12 @@ const WEEK = [
         end: '19:30',
         category: 'Coche',
         type: 'coche',
-        title: 'Recogida coche Â· TopCar',
+        title: 'Recogida coche · TopCar',
         location: 'Tenerife Norte - Aeropuerto Los Rodeos (TFN)',
         people: ['Todos'],
-        peopleLabel: 'Titular: Miguel Blanco LÃ³pez',
+        peopleLabel: 'Titular: Miguel Blanco López',
         image: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=70',
-        description: 'Recogida de coche en TopCar (reserva 3747306). KIA RIO o similar Â· Manual Â· Grupo B. Extras: 2 asientos infantiles (9-18 kg). Horario oficina: 07:00Ã¢â‚¬â€œ23:00. Hora en reserva: 15:00 WET; recogida real tras llegada del vuelo (18:30 WET). Avisar a TopCar.'
+        description: 'Recogida de coche en TopCar (reserva 3747306). KIA RIO o similar · Manual · Grupo B. Extras: 2 asientos infantiles (9-18 kg). Horario oficina: 07:00–23:00. Hora en reserva: 15:00 WET; recogida real tras llegada del vuelo (18:30 WET). Avisar a TopCar.'
       }
     ]
   },
@@ -108,8 +108,8 @@ const WEEK = [
     short: 'Mar',
     name: 'Martes 29',
     date: '29 dic',
-    accommodation: 'Alojamiento: casas de Juan Carlos y de CristÃ³bal (antes) / casa de Juan Carlos (despuÃ©s).',
-    weather: { icon: 'sun', label: 'Soleado', temp: '18Ã¢â‚¬â€œ22Â°C', wind: '14 km/h E', note: 'Buen dÃ­a en el norte' },
+    accommodation: 'Alojamiento: casas de Juan Carlos y de Cristóbal (antes) / casa de Juan Carlos (después).',
+    weather: { icon: 'sun', label: 'Soleado', temp: '18–22°C', wind: '14 km/h E', note: 'Buen día en el norte' },
     activities: [
       {
         time: '10:00',
@@ -118,10 +118,10 @@ const WEEK = [
         type: 'visita',
         title: 'Loro Parque',
         location: 'Puerto de la Cruz',
-        people: ['Cristina', 'Miguel', 'Carmen', 'NiÃ±os'],
-        peopleLabel: 'Cristina, Miguel, Carmen y los niÃ±os',
+        people: ['Cristina', 'Miguel', 'Carmen', 'Niños'],
+        peopleLabel: 'Cristina, Miguel, Carmen y los niños',
         image: 'https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=1200&q=70',
-        description: 'Visita en grupo a Loro Parque. Plan de maÃ±ana para el grupo 1. Confirmar hora de salida y entradas.'
+        description: 'Visita en grupo a Loro Parque. Plan de mañana para el grupo 1. Confirmar hora de salida y entradas.'
       },
       {
         time: '10:30',
@@ -140,12 +140,12 @@ const WEEK = [
         end: '21:15',
         category: 'Comida',
         type: 'comida',
-        title: 'Cena en Casa TomÃ¡s',
-        location: 'Restaurante Casa TomÃ¡s',
+        title: 'Cena en Casa Tomás',
+        location: 'Restaurante Casa Tomás',
         people: ['Todos'],
         peopleLabel: 'Todo el grupo',
         image: 'https://guachinchestenerife.com/wp-content/uploads/2023/03/Restaurante-Bodegon-Casa-Tomas-09.jpg',
-        description: 'Cena de grupo en Casa TomÃ¡s. Buena ocasiÃ³n para reunir a todos al final del dÃ­a.'
+        description: 'Cena de grupo en Casa Tomás. Buena ocasión para reunir a todos al final del día.'
       },
       {
         time: '21:15',
@@ -153,7 +153,7 @@ const WEEK = [
         category: 'Traslado',
         type: 'traslado',
         title: 'Recogida de Cris',
-        location: 'Aeropuerto Tenerife NorteÃ¢â‚¬â€œCiudad de La Laguna (Los Rodeos)',
+        location: 'Aeropuerto Tenerife Norte–Ciudad de La Laguna (Los Rodeos)',
         people: ['Todos', 'Cris'],
         peopleLabel: 'Grupo (recogida de Cris)',
         image: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=70',
@@ -163,11 +163,11 @@ const WEEK = [
   },
   {
     id: 'dia-30',
-    short: 'MiÃ©',
-    name: 'MiÃ©rcoles 30',
+    short: 'Mié',
+    name: 'Miércoles 30',
     date: '30 dic',
     accommodation: 'Alojamiento: casas de Juan Carlos.',
-    weather: { icon: 'partly-cloudy', label: 'Sol y nubes', temp: '16Ã¢â‚¬â€œ21Â°C', wind: '20 km/h NE', note: 'Anaga con nubes en zonas altas' },
+    weather: { icon: 'partly-cloudy', label: 'Sol y nubes', temp: '16–21°C', wind: '20 km/h NE', note: 'Anaga con nubes en zonas altas' },
     activities: [
       {
         time: '09:00',
@@ -179,31 +179,31 @@ const WEEK = [
         people: ['Todos'],
         peopleLabel: 'Todos',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Playa%20de%20Las%20Teresitas%20en%20Santa%20Cruz.jpg?width=1280',
-        description: 'MaÃ±ana completa en la zona de Anaga: Playa de Las Teresitas, El Bailadero y la cordillera de Taganana. Llevar calzado cÃ³modo y algo de abrigo para los miradores.'
+        description: 'Mañana completa en la zona de Anaga: Playa de Las Teresitas, El Bailadero y la cordillera de Taganana. Llevar calzado cómodo y algo de abrigo para los miradores.'
       },
       {
         time: '14:30',
         end: '16:00',
         category: 'Comida',
         type: 'comida',
-        title: 'Comida en Casa Ãfrica',
-        location: 'Restaurante Casa Ãfrica',
+        title: 'Comida en Casa África',
+        location: 'Restaurante Casa África',
         people: ['Todos'],
         peopleLabel: 'Todos',
         image: 'https://img.descubrecanarias.com/HcqR5cKCb6DwNighovGCwhGBs1suonG8otrfeHTkv1M/rs:fit:1280:0:0/g:ce/czM6Ly9kZXNjdWJyZS1jYW5hcmlhcy91cGxvYWRzLzY0YjM0MzE0LTM1MGYtNGZiMS05YTczLTcxNDgwM2E3ZTI2Yi53ZWJw.webp',
-        description: 'Parada para comer todos juntos en Casa Ãfrica despuÃ©s de la ruta por Anaga.'
+        description: 'Parada para comer todos juntos en Casa África después de la ruta por Anaga.'
       },
       {
         time: '17:00',
         end: '20:00',
         category: 'Visita',
         type: 'visita',
-        title: 'San CristÃ³bal de La Laguna',
-        location: 'Casco histÃ³rico de La Laguna',
+        title: 'San Cristóbal de La Laguna',
+        location: 'Casco histórico de La Laguna',
         people: ['Todos'],
         peopleLabel: 'Todos',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/La%20Laguna%20BW%201.JPG?width=1280',
-        description: 'Paseo por el casco histÃ³rico de San CristÃ³bal de La Laguna. Tarde tranquila para ver calles, plazas y ambiente local.'
+        description: 'Paseo por el casco histórico de San Cristóbal de La Laguna. Tarde tranquila para ver calles, plazas y ambiente local.'
       }
     ]
   },
@@ -213,7 +213,7 @@ const WEEK = [
     name: 'Jueves 31',
     date: '31 dic',
     accommodation: 'Alojamiento: por confirmar (misma zona).',
-    weather: { icon: 'sun', label: 'Soleado', temp: '18Ã¢â‚¬â€œ23Â°C', wind: '12 km/h SE', note: 'Ideal para Santa Cruz' },
+    weather: { icon: 'sun', label: 'Soleado', temp: '18–23°C', wind: '12 km/h SE', note: 'Ideal para Santa Cruz' },
     activities: [
       {
         time: '10:00',
@@ -225,19 +225,19 @@ const WEEK = [
         people: ['Todos'],
         peopleLabel: 'Todos',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/At%20Plaza%20de%20Espa%C3%B1a%2C%20Santa%20Cruz%20de%20Tenerife%202019%20009.jpg?width=1280',
-        description: 'Visita a Santa Cruz de Tenerife, con paseo por la zona de Paso Alto. TambiÃ©n puede cuadrar este dÃ­a para ver el cuartel y la casa donde vivieron (alternativa al DÃ­a 29).'
+        description: 'Visita a Santa Cruz de Tenerife, con paseo por la zona de Paso Alto. También puede cuadrar este día para ver el cuartel y la casa donde vivieron (alternativa al Día 29).'
       },
       {
         time: '17:00',
         end: '21:00',
         category: 'Familia',
         type: 'familia',
-        title: 'Encuentro con la familia de CristÃ³bal',
+        title: 'Encuentro con la familia de Cristóbal',
         location: 'Lugar por confirmar',
         people: ['Todos'],
         peopleLabel: 'Todos',
         image: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=70',
-        description: 'Tarde de encuentro con la familia de CristÃ³bal. Confirmar punto de encuentro y hora exacta.'
+        description: 'Tarde de encuentro con la familia de Cristóbal. Confirmar punto de encuentro y hora exacta.'
       }
     ]
   },
@@ -246,32 +246,32 @@ const WEEK = [
     short: 'Vie',
     name: 'Viernes 1',
     date: '1 ene',
-    accommodation: 'Alojamiento: casa de Juan Carlos (tras el DÃ­a 1).',
-    weather: { icon: 'sun', label: 'Soleado', temp: '19Ã¢â‚¬â€œ23Â°C', wind: '10 km/h E', note: 'Playa agradable' },
+    accommodation: 'Alojamiento: casa de Juan Carlos (tras el Día 1).',
+    weather: { icon: 'sun', label: 'Soleado', temp: '19–23°C', wind: '10 km/h E', note: 'Playa agradable' },
     activities: [
       {
         time: '10:00',
         end: '13:30',
         category: 'Playa',
         type: 'playa',
-        title: 'Playa, churros y baÃ±o',
+        title: 'Playa, churros y baño',
         location: 'Playa (por confirmar)',
         people: ['Todos'],
         peopleLabel: 'Todos',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Puerto%20de%20la%20Cruz%20-%20Playa%20Jard%C3%ADn%20y%20Castillo%20San%20Felipe%20Dec%202017.jpg?width=1280',
-        description: 'MaÃ±ana relajada de AÃ±o Nuevo: baÃ±o en la playa, churros y tiempo tranquilo en grupo.'
+        description: 'Mañana relajada de Año Nuevo: baño en la playa, churros y tiempo tranquilo en grupo.'
       },
       {
         time: '14:00',
         end: '16:30',
         category: 'Familia',
         type: 'familia',
-        title: 'Comida en familia (CristÃ³bal / Zarzo)',
+        title: 'Comida en familia (Cristóbal / Zarzo)',
         location: 'Por confirmar',
         people: ['Todos'],
         peopleLabel: 'Todos',
         image: 'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=1200&q=70',
-        description: 'SegÃºn comentÃ³ Zarzo, comida preparada con la familia de CristÃ³bal. Alternativa: excursiÃ³n y llevar bocatas si se complica comer por ahÃ­. Confirmar plan final.'
+        description: 'Según comentó Zarzo, comida preparada con la familia de Cristóbal. Alternativa: excursión y llevar bocatas si se complica comer por ahí. Confirmar plan final.'
       },
       {
         time: '18:00',
@@ -279,7 +279,7 @@ const WEEK = [
         category: 'Traslado',
         type: 'traslado',
         title: 'Recogida de Jorge',
-        location: 'Aeropuerto Tenerife NorteÃ¢â‚¬â€œCiudad de La Laguna (Los Rodeos)',
+        location: 'Aeropuerto Tenerife Norte–Ciudad de La Laguna (Los Rodeos)',
         people: ['Todos', 'Jorge'],
         peopleLabel: 'Grupo (recogida de Jorge)',
         image: 'https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&fit=crop&w=1200&q=70',
@@ -289,11 +289,11 @@ const WEEK = [
   },
   {
     id: 'dia-2',
-    short: 'SÃ¡b',
-    name: 'SÃ¡bado 2',
+    short: 'Sáb',
+    name: 'Sábado 2',
     date: '2 ene',
     accommodation: 'Alojamiento: casa de Juan Carlos.',
-    weather: { icon: 'cloudy', label: 'Nuboso', temp: '17Ã¢â‚¬â€œ21Â°C', wind: '22 km/h NE', note: 'Nubes en el norte, posibles claros' },
+    weather: { icon: 'cloudy', label: 'Nuboso', temp: '17–21°C', wind: '22 km/h NE', note: 'Nubes en el norte, posibles claros' },
     activities: [
       {
         time: '10:00',
@@ -313,11 +313,11 @@ const WEEK = [
         category: 'Plan paralelo',
         type: 'visita',
         title: 'Maquineros',
-        location: 'UbicaciÃ³n por confirmar',
+        location: 'Ubicación por confirmar',
         people: ['Gonzalo', 'Cristina'],
         peopleLabel: 'Gonzalo y Cristina',
         image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=70',
-        description: 'Plan paralelo etiquetado como "Maquineros". Sin franja fija indicada en el borrador; se muestra en paralelo al plan general. Pendiente confirmar ubicaciÃ³n y horario.'
+        description: 'Plan paralelo etiquetado como "Maquineros". Sin franja fija indicada en el borrador; se muestra en paralelo al plan general. Pendiente confirmar ubicación y horario.'
       },
       {
         time: '16:00',
@@ -327,9 +327,9 @@ const WEEK = [
         title: 'Tarde a vuestro aire (sugerencias)',
         location: 'Garachico / Puerto de la Cruz',
         people: ['Todos'],
-        peopleLabel: 'Quien estÃ© libre',
+        peopleLabel: 'Quien esté libre',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Garachico%20%2822%29.jpg?width=1280',
-        description: 'Sugerencias: Garachico (piscinas naturales y pueblo), Puerto de la Cruz y Lago MartiÃ¡nez. TambiÃ©n opciÃ³n de playa. Plan flexible.'
+        description: 'Sugerencias: Garachico (piscinas naturales y pueblo), Puerto de la Cruz y Lago Martiánez. También opción de playa. Plan flexible.'
       }
     ]
   },
@@ -339,7 +339,7 @@ const WEEK = [
     name: 'Domingo 3',
     date: '3 ene',
     accommodation: 'Alojamiento: por confirmar.',
-    weather: { icon: 'sun', label: 'Soleado', temp: '12Ã¢â‚¬â€œ18Â°C', wind: '25 km/h NE', note: 'Teide mÃ¡s frÃ­o: llevar abrigo' },
+    weather: { icon: 'sun', label: 'Soleado', temp: '12–18°C', wind: '25 km/h NE', note: 'Teide más frío: llevar abrigo' },
     activities: [
       {
         time: '09:00',
@@ -351,19 +351,19 @@ const WEEK = [
         people: ['Todos'],
         peopleLabel: 'Todos',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Teide%202011.jpg?width=1280',
-        description: 'ExcursiÃ³n al Teide por la maÃ±ana (en el borrador aparece como "el dÃ­a Teide"; confirmar si ocupa tambiÃ©n parte de la tarde). Llevar abrigo, agua y protecciÃ³n solar.'
+        description: 'Excursión al Teide por la mañana (en el borrador aparece como "el día Teide"; confirmar si ocupa también parte de la tarde). Llevar abrigo, agua y protección solar.'
       },
       {
         time: '16:00',
         end: '21:00',
-        category: 'ExcursiÃ³n',
+        category: 'Excursión',
         type: 'visita',
         title: 'Costa suroeste',
-        location: 'Acantilados de Los Gigantes, Los Cristianos y Las AmÃ©ricas',
+        location: 'Acantilados de Los Gigantes, Los Cristianos y Las Américas',
         people: ['Todos'],
         peopleLabel: 'Todos',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Acantilados%20de%20Los%20Gigantes.jpg?width=1280',
-        description: 'Ruta por la costa suroeste: Acantilado de Los Gigantes, Los Cristianos y Las AmÃ©ricas. Tarde completa con varios puntos.'
+        description: 'Ruta por la costa suroeste: Acantilado de Los Gigantes, Los Cristianos y Las Américas. Tarde completa con varios puntos.'
       }
     ]
   },
@@ -373,8 +373,8 @@ const WEEK = [
     name: 'Lunes 4',
     date: '4 ene',
     accommodation: 'Salida / regreso.',
-    weather: { icon: 'partly-cloudy', label: 'Nubes y claros', temp: '18Ã¢â‚¬â€œ22Â°C', wind: '16 km/h E', note: 'Buen tiempo para el regreso' },
-    carAlert: { type: 'warning', text: 'Ã¢Å¡Â  Margen ajustado: la devoluciÃ³n del coche estÃ¡ fijada a las 15:00 WET y el vuelo NT6064 sale a las 15:45 WET (solo 45 min). Recomendado devolver antes (13:30Ã¢â‚¬â€œ14:00 WET).' },
+    weather: { icon: 'partly-cloudy', label: 'Nubes y claros', temp: '18–22°C', wind: '16 km/h E', note: 'Buen tiempo para el regreso' },
+    carAlert: { type: 'warning', text: '⚠ Margen ajustado: la devolución del coche está fijada a las 15:00 WET y el vuelo NT6064 sale a las 15:45 WET (solo 45 min). Recomendado devolver antes (13:30–14:00 WET).' },
     activities: [
       {
         time: '10:00',
@@ -382,7 +382,7 @@ const WEEK = [
         category: 'Traslado',
         type: 'traslado',
         title: 'Vuelta al aeropuerto',
-        location: 'Alojamiento Ã¢â€ â€™ TFN (Los Rodeos)',
+        location: 'Alojamiento → TFN (Los Rodeos)',
         people: ['Todos'],
         peopleLabel: 'Todos',
         image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=70',
@@ -393,24 +393,24 @@ const WEEK = [
         end: '14:30',
         category: 'Coche',
         type: 'coche',
-        title: 'DevoluciÃ³n coche Â· TopCar (recomendado)',
+        title: 'Devolución coche · TopCar (recomendado)',
         location: 'Tenerife Norte - Aeropuerto Los Rodeos (TFN)',
         people: ['Todos'],
-        peopleLabel: 'Titular: Miguel Blanco LÃ³pez',
+        peopleLabel: 'Titular: Miguel Blanco López',
         image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=70',
-        description: 'DevoluciÃ³n recomendada antes del vuelo. Reserva 3747306 (TopCar). Hora reservada en contrato: 15:00 WET, pero el vuelo sale a las 15:45 WET: margen muy justo. Mejor devolver entre 13:30Ã¢â‚¬â€œ14:00 WET.'
+        description: 'Devolución recomendada antes del vuelo. Reserva 3747306 (TopCar). Hora reservada en contrato: 15:00 WET, pero el vuelo sale a las 15:45 WET: margen muy justo. Mejor devolver entre 13:30–14:00 WET.'
       },
       {
         time: '15:45',
         end: '19:45',
         category: 'Vuelo',
         type: 'vuelo',
-        title: 'Vuelo de vuelta Â· NT6064',
-        location: 'Tenerife Norte (TFN) Ã¢â€ â€™ Madrid Barajas (MAD)',
+        title: 'Vuelo de vuelta · NT6064',
+        location: 'Tenerife Norte (TFN) → Madrid Barajas (MAD)',
         people: ['Todos'],
         peopleLabel: 'Todos',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/EC-NFA%20Embraer%20E195-E2%20Binter%20VGO.jpg?width=1280',
-        description: 'Vuelo de vuelta confirmado. Salida de Tenerife Norte y llegada a Madrid Barajas. Reserva en Gotogate Â· Binter Canarias Â· Turista.',
+        description: 'Vuelo de vuelta confirmado. Salida de Tenerife Norte y llegada a Madrid Barajas. Reserva en Gotogate · Binter Canarias · Turista.',
         flight: {
           sentido: 'Vuelta',
           numero: 'NT6064',
@@ -427,9 +427,9 @@ const WEEK = [
         category: 'Traslado',
         type: 'traslado',
         title: 'Vuelta a Burgos en coche',
-        location: 'Madrid (Barajas) Ã¢â€ â€™ Burgos',
-        people: ['Migue', 'Carmen', 'NiÃ±os'],
-        peopleLabel: 'Migue, Carmen y niÃ±os',
+        location: 'Madrid (Barajas) → Burgos',
+        people: ['Migue', 'Carmen', 'Niños'],
+        peopleLabel: 'Migue, Carmen y niños',
         image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=70',
         description: 'Regreso a Burgos en coche tras aterrizar en Madrid.'
       }
@@ -437,7 +437,7 @@ const WEEK = [
   }
 ];
 
-const FILTERS = ['Todos', 'Cristina', 'Miguel', 'Carmen', 'NiÃ±os', 'Gonzalo', 'Jorge', 'Cris'];
+const FILTERS = ['Todos', 'Cristina', 'Miguel', 'Carmen', 'Niños', 'Gonzalo', 'Jorge', 'Cris'];
 let activeFilter = 'Todos';
 
 const CAR_RENTAL = {
@@ -445,7 +445,7 @@ const CAR_RENTAL = {
   compania: 'TopCar',
   estado: 'Reserva confirmada',
   numero_reserva: '3747306',
-  titular: 'Miguel Blanco LÃ³pez',
+  titular: 'Miguel Blanco López',
   vehiculo: 'KIA RIO o similar',
   transmision: 'Manual',
   grupo: 'Grupo B',
@@ -473,21 +473,21 @@ const CAR_RENTAL = {
     url: 'https://top-car-hire.com/checkin-online/es?utm_source=tc_systems&utm_medium=email&utm_campaign=reserva_aceptada&utm_content=cta',
     campos_formulario: {
       numero_reserva: '3747306',
-      apellidos: 'Blanco LÃƒâ€œPEZ',
+      apellidos: 'Blanco LÓPEZ',
       oficina: 'Tenerife Norte - Aeropuerto Los Rodeos'
     }
   }
 };
 
 const DEFAULT_NOTES = [
-  { id: 'n1', text: 'Hora de llegada de Jorge el DÃ­a 1 (Los Rodeos / Tenerife Norte, TFN) pendiente de confirmar.' },
-  { id: 'n2', text: 'Confirmar quÃ© casa corresponde a cada persona mientras dura el reparto entre Juan Carlos y CristÃ³bal.' },
-  { id: 'n3', text: 'UbicaciÃ³n exacta y horario del plan Â«MaquinerosÂ» (DÃ­a 2, Gonzalo y Cristina).' },
-  { id: 'n4', text: 'DÃ­a 3: confirmar si el Teide ocupa todo el dÃ­a o solo la maÃ±ana (segÃºn borrador).' },
-  { id: 'n5', text: 'Hora aproximada de recogida de Cris (DÃ­a 29, ~21:00, TFN Los Rodeos) y reserva en Casa TomÃ¡s.' },
-  { id: 'n6', text: 'Llevar lomo para Juan Carlos y para CristÃ³bal; tambiÃ©n jamÃ³n (y jamÃ³n para nosotros).' },
-  { id: 'n7', text: 'DÃ­a 1: confirmar comida en familia con la familia de CristÃ³bal (Zarzo) o alternativa de excursiÃ³n con bocatas.' },
-  { id: 'n8', text: 'Casa/cuartel: puede hacerse el dÃ­a que vayamos a Santa Cruz (DÃ­a 31) como alternativa.' }
+  { id: 'n1', text: 'Hora de llegada de Jorge el Día 1 (Los Rodeos / Tenerife Norte, TFN) pendiente de confirmar.' },
+  { id: 'n2', text: 'Confirmar qué casa corresponde a cada persona mientras dura el reparto entre Juan Carlos y Cristóbal.' },
+  { id: 'n3', text: 'Ubicación exacta y horario del plan «Maquineros» (Día 2, Gonzalo y Cristina).' },
+  { id: 'n4', text: 'Día 3: confirmar si el Teide ocupa todo el día o solo la mañana (según borrador).' },
+  { id: 'n5', text: 'Hora aproximada de recogida de Cris (Día 29, ~21:00, TFN Los Rodeos) y reserva en Casa Tomás.' },
+  { id: 'n6', text: 'Llevar lomo para Juan Carlos y para Cristóbal; también jamón (y jamón para nosotros).' },
+  { id: 'n7', text: 'Día 1: confirmar comida en familia con la familia de Cristóbal (Zarzo) o alternativa de excursión con bocatas.' },
+  { id: 'n8', text: 'Casa/cuartel: puede hacerse el día que vayamos a Santa Cruz (Día 31) como alternativa.' }
 ];
 
 const NOTES_KEY = 'tenerife-notes-v1';
@@ -721,7 +721,7 @@ function mergeCustomEvents() {
         people: Array.isArray(evt.people) && evt.people.length ? evt.people : ['Todos'],
         peopleLabel: evt.peopleLabel || 'Todos',
         image: evt.image || pickImageForEvent({type: evt.type || 'visita', title: evt.title || '', location: evt.location || '', description: evt.description || ''}),
-        description: evt.description || 'Sin descripciÃ³n.'
+        description: evt.description || 'Sin descripción.'
       });
     } catch (e) {
       // ignore bad custom event
@@ -769,7 +769,7 @@ function pickImageForType(type) {
 function pickImageForEvent({type='visita', title='', location='', description=''} = {}) {
   const text = `${title} ${location} ${description}`.toLowerCase();
   const has = (...words) => words.some(w => text.includes(w));
-  if (has('teide', 'caÃ±adas', 'canadas')) return 'https://commons.wikimedia.org/wiki/Special:FilePath/Teide%20-%20Teide%20National%20Park%20%28Tenerife%29%2001.jpg?width=1280';
+  if (has('teide', 'cañadas', 'canadas')) return 'https://commons.wikimedia.org/wiki/Special:FilePath/Teide%20-%20Teide%20National%20Park%20%28Tenerife%29%2001.jpg?width=1280';
   if (has('loro parque')) return 'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=70';
   if (has('siam park','siam')) return 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=70';
   if (has('masca')) return 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=70';
@@ -780,12 +780,12 @@ function pickImageForEvent({type='visita', title='', location='', description=''
   if (has('puerto de la cruz')) return 'https://commons.wikimedia.org/wiki/Special:FilePath/Puerto%20de%20la%20Cruz%20-%20Playa%20Jard%C3%ADn%20y%20Castillo%20San%20Felipe%20Dec%202017.jpg?width=1280';
   if (has('santa cruz')) return 'https://commons.wikimedia.org/wiki/Special:FilePath/At%20Plaza%20de%20Espa%C3%B1a%2C%20Santa%20Cruz%20de%20Tenerife%202019%20009.jpg?width=1280';
   if (has('los gigantes','acantilado')) return 'https://commons.wikimedia.org/wiki/Special:FilePath/Acantilados%20de%20Los%20Gigantes.jpg?width=1280';
-  if (has('playa','baÃ±o','piscina','costa','mar ','ocÃ©ano','oceano','snorkel')) return 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=70';
-  if (has('vuelo','avion','aviÃ³n','aeropuerto','binter','despegue','aterriz')) return 'https://commons.wikimedia.org/wiki/Special:FilePath/EC-NFA%20Embraer%20E195-E2%20Binter%20VGO.jpg?width=1280';
-  if (has('coche','alquiler','topcar','conduc','carretera','parking','recogida coche','devoluciÃ³n coche','devolucion coche')) return 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=70';
+  if (has('playa','baño','piscina','costa','mar ','océano','oceano','snorkel')) return 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=70';
+  if (has('vuelo','avion','avión','aeropuerto','binter','despegue','aterriz')) return 'https://commons.wikimedia.org/wiki/Special:FilePath/EC-NFA%20Embraer%20E195-E2%20Binter%20VGO.jpg?width=1280';
+  if (has('coche','alquiler','topcar','conduc','carretera','parking','recogida coche','devolución coche','devolucion coche')) return 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=70';
   if (has('comida','cena','almuerzo','restaurante','guachinche','tapas','desayuno','brunch')) return 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=70';
-  if (has('cumple','familia','casa','reuniÃ³n','reunion','visita familiar')) return 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1200&q=70';
-  if (has('sender','camino','ruta','excurs','mirador','montaÃ±a','naturaleza')) return 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=70';
+  if (has('cumple','familia','casa','reunión','reunion','visita familiar')) return 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1200&q=70';
+  if (has('sender','camino','ruta','excurs','mirador','montaña','naturaleza')) return 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=70';
   return pickImageForType(type);
 }
 
@@ -993,7 +993,7 @@ function buildCard(activity, layoutInfo, range) {
   const f = activity.flight || null;
 
   const timeBadge = isFlight
-    ? `${escapeHtml(f.origen.hora)} ${escapeHtml(f.origen.tz)} Ã¢â€ â€™ ${escapeHtml(f.destino.hora)} ${escapeHtml(f.destino.tz)}`
+    ? `${escapeHtml(f.origen.hora)} ${escapeHtml(f.origen.tz)} → ${escapeHtml(f.destino.hora)} ${escapeHtml(f.destino.tz)}`
     : `${escapeHtml(activity.time)} - ${escapeHtml(activity.end)}`;
 
   const frontTitle = escapeHtml(activity.title);
@@ -1042,7 +1042,7 @@ function buildCard(activity, layoutInfo, range) {
               </div>
             </div>`;
 
-  const deleteBtn = (id) => `<span class="card-x-delete" role="button" tabindex="0" data-delete-event="${escapeHtml(id)}" aria-label="Eliminar evento" title="Eliminar evento">Ãƒâ€”</span>`;
+  const deleteBtn = (id) => `<span class="card-x-delete" role="button" tabindex="0" data-delete-event="${escapeHtml(id)}" aria-label="Eliminar evento" title="Eliminar evento">×</span>`;
   const editBtn = (id) => `<span class="card-edit-btn" role="button" tabindex="0" data-edit-event="${escapeHtml(id)}" aria-label="Editar evento" title="Editar evento"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20h4l10.2-10.2a1 1 0 0 0 0-1.4l-2.6-2.6a1 1 0 0 0-1.4 0L4 16v4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12.5 6.5l5 5" stroke="currentColor" stroke-width="1.6"/></svg></span>`;
 
   const frontBody = isFlight ? `
@@ -1092,9 +1092,9 @@ function buildCard(activity, layoutInfo, range) {
   const backContent = isFlight ? `
             <div class="card-back-top">
               <div>
-                <p class="card-back-label">Vuelo confirmado Â· ${escapeHtml(f.numero)}</p>
-                <h3 class="card-back-title">${escapeHtml(f.origen.iata)} Ã¢â€ â€™ ${escapeHtml(f.destino.iata)}</h3>
-                <p class="card-back-time">${escapeHtml(f.origen.hora)} ${escapeHtml(f.origen.tz)} Â· ${escapeHtml(f.destino.hora)} ${escapeHtml(f.destino.tz)} Â· ${escapeHtml(f.duracion)}</p>
+                <p class="card-back-label">Vuelo confirmado · ${escapeHtml(f.numero)}</p>
+                <h3 class="card-back-title">${escapeHtml(f.origen.iata)} → ${escapeHtml(f.destino.iata)}</h3>
+                <p class="card-back-time">${escapeHtml(f.origen.hora)} ${escapeHtml(f.origen.tz)} · ${escapeHtml(f.destino.hora)} ${escapeHtml(f.destino.tz)} · ${escapeHtml(f.duracion)}</p>
               </div>
               <span class="card-back-close" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -1102,7 +1102,7 @@ function buildCard(activity, layoutInfo, range) {
             </div>
             <p class="card-back-desc">${escapeHtml(activity.description)}</p>
             <div class="flight-back-grid">
-              <div><span class="flight-back-k">AerolÃ­nea</span><span class="flight-back-v">${escapeHtml(f.aerolinea)}</span></div>
+              <div><span class="flight-back-k">Aerolínea</span><span class="flight-back-v">${escapeHtml(f.aerolinea)}</span></div>
               <div><span class="flight-back-k">Cabina</span><span class="flight-back-v">${escapeHtml(f.cabina)}</span></div>
               <div><span class="flight-back-k">Origen</span><span class="flight-back-v">${escapeHtml(f.origen.aeropuerto)} (${escapeHtml(f.origen.tz)})</span></div>
               <div><span class="flight-back-k">Destino</span><span class="flight-back-v">${escapeHtml(f.destino.aeropuerto)} (${escapeHtml(f.destino.tz)})</span></div>
@@ -1110,7 +1110,7 @@ function buildCard(activity, layoutInfo, range) {
             <div class="card-back-footer">
               <div class="card-back-meta">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h18M3 12l4-4M3 12l4 4M21 12l-4-4M21 12l-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                <span>Reserva: Gotogate Â· ${escapeHtml(f.aerolinea)}</span>
+                <span>Reserva: Gotogate · ${escapeHtml(f.aerolinea)}</span>
               </div>
               ${activity._customId ? `<button type="button" class="card-delete" data-delete-id="${escapeHtml(activity._customId)}">Eliminar evento</button>` : ''}
             </div>` : `
@@ -1118,7 +1118,7 @@ function buildCard(activity, layoutInfo, range) {
               <div>
                 <p class="card-back-label">${escapeHtml(activity.category)}</p>
                 <h3 class="card-back-title">${escapeHtml(activity.title)}</h3>
-                <p class="card-back-time">${escapeHtml(activity.time)} - ${escapeHtml(activity.end)} Â· ${escapeHtml(duration)}</p>
+                <p class="card-back-time">${escapeHtml(activity.time)} - ${escapeHtml(activity.end)} · ${escapeHtml(duration)}</p>
               </div>
               <span class="card-back-close" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -1202,8 +1202,8 @@ function buildDayPanel(day, index) {
         </div>
         <h3>Sin actividades</h3>
         <p>${activeFilter === 'Todos'
-          ? 'No hay actividades programadas para este dÃ­a.'
-          : `No hay actividades para <strong>${escapeHtml(activeFilter)}</strong> en este dÃ­a con el filtro actual.`}</p>
+          ? 'No hay actividades programadas para este día.'
+          : `No hay actividades para <strong>${escapeHtml(activeFilter)}</strong> en este día con el filtro actual.`}</p>
       </div>`;
   } else {
     cardsHtml = rows.map((group) => {
@@ -1257,12 +1257,12 @@ function renderFlights() {
     return `<article class="flight-card">
       <div class="flight-top">
         <span class="flight-badge">${escapeHtml(String(f.numero||'Vuelo'))}</span>
-        <span class="flight-date">${escapeHtml(day.name)} Â· ${escapeHtml(day.date)}</span>
-        <button type="button" class="card-edit-btn panel-edit-btn" data-panel-edit="${escapeHtml(eventStableId(day.id,a))}" data-day-id="${escapeHtml(day.id)}" aria-label="Editar vuelo" title="Editar">Ã¢Å“Å½</button>
+        <span class="flight-date">${escapeHtml(day.name)} · ${escapeHtml(day.date)}</span>
+        <button type="button" class="card-edit-btn panel-edit-btn" data-panel-edit="${escapeHtml(eventStableId(day.id,a))}" data-day-id="${escapeHtml(day.id)}" aria-label="Editar vuelo" title="Editar">✎</button>
       </div>
       <div class="flight-route">
         <div class="flight-point"><span class="flight-code">${escapeHtml(String(origenCode))}</span><span class="flight-time">${escapeHtml(salida)}</span></div>
-        <div class="flight-arrow" aria-hidden="true">Ã¢â€ â€™</div>
+        <div class="flight-arrow" aria-hidden="true">→</div>
         <div class="flight-point flight-point-right"><span class="flight-code">${escapeHtml(String(destinoCode))}</span><span class="flight-time">${escapeHtml(llegada)}</span></div>
       </div>
       <div class="flight-meta">
@@ -1289,11 +1289,11 @@ function renderCar() {
       <span class="flight-date">Reserva ${escapeHtml(String(safe(c.numero_reserva) || ''))}</span>
     </div>
     <div class="flight-route car-route">
-      <div class="flight-point"><span class="flight-code">${escapeHtml(String(safe(c.vehiculo) || ''))}</span><span class="flight-time">${escapeHtml([safe(c.transmision), safe(c.grupo)].filter(Boolean).join(' Â· '))}</span></div>
+      <div class="flight-point"><span class="flight-code">${escapeHtml(String(safe(c.vehiculo) || ''))}</span><span class="flight-time">${escapeHtml([safe(c.transmision), safe(c.grupo)].filter(Boolean).join(' · '))}</span></div>
     </div>
     <div class="flight-meta car-meta">
       <span class="flight-meta-item"><strong>Recogida</strong> ${escapeHtml(recogidaTxt)}</span>
-      <span class="flight-meta-item"><strong>DevoluciÃ³n</strong> ${escapeHtml(devolucionTxt)}</span>
+      <span class="flight-meta-item"><strong>Devolución</strong> ${escapeHtml(devolucionTxt)}</span>
       <span class="flight-meta-item">${escapeHtml(String(safe(recogida.oficina) || ''))}</span>
     </div>
   </article>`;
@@ -1311,7 +1311,7 @@ function renderNotes() {
     <li class="note-item">
       <button type="button" class="note-btn" data-note-id="${escapeHtml(n.id)}">
         <span class="note-text">${escapeHtml(n.text || '')}</span>
-        <span class="note-cta">AÃ±adir</span>
+        <span class="note-cta">Añadir</span>
       </button>
     </li>`).join('');
 }
@@ -1345,7 +1345,7 @@ function render() {
         e.stopPropagation();
         const id = deleteX.getAttribute('data-delete-event');
         const title = card.querySelector('.card-title')?.textContent?.trim() || 'este evento';
-        if (!confirm(`Â¿Eliminar "${title}"?`)) return;
+        if (!confirm(`¿Eliminar "${title}"?`)) return;
         markEventDeleted(id);
         const remaining = loadCustomEvents().filter((evt) => evt.id !== id);
         saveCustomEvents(remaining);
@@ -1371,7 +1371,7 @@ function render() {
         e.stopPropagation();
         const id = deleteBtn.getAttribute('data-delete-id');
         const title = card.querySelector('.card-title')?.textContent?.trim() || 'este evento';
-        if (!confirm(`Â¿Eliminar "${title}"?`)) return;
+        if (!confirm(`¿Eliminar "${title}"?`)) return;
         markEventDeleted(id);
         const remaining = loadCustomEvents().filter((evt) => evt.id !== id);
         saveCustomEvents(remaining);
@@ -1432,7 +1432,7 @@ function renderWeather(day) {
         <div class="weather-metrics">
           <span class="weather-pill"><strong>${escapeHtml(w.temp)}</strong> temp.</span>
           <span class="weather-pill"><strong>${escapeHtml(w.wind)}</strong> viento</span>
-          <span class="weather-pill weather-pill-muted">PrevisiÃ³n orientativa</span>
+          <span class="weather-pill weather-pill-muted">Previsión orientativa</span>
         </div>
       </div>
     `;
@@ -1445,7 +1445,7 @@ function renderWeather(day) {
       alertSlot.innerHTML = `
         <div class="day-alert day-alert-${escapeHtml(day.carAlert.type || 'warning')}" id="${alertId}">
           <span class="day-alert-text">${escapeHtml(day.carAlert.text)}</span>
-          <button type="button" class="day-alert-toggle" data-alert-toggle="${alertId}" aria-expanded="false">Leer mÃ¡s</button>
+          <button type="button" class="day-alert-toggle" data-alert-toggle="${alertId}" aria-expanded="false">Leer más</button>
         </div>`;
       alertSlot.style.display = '';
       const btn = alertSlot.querySelector('[data-alert-toggle]');
@@ -1454,7 +1454,7 @@ function renderWeather(day) {
         btn.addEventListener('click', () => {
           const expanded = box.classList.toggle('is-expanded');
           btn.setAttribute('aria-expanded', String(expanded));
-          btn.textContent = expanded ? 'Leer menos' : 'Leer mÃ¡s';
+          btn.textContent = expanded ? 'Leer menos' : 'Leer más';
         });
       }
     } else {
@@ -1480,7 +1480,7 @@ function updateUI() {
   const agendaDayEl = document.getElementById('agendaDay');
   if (agendaDayEl) {
     const dayNum = (day.date || '').split(' ')[0] || (day.name || '').split(' ').pop() || '';
-    agendaDayEl.textContent = `DÃ­a ${dayNum}`;
+    agendaDayEl.textContent = `Día ${dayNum}`;
   }
 
   const acc = document.getElementById('dayAccommodation');
@@ -1691,7 +1691,7 @@ function openModal() {
   modal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
   const titleEl = modal.querySelector('#modalTitle');
-  if (titleEl) titleEl.textContent = 'AÃ±adir evento';
+  if (titleEl) titleEl.textContent = 'Añadir evento';
   const submitBtn = modal.querySelector('#eventSubmitBtn, button[type="submit"], .event-submit');
   if (submitBtn) { const lbl = submitBtn.querySelector('.btn-label'); if (lbl) lbl.textContent = 'Guardar evento'; else submitBtn.textContent = 'Guardar evento'; }
 
@@ -1723,7 +1723,7 @@ function openModalForNote(note) {
   document.getElementById('eventPeople').value = '';
 
   // Guess day from text
-  const dayMatch = text.match(/D[iÃ­]a\s*(\d+)/i);
+  const dayMatch = text.match(/D[ií]a\s*(\d+)/i);
   if (dayMatch) {
     const found = WEEK.find(d => d.name.includes(dayMatch[1]) || d.date.startsWith(dayMatch[1] + ' '));
     if (found) document.getElementById('eventDay').value = found.id;
@@ -1738,7 +1738,7 @@ function openModalForNote(note) {
     document.getElementById('eventEnd').value = `${endH}:${m}`;
   }
   const err = document.getElementById('formError');
-  if (err) err.textContent = 'Revisa los datos, guarda como evento y se quitarÃ¡ de pendientes.';
+  if (err) err.textContent = 'Revisa los datos, guarda como evento y se quitará de pendientes.';
 }
 
 
@@ -1779,7 +1779,7 @@ function closeModal() {
   const err = document.getElementById('formError');
   if (err) err.textContent = '';
   const titleEl = modal.querySelector('#modalTitle');
-  if (titleEl) titleEl.textContent = 'AÃ±adir evento';
+  if (titleEl) titleEl.textContent = 'Añadir evento';
   const submitBtn = modal.querySelector('#eventSubmitBtn, button[type="submit"], .event-submit');
   if (submitBtn) { const lbl = submitBtn.querySelector('.btn-label'); if (lbl) lbl.textContent = 'Guardar evento'; else submitBtn.textContent = 'Guardar evento'; }
   editingEventId = null;
@@ -1809,8 +1809,8 @@ function normalizePeople(input) {
     'cristina': 'Cristina',
     'miguel': 'Miguel',
     'carmen': 'Carmen',
-    'niÃ±os': 'NiÃ±os',
-    'ninos': 'NiÃ±os',
+    'niños': 'Niños',
+    'ninos': 'Niños',
     'gonzalo': 'Gonzalo',
     'jorge': 'Jorge',
     'cris': 'Cris'
@@ -1882,7 +1882,7 @@ function setupModal() {
     const safeEnd = endVal === '00:00' ? '24:00' : endVal;
     const finalEndMin = timeToMinutes(safeEnd);
     if (finalEndMin > maxAllowed) {
-      err.textContent = 'La hora de fin debe ser como mÃ¡ximo 24:00.';
+      err.textContent = 'La hora de fin debe ser como máximo 24:00.';
       return;
     }
 
@@ -1906,7 +1906,7 @@ function setupModal() {
           people,
           peopleLabel,
           image: imageUrl || pickImageForEvent({type, title, location, description}),
-          description: description || 'Sin descripciÃ³n.'
+          description: description || 'Sin descripción.'
         };
         const custom = loadCustomEvents();
         const idx = custom.findIndex(ev => ev.id === editingEventId);
@@ -1950,7 +1950,7 @@ function setupModal() {
         people,
         peopleLabel,
         image: imageUrl || pickImageForEvent({type, title, location, description}),
-        description: description || 'Sin descripciÃ³n.'
+        description: description || 'Sin descripción.'
       };
 
       // Save locally first so it never disappears
@@ -1997,12 +1997,12 @@ function setupModal() {
           if (!isDragging) { try{render();}catch(e){} try{renderFlights();}catch(e){} try{renderCar();}catch(e){} }
         }
       } catch(syncErr) {
-        console.warn('No se pudo sincronizar el evento ahora, se quedÃ³ guardado localmente', syncErr);
+        console.warn('No se pudo sincronizar el evento ahora, se quedó guardado localmente', syncErr);
       }
     } catch (err2) {
       console.error('Error guardando evento', err2);
       const errEl = document.getElementById('formError');
-      if (errEl) errEl.textContent = 'No se pudo guardar. Revisa los datos e intÃ©ntalo de nuevo.';
+      if (errEl) errEl.textContent = 'No se pudo guardar. Revisa los datos e inténtalo de nuevo.';
     } finally {
       savingEvent = false;
       const sb = document.getElementById('eventSubmitBtn');
@@ -2015,18 +2015,18 @@ function setupModal() {
 const PACK_KEY = 'tenerife-pack-v1';
 const PACK_PEOPLE = ['Miguel', 'Carmen', 'Jorge', 'Gonzalo', 'Cristina', 'Cris', 'Yago', 'Miguel P'];
 const DEFAULT_PACK_ITEMS = [
-  { id:'p-doc', label:'DNI / documentaciÃ³n', qty:1, checked:false },
+  { id:'p-doc', label:'DNI / documentación', qty:1, checked:false },
   { id:'p-tarjetas', label:'Tarjetas / dinero', qty:1, checked:false },
-  { id:'p-movil', label:'MÃ³vil + cargador', qty:1, checked:false },
+  { id:'p-movil', label:'Móvil + cargador', qty:1, checked:false },
   { id:'p-neceser', label:'Neceser', qty:1, checked:false },
   { id:'p-gafas', label:'Gafas de sol', qty:1, checked:false },
-  { id:'p-bano', label:'BaÃ±ador / toalla playa', qty:1, checked:false },
-  { id:'p-zapas', label:'Zapatillas cÃ³modas', qty:1, checked:false },
+  { id:'p-bano', label:'Bañador / toalla playa', qty:1, checked:false },
+  { id:'p-zapas', label:'Zapatillas cómodas', qty:1, checked:false },
   { id:'p-abrigo', label:'Abrigo ligero / cortavientos', qty:1, checked:false },
   { id:'p-protector', label:'Protector solar', qty:1, checked:false }
 ];
 const DEFAULT_ROPA_GROUP = {
-  id:'g-ropa', label:'Ropa cÃ³moda para 8 dÃ­as', type:'group', collapsed:false,
+  id:'g-ropa', label:'Ropa cómoda para 8 días', type:'group', collapsed:false,
   items:[
     { id:'r-calz', label:'calzoncillos / bragas', qty:8, checked:false },
     { id:'r-calc', label:'calcetines', qty:8, checked:false },
@@ -2115,9 +2115,9 @@ function renderPack() {
       </label>
       <span class="pack-label">${escapeHtml(item.label)}</span>
       <div class="pack-qty-wrap">
-        <button type="button" class="pack-qty-btn" data-pack-qty-minus="${escapeHtml(item.id)}" data-group-id="${escapeHtml(groupId||'')}" aria-label="Menos">Ã¢Ë†â€™</button>
+        <button type="button" class="pack-qty-btn" data-pack-qty-minus="${escapeHtml(item.id)}" data-group-id="${escapeHtml(groupId||'')}" aria-label="Menos">−</button>
         <span class="pack-qty" data-pack-qty="${escapeHtml(item.id)}" data-group-id="${escapeHtml(groupId||'')}">${Number(item.qty)||1}</span>
-        <button type="button" class="pack-qty-btn" data-pack-qty-plus="${escapeHtml(item.id)}" data-group-id="${escapeHtml(groupId||'')}" aria-label="MÃ¡s">+</button>
+        <button type="button" class="pack-qty-btn" data-pack-qty-plus="${escapeHtml(item.id)}" data-group-id="${escapeHtml(groupId||'')}" aria-label="Más">+</button>
       </div>
       <button type="button" class="pack-delete" data-pack-delete="${escapeHtml(item.id)}" data-group-id="${escapeHtml(groupId||'')}" aria-label="Eliminar" title="Eliminar">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M7 7l1 12h8l1-12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10 11v5M14 11v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -2129,7 +2129,7 @@ function renderPack() {
       <button type="button" class="pack-group-toggle" data-pack-toggle-group="${escapeHtml(g.id)}">
         <span class="pack-group-title">${escapeHtml(g.label)}</span>
         <span class="pack-group-meta">${(g.items||[]).filter(i=>i.checked).length}/${(g.items||[]).length}</span>
-        <span class="pack-group-caret">${g.collapsed ? 'Ã¢â€“Â¸' : 'Ã¢â€“Â¾'}</span>
+        <span class="pack-group-caret">${g.collapsed ? '▸' : '▾'}</span>
       </button>
       <ul class="pack-sublist" ${g.collapsed ? 'hidden' : ''}>
         ${(g.items||[]).map(i => renderItem(i, g.id)).join('')}
@@ -2192,7 +2192,7 @@ function setupPackModal() {
       const id = del.getAttribute('data-pack-delete');
       const gid = del.getAttribute('data-group-id') || '';
       const name = del.closest('.pack-item')?.querySelector('.pack-label')?.textContent?.trim() || 'este elemento';
-      if (!confirm(`Â¿Eliminar "${name}" de la maleta?`)) return;
+      if (!confirm(`¿Eliminar "${name}" de la maleta?`)) return;
       mutate((data) => {
         if (gid) { const g=(data.groups||[]).find(x=>x.id===gid); if(g) g.items=(g.items||[]).filter(i=>i.id!==id); }
         else { data.items = (data.items||[]).filter(i=>i.id!==id); }
@@ -2351,5 +2351,3 @@ document.addEventListener('click', (e) => {
     if (act && window.__openEditModal) { window.__openEditModal(day.id, act); return; }
   }
 });
-
-
