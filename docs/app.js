@@ -2047,9 +2047,9 @@ function isPackDataValid(data) {
   if (!Array.isArray(data.items) || !Array.isArray(data.groups)) return false;
   const ropa = data.groups.find(g => g && (g.id === 'g-ropa' || String(g.label||'').toLowerCase().includes('ropa c')));
   if (!ropa || !Array.isArray(ropa.items) || ropa.items.length < 8) return false;
-  // default expects 17 base items + 8 ropa group items = 25
+  // default expects 9 base items + 8 ropa group items = 17
   const total = data.items.length + data.groups.reduce((n,g)=>n + ((g.items||[]).length), 0);
-  if (total < 25) return false;
+  if (total < 10) return false;
   return true;
 }
 function loadPackAll() {
@@ -2307,7 +2307,7 @@ document.addEventListener('DOMContentLoaded', () => {
   try { setupPackModal(); } catch(e) { console.error(e); }
   try { setupSwipe(); } catch(e) { console.error(e); }
   try { startSharedSync(); } catch(e) { console.error(e); }
-  try { console.log('Tenerife app v102');
+  try { console.log('Tenerife app v103');
 try {
   const packMig = 'tenerife-pack-migrated-v101';
   if (!localStorage.getItem(packMig)) {
