@@ -92,8 +92,8 @@ const WEEK = [
         }
       },
             {
-        time: '15:00',
-        end: '15:30',
+        time: '18:30',
+        end: '19:30',
         category: 'Coche',
         type: 'coche',
         title: 'Recogida coche · Toyota Aygo X-Cross',
@@ -101,7 +101,7 @@ const WEEK = [
         people: ['Gonzalo'],
         peopleLabel: 'Titular: Gonzalo Miguel Blanco López (DNI 07448869C)',
         image: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=70',
-        description: 'Recogida coche de alquiler en TFN. Toyota Aygo X-Cross o similar (Grupo A, Manual). Reserva confirmada. Recogida: 28/12/2026 15:00. Devolución: 04/01/2027 15:00 (TFN). Duración: 7 días. Precio total: 360,16 € (IGIC incluido). Titular: Gonzalo Miguel Blanco López (29/09/1960).'
+        description: 'Recogida coche de alquiler en TFN. Toyota Aygo X-Cross o similar (Grupo A, Manual). Reserva confirmada. Hora reserva: 28/12/2026 15:00; recogida real tras llegada del vuelo (18:30 WET). Devolución: 04/01/2027 15:00 (TFN). Duración: 7 días. Precio total: 360,16 € (IGIC incluido). Titular: Gonzalo Miguel Blanco López (29/09/1960).'
       }
     ]
   },
@@ -2316,7 +2316,7 @@ document.addEventListener('DOMContentLoaded', () => {
   try { setupPackModal(); } catch(e) { console.error(e); }
   try { setupSwipe(); } catch(e) { console.error(e); }
   try { startSharedSync(); } catch(e) { console.error(e); }
-  try { console.log('Tenerife app v107 (vite)');
+  try { console.log('Tenerife app v108 (vite)');
 try {
   const packMig = 'tenerife-pack-migrated-v101';
   if (!localStorage.getItem(packMig)) {
