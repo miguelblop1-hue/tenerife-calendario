@@ -2088,12 +2088,17 @@ function renderPack() {
   const prog = document.getElementById('packProgress');
   if (!list) return;
   const data = getPackForPerson(currentPackPerson);
-  // guarantee ropa group is present in rendered data
+  // guarantee ropa group is present in rendered data (always first)
   data.items = Array.isArray(data.items) ? data.items : [];
   data.groups = Array.isArray(data.groups) ? data.groups : [];
-  if (!data.groups.some(g => g && (g.id === 'g-ropa' || (g.label||'').toLowerCase().includes('ropa c')))) {
-    data.groups.unshift(JSON.parse(JSON.stringify(DEFAULT_ROPA_GROUP)));
+  let ropa = data.groups.find(g => g && (g.id === 'g-ropa' || String(g.label||'').toLowerCase().includes('ropa c')));
+  if (!ropa) {
+    ropa = JSON.parse(JSON.stringify(DEFAULT_ROPA_GROUP));
+    data.groups.unshift(ropa);
     setPackForPerson(currentPackPerson, data);
+  } else {
+    // ensure it's first
+    data.groups = [ropa, ...data.groups.filter(g => g !== ropa)];
   }
   if (personSel && personSel.options.length === 0) {
     personSel.innerHTML = PACK_PEOPLE.map(p=>`<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
@@ -2294,7 +2299,7 @@ document.addEventListener('DOMContentLoaded', () => {
   try { setupPackModal(); } catch(e) { console.error(e); }
   try { setupSwipe(); } catch(e) { console.error(e); }
   try { startSharedSync(); } catch(e) { console.error(e); }
-  try { console.log('Tenerife app v82');
+  try { console.log('Tenerife app v92');
 registerServiceWorker(); } catch(e) { console.error(e); }
 });
 
