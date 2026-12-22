@@ -1188,10 +1188,14 @@ function buildDayPanel(day, index) {
   });
   // safety: never lose events
   const rowCount = rows.reduce((n,g)=>n+g.length,0);
-  if (rowCount !== visible.length) {
+  const renderedIds = new Set();
+  rows.forEach(g => g.forEach(a => renderedIds.add(eventStableId(day.id,a))));
+  const missing = sorted.filter(a => !renderedIds.has(eventStableId(day.id,a)));
+  if (rowCount !== visible.length || missing.length) {
+    // fallback: render all as single rows in time order (never hide events)
     const seen = new Set();
     const flat = [];
-    sorted.forEach(a => { const k = a._stableId || eventStableId(day.id,a); if (seen.has(k)) return; seen.add(k); flat.push([a]); });
+    sorted.forEach(a => { const k = eventStableId(day.id,a); if (seen.has(k)) return; seen.add(k); flat.push([a]); });
     rows.length = 0; flat.forEach(r => rows.push(r));
   }
 
@@ -2309,7 +2313,7 @@ document.addEventListener('DOMContentLoaded', () => {
   try { setupPackModal(); } catch(e) { console.error(e); }
   try { setupSwipe(); } catch(e) { console.error(e); }
   try { startSharedSync(); } catch(e) { console.error(e); }
-  try { console.log('Tenerife app v104 (vite)');
+  try { console.log('Tenerife app v105 (vite)');
 try {
   const packMig = 'tenerife-pack-migrated-v101';
   if (!localStorage.getItem(packMig)) {
