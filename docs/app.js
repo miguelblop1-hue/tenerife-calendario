@@ -2042,6 +2042,16 @@ const DEFAULT_ROPA_GROUP = {
 function defaultPackForPerson() {
   return { items: DEFAULT_PACK_ITEMS.map(x=>({...x})), groups: [JSON.parse(JSON.stringify(DEFAULT_ROPA_GROUP))] };
 }
+function isPackDataValid(data) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return false;
+  if (!Array.isArray(data.items) || !Array.isArray(data.groups)) return false;
+  const ropa = data.groups.find(g => g && (g.id === 'g-ropa' || String(g.label||'').toLowerCase().includes('ropa c')));
+  if (!ropa || !Array.isArray(ropa.items) || ropa.items.length < 8) return false;
+  // default expects 17 base items + 8 ropa group items = 25
+  const total = data.items.length + data.groups.reduce((n,g)=>n + ((g.items||[]).length), 0);
+  if (total < 25) return false;
+  return true;
+}
 function loadPackAll() {
   try { const raw = localStorage.getItem(PACK_KEY); const obj = raw ? JSON.parse(raw) : {}; return obj && typeof obj === 'object' ? obj : {}; } catch { return {}; }
 }
@@ -2050,23 +2060,12 @@ function getPackForPerson(name) {
   const all = loadPackAll();
   let data = all[name];
 
-  // old/missing shape -> reset to default (keeps it simple and consistent)
-  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+  // old/missing/broken shape -> reset to default
+  if (!isPackDataValid(data)) {
     data = defaultPackForPerson();
     all[name] = data;
     savePackAll(all);
     return data;
-  }
-
-  data.items = Array.isArray(data.items) ? data.items : [];
-  data.groups = Array.isArray(data.groups) ? data.groups : [];
-
-  // If old flat list with no groups at all, reset to default so ropa group is visible
-  const hasRopa = data.groups.some(g => g && (g.id === 'g-ropa' || String(g.label||'').toLowerCase().includes('ropa c')));
-  if (!hasRopa) {
-    data = defaultPackForPerson();
-    all[name] = data;
-    savePackAll(all);
   }
   return data;
 }
@@ -2090,23 +2089,18 @@ function renderPack() {
   const prog = document.getElementById('packProgress');
   if (!list) return;
   let data = getPackForPerson(currentPackPerson);
-  // guarantee ropa group is present in rendered data (always first)
-  if (!data || typeof data !== 'object') data = defaultPackForPerson();
-  data.items = Array.isArray(data.items) ? data.items : [];
-  data.groups = Array.isArray(data.groups) ? data.groups : [];
+  // guarantee valid pack data
+  if (!isPackDataValid(data)) {
+    data = defaultPackForPerson();
+    const all = loadPackAll(); all[currentPackPerson] = data; savePackAll(all);
+  }
   let ropa = data.groups.find(g => g && (g.id === 'g-ropa' || String(g.label||'').toLowerCase().includes('ropa c')));
   if (!ropa) {
-    // hard reset to default for this person
     data = defaultPackForPerson();
     const all = loadPackAll(); all[currentPackPerson] = data; savePackAll(all);
     ropa = data.groups[0];
-  } else {
-    if (!Array.isArray(ropa.items) || ropa.items.length === 0) {
-      const fresh = JSON.parse(JSON.stringify(DEFAULT_ROPA_GROUP));
-      ropa.items = fresh.items;
-    }
-    data.groups = [ropa, ...data.groups.filter(g => g !== ropa)];
   }
+  data.groups = [ropa, ...data.groups.filter(g => g !== ropa)];
   if (personSel && personSel.options.length === 0) {
     personSel.innerHTML = PACK_PEOPLE.map(p=>`<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
   }
@@ -2313,9 +2307,9 @@ document.addEventListener('DOMContentLoaded', () => {
   try { setupPackModal(); } catch(e) { console.error(e); }
   try { setupSwipe(); } catch(e) { console.error(e); }
   try { startSharedSync(); } catch(e) { console.error(e); }
-  try { console.log('Tenerife app v97');
+  try { console.log('Tenerife app v98');
 try {
-  const packMig = 'tenerife-pack-migrated-v97';
+  const packMig = 'tenerife-pack-migrated-v98';
   if (!localStorage.getItem(packMig)) {
     localStorage.setItem(PACK_KEY, JSON.stringify({}));
     localStorage.setItem(packMig, '1');
