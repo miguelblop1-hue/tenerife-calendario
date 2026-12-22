@@ -55,7 +55,7 @@ const WEEK = [
     short: 'Lun',
     name: 'Lunes 28',
     date: '28 dic',
-    accommodation: 'Alojamiento: Casas de Juan Carlos y de Cristóbal.\nCONFIRMAR Y RESERVAR FECHA PLATANERAS.\nLlamar a TopCar para cambiar hora de recogida.',
+        accommodation: 'Alojamiento: Casas de Juan Carlos y de Cristóbal.\nCONFIRMAR Y RESERVAR FECHA PLATANERAS.',
     weather: { icon: 'partly-cloudy', label: 'Nubes y claros', temp: '17–21°C', wind: '18 km/h NE', note: 'Tarde suave en Santa Cruz/La Laguna' },
     activities: [
       {
@@ -91,17 +91,17 @@ const WEEK = [
           destino: { ciudad: 'Tenerife', aeropuerto: 'Tenerife Norte Aeropuerto', iata: 'TFN', hora: '18:30', tz: 'WET', tzName: 'Atlantic/Canary' }
         }
       },
-      {
-        time: '18:30',
-        end: '19:30',
+            {
+        time: '15:00',
+        end: '15:30',
         category: 'Coche',
         type: 'coche',
-        title: 'Recogida coche · TopCar',
-        location: 'Tenerife Norte - Aeropuerto Los Rodeos (TFN)',
-        people: ['Todos'],
-        peopleLabel: 'Titular: Miguel Blanco López',
+        title: 'Recogida coche · Toyota Aygo X-Cross',
+        location: 'Tenerife Norte - Aeropuerto Los Rodeos (TFN), La Laguna 38297',
+        people: ['Gonzalo'],
+        peopleLabel: 'Titular: Gonzalo Miguel Blanco López (DNI 07448869C)',
         image: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=70',
-        description: 'Recogida de coche en TopCar (reserva 3747306). KIA RIO o similar · Manual · Grupo B. Extras: 2 asientos infantiles (9-18 kg). Horario oficina: 07:00–23:00. Hora en reserva: 15:00 WET; recogida real tras llegada del vuelo (18:30 WET). Avisar a TopCar.'
+        description: 'Recogida coche de alquiler en TFN. Toyota Aygo X-Cross o similar (Grupo A, Manual). Reserva confirmada. Recogida: 28/12/2026 15:00. Devolución: 04/01/2027 15:00 (TFN). Duración: 7 días. Precio total: 360,16 € (IGIC incluido). Titular: Gonzalo Miguel Blanco López (29/09/1960).'
       }
     ]
   },
@@ -390,17 +390,17 @@ const WEEK = [
         image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=70',
         description: 'Salida con margen hacia Tenerife Norte para devolver el coche y tomar el vuelo de vuelta.'
       },
-      {
-        time: '13:30',
-        end: '14:30',
+            {
+        time: '15:00',
+        end: '15:30',
         category: 'Coche',
         type: 'coche',
-        title: 'Devolución coche · TopCar (recomendado)',
-        location: 'Tenerife Norte - Aeropuerto Los Rodeos (TFN)',
-        people: ['Todos'],
-        peopleLabel: 'Titular: Miguel Blanco López',
-        image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=70',
-        description: 'Devolución recomendada antes del vuelo. Reserva 3747306 (TopCar). Hora reservada en contrato: 15:00 WET, pero el vuelo sale a las 15:45 WET: margen muy justo. Mejor devolver entre 13:30–14:00 WET.'
+        title: 'Devolución coche · Toyota Aygo X-Cross',
+        location: 'Tenerife Norte - Aeropuerto Los Rodeos (TFN), La Laguna 38297',
+        people: ['Gonzalo'],
+        peopleLabel: 'Titular: Gonzalo Miguel Blanco López (DNI 07448869C)',
+        image: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=70',
+        description: 'Devolución coche de alquiler en TFN. Toyota Aygo X-Cross o similar (Grupo A, Manual). Hora de devolución reserva: 04/01/2027 15:00. Vuelo sale 15:45: margen justo, llegar con antelación.'
       },
       {
         time: '15:45',
@@ -443,39 +443,41 @@ const FILTERS = ['Todos', 'Cristina', 'Miguel', 'Carmen', 'Niños', 'Gonzalo', '
 let activeFilter = 'Todos';
 
 const CAR_RENTAL = {
-  id: 'coche-topcar-3747306',
-  compania: 'TopCar',
+  id: 'coche-tenerife-norte',
+  compania: 'Alquiler coche (reserva confirmada)',
   estado: 'Reserva confirmada',
-  numero_reserva: '3747306',
-  titular: 'Miguel Blanco López',
-  vehiculo: 'KIA RIO o similar',
+  numero_reserva: '',
+  titular: 'Gonzalo Miguel Blanco López',
+  dni: '07448869C',
+  fecha_nacimiento: '29/09/1960',
+  vehiculo: 'Toyota Aygo X-Cross o similar',
   transmision: 'Manual',
-  grupo: 'Grupo B',
-  precio_total: 389.66,
+  grupo: 'Grupo A',
+  precio_total: 360.16,
   moneda: 'EUR',
   impuestos: 'IGIC incluido',
-  extras: [{ nombre: 'Asiento infantil (9-18kg)', cantidad: 2 }],
+  extras: [],
   recogida: {
     fecha: '2026-12-28',
     hora_local: '15:00',
     tz: 'WET',
-    oficina: 'Tenerife Norte - Aeropuerto Los Rodeos',
-    direccion: 'Aeropuerto de Tenerife Norte, Los Rodeos, La Laguna, 38297 - Santa Cruz de Tenerife',
-    horario_oficina: 'Horario continuo de 07:00 a 23:00'
+    oficina: 'Tenerife Norte - Aeropuerto Los Rodeos (TFN)',
+    direccion: 'Aeropuerto de Tenerife Norte – Los Rodeos, La Laguna, 38297 - Santa Cruz de Tenerife',
+    horario_oficina: ''
   },
   devolucion: {
     fecha: '2027-01-04',
     hora_local: '15:00',
     tz: 'WET',
-    oficina: 'Tenerife Norte - Aeropuerto Los Rodeos',
-    direccion: 'Aeropuerto de Tenerife Norte, Los Rodeos, La Laguna, 38297 - Santa Cruz de Tenerife',
-    horario_oficina: 'Horario continuo de 07:00 a 23:00'
+    oficina: 'Tenerife Norte - Aeropuerto Los Rodeos (TFN)',
+    direccion: 'Aeropuerto de Tenerife Norte – Los Rodeos, La Laguna, 38297 - Santa Cruz de Tenerife',
+    horario_oficina: ''
   },
   checkin_online: {
-    url: 'https://top-car-hire.com/checkin-online/es?utm_source=tc_systems&utm_medium=email&utm_campaign=reserva_aceptada&utm_content=cta',
+    url: '',
     campos_formulario: {
-      numero_reserva: '3747306',
-      apellidos: 'Blanco LÓPEZ',
+      numero_reserva: '',
+      apellidos: '',
       oficina: 'Tenerife Norte - Aeropuerto Los Rodeos'
     }
   }
@@ -1292,12 +1294,13 @@ function renderCar() {
   grid.innerHTML = `<article class="flight-card car-card">
     <div class="flight-top">
       <span class="flight-badge">${escapeHtml(String(safe(c.compania) || 'Coche'))}</span>
-      <span class="flight-date">Reserva ${escapeHtml(String(safe(c.numero_reserva) || ''))}</span>
+      <span class="flight-date">${escapeHtml(String(safe(c.numero_reserva) ? 'Reserva ' + safe(c.numero_reserva) : (safe(c.estado) || 'Reserva')))}</span>
     </div>
     <div class="flight-route car-route">
       <div class="flight-point"><span class="flight-code">${escapeHtml(String(safe(c.vehiculo) || ''))}</span><span class="flight-time">${escapeHtml([safe(c.transmision), safe(c.grupo)].filter(Boolean).join(' · '))}</span></div>
     </div>
     <div class="flight-meta car-meta">
+      <span class="flight-meta-item"><strong>Titular</strong> ${escapeHtml(String(safe(c.titular) || ''))}</span>
       <span class="flight-meta-item"><strong>Recogida</strong> ${escapeHtml(recogidaTxt)}</span>
       <span class="flight-meta-item"><strong>Devolución</strong> ${escapeHtml(devolucionTxt)}</span>
       <span class="flight-meta-item">${escapeHtml(String(safe(recogida.oficina) || ''))}</span>
@@ -2313,7 +2316,7 @@ document.addEventListener('DOMContentLoaded', () => {
   try { setupPackModal(); } catch(e) { console.error(e); }
   try { setupSwipe(); } catch(e) { console.error(e); }
   try { startSharedSync(); } catch(e) { console.error(e); }
-  try { console.log('Tenerife app v106 (vite)');
+  try { console.log('Tenerife app v107 (vite)');
 try {
   const packMig = 'tenerife-pack-migrated-v101';
   if (!localStorage.getItem(packMig)) {
