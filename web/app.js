@@ -1447,17 +1447,71 @@ function weatherIcon(kind) {
   return icons[kind] || icons.sun;
 }
 
+function weatherCodeToIcon(code) {
+  if (code === 0) return { icon:'sun', label:'Despejado' };
+  if (code <= 2) return { icon:'partly-cloudy', label:'Nubes y claros' };
+  if (code === 3) return { icon:'cloudy', label:'Nublado' };
+  if (code >= 45 && code <= 48) return { icon:'cloudy', label:'Niebla' };
+  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return { icon:'rain', label:'Lluvia' };
+  if ((code >= 71 && code <= 77) || (code >= 85 && code <= 86)) return { icon:'cloudy', label:'Nieve' };
+  if (code >= 95) return { icon:'storm', label:'Tormenta' };
+  return { icon:'partly-cloudy', label:'Variable' };
+}
+function windDirText(deg) {
+  const dirs = ['N','NE','E','SE','S','SO','O','NO'];
+  return dirs[Math.round(((deg % 360) / 45)) % 8];
+}
+async function fetchLiveWeather() {
+  try {
+    const start = '2026-12-28';
+    const end = '2027-01-04';
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=28.4682&longitude=-16.2546&daily=weather_code,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_direction_10m_dominant&timezone=Atlantic%2FCanary&start_date=${start}&end_date=${end}`;
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error('weather ' + res.status);
+    const data = await res.json();
+    const days = data && data.daily;
+    if (!days || !Array.isArray(days.time)) return false;
+    const byDate = {};
+    days.time.forEach((date, i) => {
+      byDate[date] = {
+        code: days.weather_code?.[i],
+        tmax: days.temperature_2m_max?.[i],
+        tmin: days.temperature_2m_min?.[i],
+        wind: days.wind_speed_10m_max?.[i],
+        windDir: days.wind_direction_10m_dominant?.[i]
+      };
+    });
+    const dateByDayId = { 'dia-28':'2026-12-28','dia-29':'2026-12-29','dia-30':'2026-12-30','dia-31':'2026-12-31','dia-1':'2027-01-01','dia-2':'2027-01-02','dia-3':'2027-01-03','dia-4':'2027-01-04' };
+    let changed = false;
+    WEEK.forEach(day => {
+      const d = byDate[dateByDayId[day.id]];
+      if (!d || d.tmax == null || d.tmin == null) return;
+      const mapped = weatherCodeToIcon(Number(d.code));
+      const tmin = Math.round(d.tmin);
+      const tmax = Math.round(d.tmax);
+      const wind = Math.round(Number(d.wind) || 0);
+      const dir = windDirText(Number(d.windDir) || 0);
+      day.weather = { ...day.weather, icon: mapped.icon, label: mapped.label, temp: `${tmin}–${tmax}°C`, wind: `${wind} km/h ${dir}` };
+      changed = true;
+    });
+    if (changed) renderWeather(WEEK[currentIndex] || WEEK[0]);
+    return changed;
+  } catch (e) {
+    console.warn('No se pudo actualizar el tiempo', e);
+    return false;
+  }
+}
+
 function renderWeather(day) {
   const el = document.getElementById('weatherStrip');
   if (!el) return;
   const w = day.weather;
-  if (!w) { el.innerHTML = ''; el.style.display = 'none'; } else {
-    el.style.display = '';
-    el.innerHTML = `
+  el.className = `weather-strip weather-${w.icon || 'sun'}`;
+  el.innerHTML = `
       <div class="weather-row">
         <div class="weather-main">
           <span class="weather-icon">${weatherIcon(w.icon)}</span>
-          <div>
+          <div class="weather-copy">
             <p class="weather-label">${escapeHtml(w.label)}</p>
             <p class="weather-note">${escapeHtml(w.note || '')}</p>
           </div>
@@ -1465,36 +1519,8 @@ function renderWeather(day) {
         <div class="weather-metrics">
           <span class="weather-pill"><strong>${escapeHtml(w.temp)}</strong> temp.</span>
           <span class="weather-pill"><strong>${escapeHtml(w.wind)}</strong> viento</span>
-          <span class="weather-pill weather-pill-muted">Previsión orientativa</span>
         </div>
-      </div>
-    `;
-  }
-
-  const alertSlot = document.getElementById('dayAlertSlot');
-  if (alertSlot) {
-    if (day.carAlert) {
-      const alertId = 'alert-' + (day.id || 'day');
-      alertSlot.innerHTML = `
-        <div class="day-alert day-alert-${escapeHtml(day.carAlert.type || 'warning')}" id="${alertId}">
-          <span class="day-alert-text">${escapeHtml(day.carAlert.text)}</span>
-          <button type="button" class="day-alert-toggle" data-alert-toggle="${alertId}" aria-expanded="false">Leer más</button>
-        </div>`;
-      alertSlot.style.display = '';
-      const btn = alertSlot.querySelector('[data-alert-toggle]');
-      const box = alertSlot.querySelector('.day-alert');
-      if (btn && box) {
-        btn.addEventListener('click', () => {
-          const expanded = box.classList.toggle('is-expanded');
-          btn.setAttribute('aria-expanded', String(expanded));
-          btn.textContent = expanded ? 'Leer menos' : 'Leer más';
-        });
-      }
-    } else {
-      alertSlot.innerHTML = '';
-      alertSlot.style.display = 'none';
-    }
-  }
+      </div>`;
 }
 
 function updateUI() {
@@ -2340,7 +2366,7 @@ document.addEventListener('DOMContentLoaded', () => {
   try { setupPackModal(); } catch(e) { console.error(e); }
   try { setupSwipe(); } catch(e) { console.error(e); }
   try { startSharedSync(); } catch(e) { console.error(e); }
-  try { console.log('Tenerife app v109 (vite)');
+  try { console.log('Tenerife app v110 (vite)');
 try {
   const packMig = 'tenerife-pack-migrated-v101';
   if (!localStorage.getItem(packMig)) {
@@ -2384,3 +2410,8 @@ document.addEventListener('click', (e) => {
     if (act && window.__openEditModal) { window.__openEditModal(day.id, act); return; }
   }
 });
+
+
+// Auto-update weather
+fetchLiveWeather();
+setInterval(fetchLiveWeather, 30 * 60 * 1000);
